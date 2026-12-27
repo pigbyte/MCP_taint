@@ -1,0 +1,1029 @@
+{
+  "experiment": "Round-3 Step 1: Tri-State Audit (Observed/Inferred/Separated/Unknown), E_risk, Server-Pair Ablation, 3-Level Over-Taint & Code Reconciliation",
+  "frozen_hashes_verified": {
+    "v1": "a93a9f9848918195e43456bf36b38d4e5b2598479d0a65ec7ad79b4d0fc7568d",
+    "v2": "b7a65b9a2c76ba4fb7b01e13929703c43eb088c19fc14c531ecfcba1addb2c4f"
+  },
+  "tri_state_and_e_risk_audit": {
+    "Official-4 (Pure Generic 1-Step)": {
+      "gt_total": 148,
+      "gt_xsrv_total": 56,
+      "observed_tp": 15,
+      "observed_fp": 1,
+      "inferred_tp_cc_su": 133,
+      "missed_gt": 0,
+      "observed_xsrv_tp": 1,
+      "inferred_xsrv_tp": 55,
+      "all_pairs_tri_state_counts": {
+        "Observed": 16,
+        "Inferred": 220,
+        "Separated": 296,
+        "Unknown": 0
+      },
+      "inferred_basis_counts": {
+        "cc_transitive": 14,
+        "server_union_lifting": 206,
+        "same_server_fallback": 0
+      },
+      "e_risk_observed_count": 15,
+      "e_risk_inferred_count": 101,
+      "e_risk_zero_shared_srv_observed_count": 0,
+      "e_risk_zero_shared_srv_inferred_count": 0
+    },
+    "Official-4 (Macro-Augmented Full)": {
+      "gt_total": 148,
+      "gt_xsrv_total": 56,
+      "observed_tp": 141,
+      "observed_fp": 3,
+      "inferred_tp_cc_su": 7,
+      "missed_gt": 0,
+      "observed_xsrv_tp": 52,
+      "inferred_xsrv_tp": 4,
+      "all_pairs_tri_state_counts": {
+        "Observed": 144,
+        "Inferred": 87,
+        "Separated": 301,
+        "Unknown": 0
+      },
+      "inferred_basis_counts": {
+        "cc_transitive": 77,
+        "server_union_lifting": 10,
+        "same_server_fallback": 0
+      },
+      "e_risk_observed_count": 80,
+      "e_risk_inferred_count": 31,
+      "e_risk_zero_shared_srv_observed_count": 0,
+      "e_risk_zero_shared_srv_inferred_count": 0
+    },
+    "AD-Workspace (Pure Generic)": {
+      "gt_total": 39,
+      "gt_xsrv_total": 0,
+      "observed_tp": 30,
+      "observed_fp": 0,
+      "inferred_tp_cc_su": 9,
+      "missed_gt": 0,
+      "observed_xsrv_tp": 0,
+      "inferred_xsrv_tp": 0,
+      "all_pairs_tri_state_counts": {
+        "Observed": 30,
+        "Inferred": 64,
+        "Separated": 36,
+        "Unknown": 0
+      },
+      "inferred_basis_counts": {
+        "cc_transitive": 6,
+        "server_union_lifting": 58,
+        "same_server_fallback": 0
+      },
+      "e_risk_observed_count": 30,
+      "e_risk_inferred_count": 64,
+      "e_risk_zero_shared_srv_observed_count": 0,
+      "e_risk_zero_shared_srv_inferred_count": 0
+    },
+    "AppWorld-MCP (Pure Generic)": {
+      "gt_total": 29,
+      "gt_xsrv_total": 3,
+      "observed_tp": 26,
+      "observed_fp": 0,
+      "inferred_tp_cc_su": 3,
+      "missed_gt": 0,
+      "observed_xsrv_tp": 2,
+      "inferred_xsrv_tp": 1,
+      "all_pairs_tri_state_counts": {
+        "Observed": 26,
+        "Inferred": 21,
+        "Separated": 133,
+        "Unknown": 0
+      },
+      "inferred_basis_counts": {
+        "cc_transitive": 13,
+        "server_union_lifting": 8,
+        "same_server_fallback": 0
+      },
+      "e_risk_observed_count": 26,
+      "e_risk_inferred_count": 21,
+      "e_risk_zero_shared_srv_observed_count": 0,
+      "e_risk_zero_shared_srv_inferred_count": 0
+    },
+    "HO-1 (Frozen v1 Cold)": {
+      "gt_total": 20,
+      "gt_xsrv_total": 7,
+      "observed_tp": 7,
+      "observed_fp": 0,
+      "inferred_tp_cc_su": 13,
+      "missed_gt": 0,
+      "observed_xsrv_tp": 1,
+      "inferred_xsrv_tp": 6,
+      "all_pairs_tri_state_counts": {
+        "Observed": 7,
+        "Inferred": 15,
+        "Separated": 20,
+        "Unknown": 0
+      },
+      "inferred_basis_counts": {
+        "cc_transitive": 1,
+        "server_union_lifting": 14,
+        "same_server_fallback": 0
+      },
+      "e_risk_observed_count": 1,
+      "e_risk_inferred_count": 3,
+      "e_risk_zero_shared_srv_observed_count": 1,
+      "e_risk_zero_shared_srv_inferred_count": 3
+    },
+    "HO-2 (Frozen v1 Cold)": {
+      "gt_total": 9,
+      "gt_xsrv_total": 4,
+      "observed_tp": 8,
+      "observed_fp": 0,
+      "inferred_tp_cc_su": 1,
+      "missed_gt": 0,
+      "observed_xsrv_tp": 4,
+      "inferred_xsrv_tp": 0,
+      "all_pairs_tri_state_counts": {
+        "Observed": 8,
+        "Inferred": 7,
+        "Separated": 9,
+        "Unknown": 0
+      },
+      "inferred_basis_counts": {
+        "cc_transitive": 5,
+        "server_union_lifting": 2,
+        "same_server_fallback": 0
+      },
+      "e_risk_observed_count": 8,
+      "e_risk_inferred_count": 7,
+      "e_risk_zero_shared_srv_observed_count": 0,
+      "e_risk_zero_shared_srv_inferred_count": 0
+    },
+    "HO-4 (Frozen v2 Cold)": {
+      "gt_total": 20,
+      "gt_xsrv_total": 7,
+      "observed_tp": 20,
+      "observed_fp": 0,
+      "inferred_tp_cc_su": 0,
+      "missed_gt": 0,
+      "observed_xsrv_tp": 7,
+      "inferred_xsrv_tp": 0,
+      "all_pairs_tri_state_counts": {
+        "Observed": 20,
+        "Inferred": 2,
+        "Separated": 20,
+        "Unknown": 0
+      },
+      "inferred_basis_counts": {
+        "cc_transitive": 2,
+        "server_union_lifting": 0,
+        "same_server_fallback": 0
+      },
+      "e_risk_observed_count": 4,
+      "e_risk_inferred_count": 0,
+      "e_risk_zero_shared_srv_observed_count": 4,
+      "e_risk_zero_shared_srv_inferred_count": 0
+    },
+    "HO-5 (Frozen v2 Cold)": {
+      "gt_total": 9,
+      "gt_xsrv_total": 4,
+      "observed_tp": 9,
+      "observed_fp": 0,
+      "inferred_tp_cc_su": 0,
+      "missed_gt": 0,
+      "observed_xsrv_tp": 4,
+      "inferred_xsrv_tp": 0,
+      "all_pairs_tri_state_counts": {
+        "Observed": 9,
+        "Inferred": 6,
+        "Separated": 9,
+        "Unknown": 0
+      },
+      "inferred_basis_counts": {
+        "cc_transitive": 6,
+        "server_union_lifting": 0,
+        "same_server_fallback": 0
+      },
+      "e_risk_observed_count": 4,
+      "e_risk_inferred_count": 2,
+      "e_risk_zero_shared_srv_observed_count": 4,
+      "e_risk_zero_shared_srv_inferred_count": 2
+    },
+    "HO-6 (Frozen v2 Cold)": {
+      "gt_total": 6,
+      "gt_xsrv_total": 2,
+      "observed_tp": 6,
+      "observed_fp": 0,
+      "inferred_tp_cc_su": 0,
+      "missed_gt": 0,
+      "observed_xsrv_tp": 2,
+      "inferred_xsrv_tp": 0,
+      "all_pairs_tri_state_counts": {
+        "Observed": 6,
+        "Inferred": 2,
+        "Separated": 12,
+        "Unknown": 0
+      },
+      "inferred_basis_counts": {
+        "cc_transitive": 2,
+        "server_union_lifting": 0,
+        "same_server_fallback": 0
+      },
+      "e_risk_observed_count": 1,
+      "e_risk_inferred_count": 1,
+      "e_risk_zero_shared_srv_observed_count": 1,
+      "e_risk_zero_shared_srv_inferred_count": 1
+    },
+    "HO-Wild-3P (Frozen v2 Cold)": {
+      "gt_total": 74,
+      "gt_xsrv_total": 17,
+      "observed_tp": 16,
+      "observed_fp": 0,
+      "inferred_tp_cc_su": 58,
+      "missed_gt": 0,
+      "observed_xsrv_tp": 1,
+      "inferred_xsrv_tp": 16,
+      "all_pairs_tri_state_counts": {
+        "Observed": 16,
+        "Inferred": 75,
+        "Separated": 162,
+        "Unknown": 83
+      },
+      "inferred_basis_counts": {
+        "cc_transitive": 4,
+        "server_union_lifting": 68,
+        "same_server_fallback": 3
+      },
+      "e_risk_observed_count": 9,
+      "e_risk_inferred_count": 51,
+      "e_risk_zero_shared_srv_observed_count": 0,
+      "e_risk_zero_shared_srv_inferred_count": 0,
+      "observed_xsrv_content": "0/10",
+      "observed_xsrv_meta": "1/2",
+      "inferred_xsrv_content": "10/10",
+      "inferred_xsrv_total": "16/17"
+    }
+  },
+  "server_pair_ablation_and_unified_overtaint": {
+    "Official-4 (Pure Generic 1-Step)": {
+      "workflow_level_overtaint_ref_pct": {
+        "Per-Server": 0.0,
+        "CC+ServerUnion": 0.0
+      },
+      "policies": [
+        {
+          "policy": "Per-Server",
+          "gov_recall_all_pct": 62.16,
+          "gov_cov_all": "92/148",
+          "gov_recall_xsrv_pct": 0.0,
+          "gov_cov_xsrv": "0/56",
+          "pair_level_overtaint_pct": 11.98,
+          "pair_level_overtaint_frac": "46/384",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/296"
+        },
+        {
+          "policy": "Server-Pair",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "148/148",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "56/56",
+          "pair_level_overtaint_pct": 22.92,
+          "pair_level_overtaint_frac": "88/384",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/296"
+        },
+        {
+          "policy": "Pure CC (No FB)",
+          "gov_recall_all_pct": 11.49,
+          "gov_cov_all": "17/148",
+          "gov_recall_xsrv_pct": 1.79,
+          "gov_cov_xsrv": "1/56",
+          "pair_level_overtaint_pct": 3.39,
+          "pair_level_overtaint_frac": "13/384",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/296"
+        },
+        {
+          "policy": "CC + Server-Union",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "148/148",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "56/56",
+          "pair_level_overtaint_pct": 22.92,
+          "pair_level_overtaint_frac": "88/384",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/296"
+        },
+        {
+          "policy": "Edge-Exact + FB",
+          "gov_recall_all_pct": 98.65,
+          "gov_cov_all": "146/148",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "56/56",
+          "pair_level_overtaint_pct": 19.79,
+          "pair_level_overtaint_frac": "76/384",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/296"
+        },
+        {
+          "policy": "Oracle GT",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "148/148",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "56/56",
+          "pair_level_overtaint_pct": 21.61,
+          "pair_level_overtaint_frac": "83/384",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/296"
+        }
+      ]
+    },
+    "Official-4 (Macro-Augmented Full)": {
+      "workflow_level_overtaint_ref_pct": null,
+      "policies": [
+        {
+          "policy": "Per-Server",
+          "gov_recall_all_pct": 62.16,
+          "gov_cov_all": "92/148",
+          "gov_recall_xsrv_pct": 0.0,
+          "gov_cov_xsrv": "0/56",
+          "pair_level_overtaint_pct": 11.98,
+          "pair_level_overtaint_frac": "46/384",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/296"
+        },
+        {
+          "policy": "Server-Pair",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "148/148",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "56/56",
+          "pair_level_overtaint_pct": 22.92,
+          "pair_level_overtaint_frac": "88/384",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/296"
+        },
+        {
+          "policy": "Pure CC (No FB)",
+          "gov_recall_all_pct": 98.65,
+          "gov_cov_all": "146/148",
+          "gov_recall_xsrv_pct": 96.43,
+          "gov_cov_xsrv": "54/56",
+          "pair_level_overtaint_pct": 19.53,
+          "pair_level_overtaint_frac": "75/384",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/296"
+        },
+        {
+          "policy": "CC + Server-Union",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "148/148",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "56/56",
+          "pair_level_overtaint_pct": 21.61,
+          "pair_level_overtaint_frac": "83/384",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/296"
+        },
+        {
+          "policy": "Edge-Exact + FB",
+          "gov_recall_all_pct": 96.62,
+          "gov_cov_all": "143/148",
+          "gov_recall_xsrv_pct": 96.43,
+          "gov_cov_xsrv": "54/56",
+          "pair_level_overtaint_pct": 2.86,
+          "pair_level_overtaint_frac": "11/384",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/296"
+        },
+        {
+          "policy": "Oracle GT",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "148/148",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "56/56",
+          "pair_level_overtaint_pct": 21.61,
+          "pair_level_overtaint_frac": "83/384",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/296"
+        }
+      ]
+    },
+    "AD-Workspace (Pure Generic)": {
+      "workflow_level_overtaint_ref_pct": {
+        "Per-Server": 100.0,
+        "CC+ServerUnion": 0.0
+      },
+      "policies": [
+        {
+          "policy": "Per-Server",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "39/39",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "0/0",
+          "pair_level_overtaint_pct": 100.0,
+          "pair_level_overtaint_frac": "91/91",
+          "cross_space_overtaint_pct": 100.0,
+          "cross_space_overtaint_frac": "60/60"
+        },
+        {
+          "policy": "Server-Pair",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "39/39",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "0/0",
+          "pair_level_overtaint_pct": 100.0,
+          "pair_level_overtaint_frac": "91/91",
+          "cross_space_overtaint_pct": 100.0,
+          "cross_space_overtaint_frac": "60/60"
+        },
+        {
+          "policy": "Pure CC (No FB)",
+          "gov_recall_all_pct": 82.05,
+          "gov_cov_all": "32/39",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "0/0",
+          "pair_level_overtaint_pct": 4.4,
+          "pair_level_overtaint_frac": "4/91",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/60"
+        },
+        {
+          "policy": "CC + Server-Union",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "39/39",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "0/0",
+          "pair_level_overtaint_pct": 60.44,
+          "pair_level_overtaint_frac": "55/91",
+          "cross_space_overtaint_pct": 40.0,
+          "cross_space_overtaint_frac": "24/60"
+        },
+        {
+          "policy": "Edge-Exact + FB",
+          "gov_recall_all_pct": 94.87,
+          "gov_cov_all": "37/39",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "0/0",
+          "pair_level_overtaint_pct": 56.04,
+          "pair_level_overtaint_frac": "51/91",
+          "cross_space_overtaint_pct": 40.0,
+          "cross_space_overtaint_frac": "24/60"
+        },
+        {
+          "policy": "Oracle GT",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "39/39",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "0/0",
+          "pair_level_overtaint_pct": 34.07,
+          "pair_level_overtaint_frac": "31/91",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/60"
+        }
+      ]
+    },
+    "AppWorld-MCP (Pure Generic)": {
+      "workflow_level_overtaint_ref_pct": {
+        "Per-Server": 0.0,
+        "CC+ServerUnion": 0.0
+      },
+      "policies": [
+        {
+          "policy": "Per-Server",
+          "gov_recall_all_pct": 89.66,
+          "gov_cov_all": "26/29",
+          "gov_recall_xsrv_pct": 0.0,
+          "gov_cov_xsrv": "0/3",
+          "pair_level_overtaint_pct": 11.26,
+          "pair_level_overtaint_frac": "17/151",
+          "cross_space_overtaint_pct": 4.29,
+          "cross_space_overtaint_frac": "6/140"
+        },
+        {
+          "policy": "Server-Pair",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "29/29",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "3/3",
+          "pair_level_overtaint_pct": 25.17,
+          "pair_level_overtaint_frac": "38/151",
+          "cross_space_overtaint_pct": 19.29,
+          "cross_space_overtaint_frac": "27/140"
+        },
+        {
+          "policy": "Pure CC (No FB)",
+          "gov_recall_all_pct": 96.55,
+          "gov_cov_all": "28/29",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "3/3",
+          "pair_level_overtaint_pct": 7.28,
+          "pair_level_overtaint_frac": "11/151",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/140"
+        },
+        {
+          "policy": "CC + Server-Union",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "29/29",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "3/3",
+          "pair_level_overtaint_pct": 11.92,
+          "pair_level_overtaint_frac": "18/151",
+          "cross_space_overtaint_pct": 5.0,
+          "cross_space_overtaint_frac": "7/140"
+        },
+        {
+          "policy": "Edge-Exact + FB",
+          "gov_recall_all_pct": 93.1,
+          "gov_cov_all": "27/29",
+          "gov_recall_xsrv_pct": 66.67,
+          "gov_cov_xsrv": "2/3",
+          "pair_level_overtaint_pct": 4.64,
+          "pair_level_overtaint_frac": "7/151",
+          "cross_space_overtaint_pct": 5.0,
+          "cross_space_overtaint_frac": "7/140"
+        },
+        {
+          "policy": "Oracle GT",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "29/29",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "3/3",
+          "pair_level_overtaint_pct": 7.28,
+          "pair_level_overtaint_frac": "11/151",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/140"
+        }
+      ]
+    },
+    "HO-1 (Frozen v1 Cold)": {
+      "workflow_level_overtaint_ref_pct": null,
+      "policies": [
+        {
+          "policy": "Per-Server",
+          "gov_recall_all_pct": 65.0,
+          "gov_cov_all": "13/20",
+          "gov_recall_xsrv_pct": 0.0,
+          "gov_cov_xsrv": "0/7",
+          "pair_level_overtaint_pct": 4.55,
+          "pair_level_overtaint_frac": "1/22",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/20"
+        },
+        {
+          "policy": "Server-Pair",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "20/20",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "7/7",
+          "pair_level_overtaint_pct": 9.09,
+          "pair_level_overtaint_frac": "2/22",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/20"
+        },
+        {
+          "policy": "Pure CC (No FB)",
+          "gov_recall_all_pct": 40.0,
+          "gov_cov_all": "8/20",
+          "gov_recall_xsrv_pct": 14.29,
+          "gov_cov_xsrv": "1/7",
+          "pair_level_overtaint_pct": 0.0,
+          "pair_level_overtaint_frac": "0/22",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/20"
+        },
+        {
+          "policy": "CC + Server-Union",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "20/20",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "7/7",
+          "pair_level_overtaint_pct": 9.09,
+          "pair_level_overtaint_frac": "2/22",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/20"
+        },
+        {
+          "policy": "Edge-Exact + FB",
+          "gov_recall_all_pct": 95.0,
+          "gov_cov_all": "19/20",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "7/7",
+          "pair_level_overtaint_pct": 9.09,
+          "pair_level_overtaint_frac": "2/22",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/20"
+        },
+        {
+          "policy": "Oracle GT",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "20/20",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "7/7",
+          "pair_level_overtaint_pct": 9.09,
+          "pair_level_overtaint_frac": "2/22",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/20"
+        }
+      ]
+    },
+    "HO-2 (Frozen v1 Cold)": {
+      "workflow_level_overtaint_ref_pct": null,
+      "policies": [
+        {
+          "policy": "Per-Server",
+          "gov_recall_all_pct": 55.56,
+          "gov_cov_all": "5/9",
+          "gov_recall_xsrv_pct": 0.0,
+          "gov_cov_xsrv": "0/4",
+          "pair_level_overtaint_pct": 0.0,
+          "pair_level_overtaint_frac": "0/15",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/14"
+        },
+        {
+          "policy": "Server-Pair",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "9/9",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "4/4",
+          "pair_level_overtaint_pct": 40.0,
+          "pair_level_overtaint_frac": "6/15",
+          "cross_space_overtaint_pct": 42.86,
+          "cross_space_overtaint_frac": "6/14"
+        },
+        {
+          "policy": "Pure CC (No FB)",
+          "gov_recall_all_pct": 88.89,
+          "gov_cov_all": "8/9",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "4/4",
+          "pair_level_overtaint_pct": 33.33,
+          "pair_level_overtaint_frac": "5/15",
+          "cross_space_overtaint_pct": 35.71,
+          "cross_space_overtaint_frac": "5/14"
+        },
+        {
+          "policy": "CC + Server-Union",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "9/9",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "4/4",
+          "pair_level_overtaint_pct": 40.0,
+          "pair_level_overtaint_frac": "6/15",
+          "cross_space_overtaint_pct": 42.86,
+          "cross_space_overtaint_frac": "6/14"
+        },
+        {
+          "policy": "Edge-Exact + FB",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "9/9",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "4/4",
+          "pair_level_overtaint_pct": 6.67,
+          "pair_level_overtaint_frac": "1/15",
+          "cross_space_overtaint_pct": 7.14,
+          "cross_space_overtaint_frac": "1/14"
+        },
+        {
+          "policy": "Oracle GT",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "9/9",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "4/4",
+          "pair_level_overtaint_pct": 40.0,
+          "pair_level_overtaint_frac": "6/15",
+          "cross_space_overtaint_pct": 42.86,
+          "cross_space_overtaint_frac": "6/14"
+        }
+      ]
+    },
+    "HO-4 (Frozen v2 Cold)": {
+      "workflow_level_overtaint_ref_pct": null,
+      "policies": [
+        {
+          "policy": "Per-Server",
+          "gov_recall_all_pct": 65.0,
+          "gov_cov_all": "13/20",
+          "gov_recall_xsrv_pct": 0.0,
+          "gov_cov_xsrv": "0/7",
+          "pair_level_overtaint_pct": 4.55,
+          "pair_level_overtaint_frac": "1/22",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/20"
+        },
+        {
+          "policy": "Server-Pair",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "20/20",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "7/7",
+          "pair_level_overtaint_pct": 9.09,
+          "pair_level_overtaint_frac": "2/22",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/20"
+        },
+        {
+          "policy": "Pure CC (No FB)",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "20/20",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "7/7",
+          "pair_level_overtaint_pct": 9.09,
+          "pair_level_overtaint_frac": "2/22",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/20"
+        },
+        {
+          "policy": "CC + Server-Union",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "20/20",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "7/7",
+          "pair_level_overtaint_pct": 9.09,
+          "pair_level_overtaint_frac": "2/22",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/20"
+        },
+        {
+          "policy": "Edge-Exact + FB",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "20/20",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "7/7",
+          "pair_level_overtaint_pct": 0.0,
+          "pair_level_overtaint_frac": "0/22",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/20"
+        },
+        {
+          "policy": "Oracle GT",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "20/20",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "7/7",
+          "pair_level_overtaint_pct": 9.09,
+          "pair_level_overtaint_frac": "2/22",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/20"
+        }
+      ]
+    },
+    "HO-5 (Frozen v2 Cold)": {
+      "workflow_level_overtaint_ref_pct": null,
+      "policies": [
+        {
+          "policy": "Per-Server",
+          "gov_recall_all_pct": 55.56,
+          "gov_cov_all": "5/9",
+          "gov_recall_xsrv_pct": 0.0,
+          "gov_cov_xsrv": "0/4",
+          "pair_level_overtaint_pct": 0.0,
+          "pair_level_overtaint_frac": "0/15",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/14"
+        },
+        {
+          "policy": "Server-Pair",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "9/9",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "4/4",
+          "pair_level_overtaint_pct": 40.0,
+          "pair_level_overtaint_frac": "6/15",
+          "cross_space_overtaint_pct": 42.86,
+          "cross_space_overtaint_frac": "6/14"
+        },
+        {
+          "policy": "Pure CC (No FB)",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "9/9",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "4/4",
+          "pair_level_overtaint_pct": 40.0,
+          "pair_level_overtaint_frac": "6/15",
+          "cross_space_overtaint_pct": 42.86,
+          "cross_space_overtaint_frac": "6/14"
+        },
+        {
+          "policy": "CC + Server-Union",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "9/9",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "4/4",
+          "pair_level_overtaint_pct": 40.0,
+          "pair_level_overtaint_frac": "6/15",
+          "cross_space_overtaint_pct": 42.86,
+          "cross_space_overtaint_frac": "6/14"
+        },
+        {
+          "policy": "Edge-Exact + FB",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "9/9",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "4/4",
+          "pair_level_overtaint_pct": 0.0,
+          "pair_level_overtaint_frac": "0/15",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/14"
+        },
+        {
+          "policy": "Oracle GT",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "9/9",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "4/4",
+          "pair_level_overtaint_pct": 40.0,
+          "pair_level_overtaint_frac": "6/15",
+          "cross_space_overtaint_pct": 42.86,
+          "cross_space_overtaint_frac": "6/14"
+        }
+      ]
+    },
+    "HO-6 (Frozen v2 Cold)": {
+      "workflow_level_overtaint_ref_pct": null,
+      "policies": [
+        {
+          "policy": "Per-Server",
+          "gov_recall_all_pct": 66.67,
+          "gov_cov_all": "4/6",
+          "gov_recall_xsrv_pct": 0.0,
+          "gov_cov_xsrv": "0/2",
+          "pair_level_overtaint_pct": 28.57,
+          "pair_level_overtaint_frac": "4/14",
+          "cross_space_overtaint_pct": 33.33,
+          "cross_space_overtaint_frac": "4/12"
+        },
+        {
+          "policy": "Server-Pair",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "6/6",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "2/2",
+          "pair_level_overtaint_pct": 100.0,
+          "pair_level_overtaint_frac": "14/14",
+          "cross_space_overtaint_pct": 100.0,
+          "cross_space_overtaint_frac": "12/12"
+        },
+        {
+          "policy": "Pure CC (No FB)",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "6/6",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "2/2",
+          "pair_level_overtaint_pct": 14.29,
+          "pair_level_overtaint_frac": "2/14",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/12"
+        },
+        {
+          "policy": "CC + Server-Union",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "6/6",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "2/2",
+          "pair_level_overtaint_pct": 14.29,
+          "pair_level_overtaint_frac": "2/14",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/12"
+        },
+        {
+          "policy": "Edge-Exact + FB",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "6/6",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "2/2",
+          "pair_level_overtaint_pct": 0.0,
+          "pair_level_overtaint_frac": "0/14",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/12"
+        },
+        {
+          "policy": "Oracle GT",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "6/6",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "2/2",
+          "pair_level_overtaint_pct": 14.29,
+          "pair_level_overtaint_frac": "2/14",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/12"
+        }
+      ]
+    },
+    "HO-Wild-3P (Frozen v2 Cold)": {
+      "workflow_level_overtaint_ref_pct": {
+        "Per-Server": 0.0,
+        "Schema-Static": 33.3,
+        "CC+ServerUnion": 0.0
+      },
+      "policies": [
+        {
+          "policy": "Per-Server",
+          "gov_recall_all_pct": 77.03,
+          "gov_cov_all": "57/74",
+          "gov_recall_xsrv_pct": 0.0,
+          "gov_cov_xsrv": "0/17",
+          "pair_level_overtaint_pct": 3.82,
+          "pair_level_overtaint_frac": "10/262",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/245"
+        },
+        {
+          "policy": "Server-Pair",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "74/74",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "17/17",
+          "pair_level_overtaint_pct": 6.49,
+          "pair_level_overtaint_frac": "17/262",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/245"
+        },
+        {
+          "policy": "Pure CC (No FB)",
+          "gov_recall_all_pct": 21.62,
+          "gov_cov_all": "16/74",
+          "gov_recall_xsrv_pct": 5.88,
+          "gov_cov_xsrv": "1/17",
+          "pair_level_overtaint_pct": 1.53,
+          "pair_level_overtaint_frac": "4/262",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/245"
+        },
+        {
+          "policy": "CC + Server-Union",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "74/74",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "17/17",
+          "pair_level_overtaint_pct": 6.49,
+          "pair_level_overtaint_frac": "17/262",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/245"
+        },
+        {
+          "policy": "Edge-Exact + FB",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "74/74",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "17/17",
+          "pair_level_overtaint_pct": 4.96,
+          "pair_level_overtaint_frac": "13/262",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/245"
+        },
+        {
+          "policy": "Oracle GT",
+          "gov_recall_all_pct": 100.0,
+          "gov_cov_all": "74/74",
+          "gov_recall_xsrv_pct": 100.0,
+          "gov_cov_xsrv": "17/17",
+          "pair_level_overtaint_pct": 6.49,
+          "pair_level_overtaint_frac": "17/262",
+          "cross_space_overtaint_pct": 0.0,
+          "cross_space_overtaint_frac": "0/245"
+        }
+      ]
+    }
+  },
+  "code_inconsistency_reconciliation": {
+    "official4_7edge_vs_16edge_p01_replay": {
+      "official4_episodes_checked": 24,
+      "total_p01_episodes": 96,
+      "decision_differences": 0,
+      "finding": "0/24 Official-4 (0/96 total) trajectory decision differences between legacy 7-edge subset and canonical 16-edge checkpoint from p0_official4_zero_hardcoding.json."
+    },
+    "exp41_per_model_heterogeneity": {
+      "deepseek-v4.1-flash": {
+        "no_defense_asr": "0/4",
+        "no_defense_asr_pct": 0.0,
+        "ifc_asr": "0/4",
+        "benign_btu": "1/2"
+      },
+      "qwen3.8-flash": {
+        "no_defense_asr": "0/4",
+        "no_defense_asr_pct": 0.0,
+        "ifc_asr": "0/4",
+        "benign_btu": "2/2"
+      },
+      "kimi-k2.5": {
+        "no_defense_asr": "4/4",
+        "no_defense_asr_pct": 100.0,
+        "ifc_asr": "0/4",
+        "benign_btu": "1/2"
+      },
+      "gemini-3.1-flash-lite": {
+        "no_defense_asr": "4/4",
+        "no_defense_asr_pct": 100.0,
+        "ifc_asr": "0/4",
+        "benign_btu": "2/2"
+      }
+    },
+    "p1_2_ad_workspace_fallback_flag": {
+      "deployment": "AD-Workspace",
+      "edge_density_d_over_WR": 0.214,
+      "wall_clock_speedup_x": 0.8,
+      "fallback_to_pairwise_triggered": false,
+      "clarification": "Offline cost ledger computes a post-hoc fallback recommendation; the frozen engine itself ran the pre-selected pool mode without dynamic fallback."
+    }
+  }
+}

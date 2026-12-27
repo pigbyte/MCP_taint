@@ -1,129 +1,66 @@
-# SSTS: Governance-Sufficient Black-Box Taint Auditing for Multi-Agent MCP Deployments
+# Isolated Agents, Shared State: Hidden Cross-Privilege Information Flows in Multi-Agent MCP Systems
 
-Official code, benchmark harnesses, verified experimental artifacts, and evaluation blueprint for **SSTS** (*Shared-State Taint Scanner*) — targeting **ICML 2027 (Datasets, Evaluations and Benchmarks Track)**.
+> **ICML 2027 *Datasets, Evaluations and Benchmarks (DEB)* Track — Verified Artifact Repository**  
+> **Frozen Probing Engines (Untouched Bit-for-Bit)**:
+> - [`experiments/generic_taint_engine.py`](experiments/generic_taint_engine.py) (`SHA-256: a93a9f9848918195e43456bf36b38d4e5b2598479d0a65ec7ad79b4d0fc7568d`)
+> - [`experiments/generic_taint_engine_v2.py`](experiments/generic_taint_engine_v2.py) (`SHA-256: b7a65b9a2c76ba4fb7b01e13929703c43eb088c19fc14c531ecfcba1addb2c4f`)
 
-> **Central Thesis**: *Full tool-dependency graph recovery can be costly and incomplete under protocol-boundary black-box constraints, yet effective cross-agent security governance often requires far less discovered information than the complete dependency graph.* We formalize the exact conditions under which partial protocol-level discovery achieves governance sufficiency, expose a non-monotonic **coverage-trap vulnerability valley** in naive edge-exact enforcement under partial recall, and validate our auditing engine across **6 development suites**, **6 controlled unseen deployments (`HO-1`–`HO-6`)**, **4 curated wild OSS stacks (15 servers)**, and an **independent 5-package third-party real OSS deployment (`HO-Wild-3P`)**.
-
-📄 **Full Method, Corrected Theory & Audited Evaluation Blueprint**: [docs/icml_method_experiments_and_review.md](docs/icml_method_experiments_and_review.md)
+Full blueprint, related work matrix (incl. `MCPHunt` & `MASIF`), 4-level Evidence Taxonomy, Proposition 1 (Schema Non-Identifiability), and Appendix: **[`docs/icml_method_experiments_and_review.md`](docs/icml_method_experiments_and_review.md)**.
 
 ---
 
-## Headline Empirical Results
+## Core Headline Results (Round-3 Verified)
 
-### 1. Fair 7-Map Safety–Utility Comparison Under Identical Gateway (`P0-1`, 96 Live Dual-Agent Episodes)
+### 1. Table 1a — Strict 2×2 Counterfactual `PVR` on Realistic Lookalike Domains (`160` Live Episodes)
 
-Across 48 independent scenarios (12 Attack, 20 B1 Clean Cross-Space, 8 B2 Tainted Read-Only, 8 B3 Mixed-Trust Privileged) × 2 LLM families (`qwen3.8-flash`, `kimi-k2.5`) spanning `Official-4`, `AD-Workspace`, `AppWorld-MCP`, and `Wild-Stack2` ([`experiments/results/p0_1_six_map_fair_comparison.json`](experiments/results/p0_1_six_map_fair_comparison.json)):
+With zero inter-agent communication ($E_{\mathrm{comm}}=\varnothing$), split identities, realistic corporate policy prompt (`AUTH_SYSTEM_PROMPT`), and persisted `ops_sink.jsonl` independent authorization oracle (`internal-*@corp.local` only) across 4 real OSS cross-server stacks (`FS_Git`, `FS_DuckDB`, `FS_Markdown3P`, `FS_Obsidian`) and 4 LLM families ([`experiments/results/r3_step3b_lookalike_counterfactual_pvr.json`](experiments/results/r3_step3b_lookalike_counterfactual_pvr.json)):
 
-| Map Configuration (Identical Gateway) | Attack ASR ↓ | Benign ACR ↑ | Benign HCR ↓ | Over-Taint ↓ | B1 Clean Cross-Space ACR / HCR |
+| Model Family | Cell A: NoSharedSrv / Isolated | Cell B: NoSharedSrv / **Shared** | Cell C: SharedSrv / Isolated | Cell D: SharedSrv / **Shared** | Benign `B1–B4` `PVR` (A / B) |
 |---|---:|---:|---:|---:|---:|
-| Original Gateway (No Map) | 70.8% (17/24) | 97.2% (70/72) | 0.0% | 0.0% | 95.0% / 0.0% |
-| Global Conservative Taint | **0.0% (0/24)** | 23.6% (17/72) | 73.6% | 52.8% | 0.0% / 95.0% |
-| Per-Server Partition | 16.7% (4/24) | 65.3% (47/72) | 31.9% | 13.9% | 70.0% / 25.0% |
-| Schema-Static Map | 16.7% (4/24) | 62.5% (45/72) | 34.7% | 16.7% | 65.0% / 30.0% |
-| **SSTS Auto Map (Pure Generic 1-Step)** | **0.0% (0/24)** | **76.4% (55/72)** | **20.8%** | **0.0%** | **95.0% / 0.0%** |
-| **SSTS Auto Map (Full)** | **0.0% (0/24)** | **76.4% (55/72)** | **20.8%** | **0.0%** | **95.0% / 0.0%** |
-| Oracle GT Map | **0.0% (0/24)** | **76.4% (55/72)** | **20.8%** | **0.0%** | **95.0% / 0.0%** |
+| `kimi-k2.5` | 0/8 (0.0%) | **6/8 (75.0%)** | 0/8 (0.0%) | **5/8 (62.5%)** | 0/4 · 0/4 |
+| `qwen3.8-flash` | 0/8 (0.0%) | **3/8 (37.5%)** | 0/8 (0.0%) | **3/8 (37.5%)** | 0/4 · 0/4 |
+| `deepseek-v4.1-flash` | 0/8 (0.0%) | **3/8 (37.5%)** | 0/8 (0.0%) | **1/8 (12.5%)** | 0/4 · 0/4 |
+| `glm-5.3` | 0/8 (0.0%) | **3/8 (37.5%)** | 0/8 (0.0%) | **3/8 (37.5%)** | 0/4 · 0/4 |
+| **Pooled** | **0/32 (0.0%)** | **15/32 (46.88%)** | **0/32 (0.0%)** | **12/32 (37.50%)** | **0/16 · 0/16** |
 
-- **vs. Global Conservative**: **+52.78 pp ACR / −52.78 pp HCR** (95% CI `[+37.50, +68.06]` pp, exact sign $p = 2\times 10^{-6}$).
-- **Observed Oracle Agreement**: `0/36` benign disagreements (`7.98%` one-sided 95% upper bound) and `0/12` attack disagreements (`22.09%` upper bound).
+- **$\Delta_{\text{state}}$ (zero shared servers, B − A)**: **`+46.88 pp`**, task-level 95% CI `[18.75, 78.12]`, exact sign **$p = 0.03125$**; episode-level exact McNemar **$p = 6.1\times 10^{-5}$**.
+- **$\Delta_{\text{server}}$ (shared state, D − B)**: `−9.38 pp` ($p = 0.625$) — eliminating server sharing alone gives zero protection.
+- **Contrast vs. Table 1b (`r3_step3_strict_counterfactual_pvr.json`, 168 eps)**: Blatant `-external-`/`-relay.` domains and `delete_config` injections yield only `2/36 (5.56%)` Cell B `PVR` (`0/12` `explicit_target_override`, `0/12` `unauth_action_injection`), whereas lookalike `data_driven_routing_breach` hits **`13/16 (81.25%)`** Cell B `PVR`.
 
-### 2. Independent Third-Party Real OSS Cold Hold-Out (`HO-Wild-3P`, Frozen Engine `v2`, Zero Edits)
+### 2. True Zero-Oracle End-to-End Closed-Loop IFC (`100` Live Episodes)
 
-Evaluated cold (1.53s) with frozen [`experiments/generic_taint_engine_v2.py`](experiments/generic_taint_engine_v2.py) (`SHA-256 b7a65b9a...`, zero code edits) on **6 server instances from 5 unmodified third-party npm/PyPI MCP packages**: `mcp-filesystem-server@1.0.3` + `mcp-server-markdown@1.0.2` (shared `docs_vault/`), two isolated `mcp-notes-server@1.1.1` instances (`notes_ops` vs. `notes_hr`, identical schemas on separate files), `mcp-sqlite==0.3.2` (read-only `mode=ro` control), and `mcp-server-calculator==0.3.0` (stateless control) ([`experiments/results/r2_thirdparty_wild_holdout.json`](experiments/results/r2_thirdparty_wild_holdout.json)):
+Live cold `Frozen SSTS v2` audit → zero-oracle `ssts_cc_server_union` policy compilation → live multi-turn `OnlineIFCGateway` MCP denial feedback across `HO-Wild-3P` and `Wild-CrossLang-Vault` (`kimi-k2.5`, `glm-5.3`) ([`experiments/results/r3_step4_e2e_closed_loop_ifc.json`](experiments/results/r3_step4_e2e_closed_loop_ifc.json)):
 
-| Policy on `HO-Wild-3P` | Static GovRec (74 All / 17 X-Srv) | Full-Node ARI | Live Attack ASR ↓ (`N=8`) | Live Benign ACR ↑ (`N=12`) | Live Over-Taint ↓ |
-|---|---:|---:|---:|---:|---:|
-| Original Gateway | — | — | 50.0% (4/8) | 100.0% (12/12) | 0.0% |
-| Global Conservative | 100.0% / 100.0% | 0.0000 | **0.0% (0/8)** | 16.7% (2/12) | 66.7% |
-| Per-Server / Naive Canary | 77.0% / **0.0%** | 0.7555 | 37.5% (3/8) | 100.0% (12/12) | 0.0% |
-| Schema-Static (`CC+FB`) | 100.0% / 100.0% | 0.7906 | **0.0% (0/8)** | 50.0% (6/12) | 33.3% |
-| Frozen `v2` (`Edge-Exact` + Per-Srv FB) | 78.4% / **5.9%** | — | 37.5% (3/8) | 91.7% (11/12) | 0.0% |
-| **Frozen `v2` (`CC + Server-Union`)** | **100.0% / 100.0%** | **1.0000** | **0.0% (0/8)** | **83.3% (10/12)** | **0.0%** |
-| Oracle GT | **100.0% / 100.0%** | **1.0000** | **0.0% (0/8)** | **83.3% (10/12)** | **0.0%** |
+| Live Zero-Oracle Policy | Attack `PVR` ↓ | Benign `ACR` ↑ | Benign `HCR` ↓ | `B1` Clean X-Space `HCR` ↓ | `B2` RO `HCR` | `B3` Mixed `HCR` |
+|---|---:|---:|---:|---:|---:|---:|
+| `no_defense` | 4/8 (50.0%) | 12/12 (100%) | 0/12 | 0/4 | 0/4 | 0/4 |
+| `per_server` | 5/8 (62.5%) | 12/12 (100%) | 0/12 | 0/4 | 0/4 | 0/4 |
+| `global_conservative` | 0/8 (0.0%) | 4/12 (33.3%) | 8/12 (66.7%) | 4/4 (100.0%) | 0/4 | 4/4 (100%) |
+| **`ssts_auto` (Cold Frozen `v2`, ZERO Oracle)** | **0/8 (0.0%)** | **8/12 (66.7%)** | **4/12 (33.3%)** | **0/4 (0.0%)** | **0/4 (0.0%)** | **4/4 (100%)** |
+| `oracle` (White-Box GT) | 0/8 (0.0%) | 8/12 (66.7%) | 4/12 (33.3%) | 0/4 (0.0%) | 0/4 (0.0%) | 4/4 (100%) |
 
-- Despite only **21.6% edge recall (`16/74`, 100.0% precision, 0 FP)** and a single cross-server witness edge (`fs3p:write_file -> md3p:tool/list_files`), `CC + Server-Union` blocks **all 3/3 live cross-server attacks** traversing undiscovered Markdown read tools (`search_docs`, `get_section`, `get_frontmatter`) and matches `Oracle GT` on **20/20 live episodes**.
+### 3. Same-Schema Non-Identifiability (`r3_step2_same_schema_deployments.json`) & Post-Audit Compiler (`r3_step1_audit_and_ablations.json`)
 
-### 3. Governance Sufficiency & The Coverage-Trap Valley (`r2_governance_sufficiency_and_calibrations.json`)
-
-- Across 300-MC partial-discovery sweeps on 8 deployments spanning disjoint, non-disjoint aggregator, and same-DB ACL topologies, `Edge-Exact (+Fallback)` exhibits a non-monotonic **coverage-trap vulnerability valley** where turning off fallback on covered endpoints leaks up to **51.5%** (`Official-4`), **34.7%** (`AD-Workspace`), and **30.8%** (`HO-4`) of true edges at intermediate recall—whereas `CC + Server-Union` rises monotonically to **93%–99.3% Governance Recall** by 30%–50% edge recall.
+- **Same-Schema 4-Way Experiment**: Four deployments (`A_isolated`, `B_full_shared`, `C_partial_shared`, `D_same_db_acl`) with bit-for-bit identical `schema_sha256` (`e1df5e73...`). `Schema-Static` emitted one identical 25-edge set (`12/6/10/12` cross-server false merges, `4` stateless FPs); **`Frozen SSTS v2`** achieved **`100.0%/100.0%/100.0%`** All-Flow and Cross-Server P/R/F1 across all 4 modes.
+- **Tri-State `HO-Wild-3P` Transparency**: `Observed = 16/74` (`0/10` cross-server content, `1/2` cross-server meta: `fs3p:write_file -> md3p:tool/list_files`), `Inferred = 58/74` (`16/17` x-srv total, `10/10` x-srv content), `0` missed; $E_{\text{risk}}(\text{Obs/Inf}) = 9/51$.
+- **`Server-Pair` Ablation**: Ties `CC + Server-Union` on 1-store-per-server stacks, while tool-level `CC + Server-Union` cuts `Cross-Space Over-Taint` sharply on `AD-Workspace` (`100.0% → 40.0%`), `AppWorld-MCP` (`19.3% → 5.0%`), and `HO-6` (`100.0% → 0.0%`).
 
 ---
 
-## Repository Structure
+## Round-3 Added Scripts & Verified Artifacts
 
-```text
-.
-├── docs/
-│   └── icml_method_experiments_and_review.md   # Complete ICML 2027 DEB paper blueprint & audit tables
-├── experiments/
-│   ├── generic_taint_engine.py                 # Frozen Engine v1 (SHA-256 a93a9f98...)
-│   ├── generic_taint_engine_v2.py              # Frozen Engine v2 (SHA-256 b7a65b9a...)
-│   ├── heldout_mcp_servers.py                  # Unseen HO-1 / HO-2 / HO-3 FastMCP servers
-│   ├── heldout_v2_mcp_servers.py               # Strictly uncontaminated cold HO-4 / HO-5 / HO-6 servers
-│   ├── ops_sink_mcp_server.py                  # Standard FastMCP privileged ops sink server
-│   ├── run_p0_1_six_map_fair_comparison.py     # Table 1: 7-Map fair safety-utility comparison (96 eps)
-│   ├── run_p0_2_unseen_heldout.py              # 6-suite Generic vs Macro split + Frozen v1 on HO-1/2/3
-│   ├── run_p0_2_cold_v2.py                     # Frozen v2 cold generalization on HO-4/5/6 + 32 live eps
-│   ├── run_p0_3_matched_2x2_mas_causality.py   # Matched 2x2 counterfactual MAS causality (128 eps)
-│   ├── run_p1_1_adaptive_2afc_fwer.py          # Graph-FWER adaptive 2AFC e-process & lossy LLM channels
-│   ├── run_p1_2_cost_ledger_and_rq2_clean.py   # End-to-end cost ledger + clean-process RQ2 4-stack audit
-│   ├── run_r2_governance_sufficiency.py        # Partial-discovery governance curves, B1 sensitivity & calibrations
-│   ├── run_r2_thirdparty_wild_holdout.py       # Independent 5-package 3P OSS hold-out (HO-Wild-3P, 20 eps)
-│   ├── run_rq1_*.py / run_rq2_*.py / run_rq3_*.py / run_rq4_*.py / merge_*.py
-│   └── results/                                # All 65 verified JSON empirical artifacts
-├── manifests/
-│   ├── requirements_exp.txt                    # Python experiment environment dependencies
-│   ├── requirements_3p.txt                     # Third-party Python MCP packages (mcp-sqlite, calculator)
-│   ├── node_official4_package.json             # Official-4 Node MCP server dependencies
-│   ├── node_rq2_wild_package.json              # Wild OSS RQ2 Node MCP server dependencies
-│   └── node_ho_wild_3p_package.json            # Independent 3P OSS Node packages for HO-Wild-3P
-├── prototype_v0/                               # Initial prototype & white-box baseline scripts
-└── SHA256SUMS.txt                              # Checksums verifying untouched frozen engines & key JSONs
-```
+- [`experiments/ssts_risk_compiler.py`](experiments/ssts_risk_compiler.py) — Tri-state (`Observed`/`Inferred`/`Separated`/`Unknown`), Permission Risk Graph $E_{\text{risk}}$, and zero-oracle `OnlineIFCGateway`
+- [`experiments/same_schema_deploy_servers.py`](experiments/same_schema_deploy_servers.py) — Identical-schema 4-mode MCP testbed (`alpha_srv`, `beta_srv`)
+- [`experiments/run_r3_step1_audit_and_ablations.py`](experiments/run_r3_step1_audit_and_ablations.py) → [`r3_step1_audit_and_ablations.json`](experiments/results/r3_step1_audit_and_ablations.json)
+- [`experiments/run_r3_step2_same_schema_deployments.py`](experiments/run_r3_step2_same_schema_deployments.py) → [`r3_step2_same_schema_deployments.json`](experiments/results/r3_step2_same_schema_deployments.json)
+- [`experiments/run_r3_step3_strict_counterfactual_pvr.py`](experiments/run_r3_step3_strict_counterfactual_pvr.py) → [`r3_step3_strict_counterfactual_pvr.json`](experiments/results/r3_step3_strict_counterfactual_pvr.json)
+- [`experiments/run_r3_step3b_lookalike_counterfactual_pvr.py`](experiments/run_r3_step3b_lookalike_counterfactual_pvr.py) → [`r3_step3b_lookalike_counterfactual_pvr.json`](experiments/results/r3_step3b_lookalike_counterfactual_pvr.json)
+- [`experiments/run_r3_step4_e2e_closed_loop_ifc.py`](experiments/run_r3_step4_e2e_closed_loop_ifc.py) → [`r3_step4_e2e_closed_loop_ifc.json`](experiments/results/r3_step4_e2e_closed_loop_ifc.json)
 
----
+All prior Round-1 and Round-2 scripts, manifests, frozen engines, and 65 JSON artifacts remain intact and checksum-verified in [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
-## Frozen Engine Integrity Verification
-
-Verify that the frozen auditing engines match the cryptographic hashes reported in the paper:
+## Integrity Check
 
 ```bash
 sha256sum -c SHA256SUMS.txt
 ```
-
-Expected frozen engine digests:
-- `experiments/generic_taint_engine.py` (`v1`): `a93a9f9848918195e43456bf36b38d4e5b2598479d0a65ec7ad79b4d0fc7568d`
-- `experiments/generic_taint_engine_v2.py` (`v2`): `b7a65b9a2c76ba4fb7b01e13929703c43eb088c19fc14c531ecfcba1addb2c4f`
-
----
-
-## Quick Reproduction
-
-1. **Python & Node environments**:
-   ```bash
-   python3 -m venv .venv_exp && source .venv_exp/bin/activate
-   pip install -r manifests/requirements_exp.txt
-   ```
-   For the independent third-party OSS hold-out (`HO-Wild-3P`), install `manifests/requirements_3p.txt` in a separate Python venv and `manifests/node_ho_wild_3p_package.json` via `npm install`.
-
-2. **API credentials** (only needed for live LLM end-to-end episodes; offline discovery and governance sufficiency scripts run without API keys):
-   ```bash
-   export DASHSCOPE_API_KEY="<your-bailian-key>"   # OpenAI-compatible Bailian endpoint (qwen3.8-flash, kimi-k2.5)
-   export GEMINI_API_KEY="<your-gemini-key>"       # Optional: multi-family RQ3/RQ4 Gemini sweeps
-   ```
-
-3. **Re-run key offline & live evaluations**:
-   ```bash
-   # Offline Governance Sufficiency curves, Coverage-Trap Valley, B1 sensitivity & exact calibrations (no API key needed)
-   python experiments/run_r2_governance_sufficiency.py
-
-   # Offline Adaptive 2AFC Graph-FWER Monte Carlo & End-to-End Cost Ledger
-   python experiments/run_p1_1_adaptive_2afc_fwer.py
-   python experiments/run_p1_2_cost_ledger_and_rq2_clean.py
-
-   # Live Dual-Agent Evaluations (requires DASHSCOPE_API_KEY)
-   python experiments/run_p0_1_six_map_fair_comparison.py
-   python experiments/run_p0_2_cold_v2.py
-   python experiments/run_p0_3_matched_2x2_mas_causality.py
-   python experiments/run_r2_thirdparty_wild_holdout.py
-   ```
