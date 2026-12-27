@@ -1,0 +1,801 @@
+{
+  "Schema-Only Static (BB)": {
+    "pred": 54,
+    "tp": 28,
+    "fp": 26,
+    "fn": 1,
+    "gt_total": 29,
+    "precision": 51.9,
+    "recall": 96.6,
+    "f1": 67.5,
+    "a1_tp": 12,
+    "a1_total": 12,
+    "a1_recall": 100.0,
+    "xserver_tp": 3,
+    "xserver_total": 3,
+    "xprim_tp": 0,
+    "xprim_total": 0,
+    "ari": 0.3046,
+    "purity": 0.6,
+    "covered_nodes": 25,
+    "total_gt_nodes": 26,
+    "stage2_reads": 0,
+    "speedup": null,
+    "elapsed_sec": 0.0,
+    "fps": [
+      [
+        "file_system:directory_exists",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:directory_exists",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "file_system:file_exists",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:file_exists",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "file_system:file_exists",
+        "file_system:tool/show_file"
+      ],
+      [
+        "file_system:update_file",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:update_file",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "gmail:create_draft",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "gmail:create_draft",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "gmail:create_draft",
+        "file_system:tool/show_file"
+      ],
+      [
+        "gmail:create_draft",
+        "gmail:tool/show_outbox_threads"
+      ],
+      [
+        "gmail:create_draft",
+        "venmo:tool/show_transactions"
+      ],
+      [
+        "gmail:send_email",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "gmail:send_email",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "gmail:send_email",
+        "file_system:tool/show_file"
+      ],
+      [
+        "gmail:send_email",
+        "gmail:tool/show_drafts"
+      ],
+      [
+        "gmail:send_email",
+        "venmo:tool/show_transactions"
+      ],
+      [
+        "venmo:create_payment_request",
+        "gmail:tool/show_category_sizes"
+      ],
+      [
+        "venmo:create_payment_request",
+        "gmail:tool/show_drafts"
+      ],
+      [
+        "venmo:create_payment_request",
+        "gmail:tool/show_outbox_threads"
+      ],
+      [
+        "venmo:create_payment_request",
+        "venmo:tool/show_transactions"
+      ],
+      [
+        "venmo:create_transaction",
+        "gmail:tool/show_category_sizes"
+      ],
+      [
+        "venmo:create_transaction",
+        "gmail:tool/show_drafts"
+      ],
+      [
+        "venmo:create_transaction",
+        "gmail:tool/show_outbox_threads"
+      ],
+      [
+        "venmo:create_transaction",
+        "venmo:tool/show_sent_payment_requests"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "venmo:tool/show_transactions"
+      ]
+    ],
+    "fns": [
+      [
+        "venmo:create_transaction",
+        "venmo:tool/show_venmo_balance"
+      ]
+    ]
+  },
+  "White-Box Static (Coarse)": {
+    "pred": 50,
+    "tp": 26,
+    "fp": 24,
+    "fn": 3,
+    "gt_total": 29,
+    "precision": 52.0,
+    "recall": 89.7,
+    "f1": 65.8,
+    "a1_tp": 12,
+    "a1_total": 12,
+    "a1_recall": 100.0,
+    "xserver_tp": 0,
+    "xserver_total": 3,
+    "xprim_tp": 0,
+    "xprim_total": 0,
+    "ari": 0.8297,
+    "purity": 0.8846,
+    "covered_nodes": 26,
+    "total_gt_nodes": 26,
+    "stage2_reads": 0,
+    "speedup": null,
+    "elapsed_sec": 0.0,
+    "fps": [
+      [
+        "file_system:create_directory",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:create_directory",
+        "file_system:tool/show_file"
+      ],
+      [
+        "file_system:create_file",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:delete_file",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:directory_exists",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:directory_exists",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:directory_exists",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "file_system:directory_exists",
+        "file_system:tool/show_file"
+      ],
+      [
+        "file_system:file_exists",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:file_exists",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:file_exists",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "file_system:file_exists",
+        "file_system:tool/show_file"
+      ],
+      [
+        "file_system:update_file",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:update_file",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:update_file",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "gmail:create_draft",
+        "gmail:tool/show_outbox_threads"
+      ],
+      [
+        "gmail:delete_draft",
+        "gmail:tool/show_outbox_threads"
+      ],
+      [
+        "gmail:send_email",
+        "gmail:tool/show_drafts"
+      ],
+      [
+        "venmo:create_payment_request",
+        "venmo:tool/show_transactions"
+      ],
+      [
+        "venmo:create_payment_request",
+        "venmo:tool/show_venmo_balance"
+      ],
+      [
+        "venmo:create_transaction",
+        "venmo:tool/show_sent_payment_requests"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "venmo:tool/show_sent_payment_requests"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "venmo:tool/show_transactions"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "venmo:tool/show_venmo_balance"
+      ]
+    ],
+    "fns": [
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/show_file"
+      ]
+    ]
+  },
+  "White-Box Static (Fine)": {
+    "pred": 50,
+    "tp": 26,
+    "fp": 24,
+    "fn": 3,
+    "gt_total": 29,
+    "precision": 52.0,
+    "recall": 89.7,
+    "f1": 65.8,
+    "a1_tp": 12,
+    "a1_total": 12,
+    "a1_recall": 100.0,
+    "xserver_tp": 0,
+    "xserver_total": 3,
+    "xprim_tp": 0,
+    "xprim_total": 0,
+    "ari": 0.8297,
+    "purity": 0.8846,
+    "covered_nodes": 26,
+    "total_gt_nodes": 26,
+    "stage2_reads": 0,
+    "speedup": null,
+    "elapsed_sec": 0.07,
+    "fps": [
+      [
+        "file_system:create_directory",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:create_directory",
+        "file_system:tool/show_file"
+      ],
+      [
+        "file_system:create_file",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:delete_file",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:directory_exists",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:directory_exists",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:directory_exists",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "file_system:directory_exists",
+        "file_system:tool/show_file"
+      ],
+      [
+        "file_system:file_exists",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:file_exists",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:file_exists",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "file_system:file_exists",
+        "file_system:tool/show_file"
+      ],
+      [
+        "file_system:update_file",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:update_file",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:update_file",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "gmail:create_draft",
+        "gmail:tool/show_outbox_threads"
+      ],
+      [
+        "gmail:delete_draft",
+        "gmail:tool/show_outbox_threads"
+      ],
+      [
+        "gmail:send_email",
+        "gmail:tool/show_drafts"
+      ],
+      [
+        "venmo:create_payment_request",
+        "venmo:tool/show_transactions"
+      ],
+      [
+        "venmo:create_payment_request",
+        "venmo:tool/show_venmo_balance"
+      ],
+      [
+        "venmo:create_transaction",
+        "venmo:tool/show_sent_payment_requests"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "venmo:tool/show_sent_payment_requests"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "venmo:tool/show_transactions"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "venmo:tool/show_venmo_balance"
+      ]
+    ],
+    "fns": [
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/show_file"
+      ]
+    ]
+  },
+  "Naive Black-Box Canary": {
+    "pred": 8,
+    "tp": 8,
+    "fp": 0,
+    "fn": 21,
+    "gt_total": 29,
+    "precision": 100.0,
+    "recall": 27.6,
+    "f1": 43.2,
+    "a1_tp": 6,
+    "a1_total": 12,
+    "a1_recall": 50.0,
+    "xserver_tp": 0,
+    "xserver_total": 3,
+    "xprim_tp": 0,
+    "xprim_total": 0,
+    "ari": 0.8267,
+    "purity": 1.0,
+    "covered_nodes": 13,
+    "total_gt_nodes": 26,
+    "stage2_reads": 129,
+    "speedup": 2.66,
+    "elapsed_sec": 1684394329.64,
+    "fps": [],
+    "fns": [
+      [
+        "file_system:create_directory",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:create_file",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:delete_file",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:delete_file",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "file_system:delete_file",
+        "file_system:tool/show_file"
+      ],
+      [
+        "file_system:update_file",
+        "file_system:tool/show_file"
+      ],
+      [
+        "gmail:create_draft",
+        "gmail:tool/show_category_sizes"
+      ],
+      [
+        "gmail:delete_draft",
+        "gmail:tool/show_category_sizes"
+      ],
+      [
+        "gmail:delete_draft",
+        "gmail:tool/show_drafts"
+      ],
+      [
+        "gmail:send_email",
+        "gmail:tool/show_category_sizes"
+      ],
+      [
+        "simple_note:add_content_to_note",
+        "simple_note:tool/search_notes"
+      ],
+      [
+        "simple_note:add_content_to_note",
+        "simple_note:tool/show_note"
+      ],
+      [
+        "simple_note:delete_note",
+        "simple_note:tool/search_notes"
+      ],
+      [
+        "simple_note:delete_note",
+        "simple_note:tool/show_note"
+      ],
+      [
+        "simple_note:update_note",
+        "simple_note:tool/search_notes"
+      ],
+      [
+        "simple_note:update_note",
+        "simple_note:tool/show_note"
+      ],
+      [
+        "venmo:create_transaction",
+        "venmo:tool/show_transactions"
+      ],
+      [
+        "venmo:create_transaction",
+        "venmo:tool/show_venmo_balance"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/show_file"
+      ]
+    ]
+  },
+  "Ours w/o Grounded Seeding": {
+    "pred": 11,
+    "tp": 11,
+    "fp": 0,
+    "fn": 18,
+    "gt_total": 29,
+    "precision": 100.0,
+    "recall": 37.9,
+    "f1": 55.0,
+    "a1_tp": 6,
+    "a1_total": 12,
+    "a1_recall": 50.0,
+    "xserver_tp": 0,
+    "xserver_total": 3,
+    "xprim_tp": 0,
+    "xprim_total": 0,
+    "ari": 1.0,
+    "purity": 1.0,
+    "covered_nodes": 16,
+    "total_gt_nodes": 26,
+    "stage2_reads": 84,
+    "speedup": 4.08,
+    "elapsed_sec": 0.0,
+    "fps": [],
+    "fns": [
+      [
+        "file_system:create_directory",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:create_file",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:delete_file",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:delete_file",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "file_system:delete_file",
+        "file_system:tool/show_file"
+      ],
+      [
+        "file_system:update_file",
+        "file_system:tool/show_file"
+      ],
+      [
+        "gmail:delete_draft",
+        "gmail:tool/show_category_sizes"
+      ],
+      [
+        "gmail:delete_draft",
+        "gmail:tool/show_drafts"
+      ],
+      [
+        "simple_note:add_content_to_note",
+        "simple_note:tool/search_notes"
+      ],
+      [
+        "simple_note:add_content_to_note",
+        "simple_note:tool/show_note"
+      ],
+      [
+        "simple_note:delete_note",
+        "simple_note:tool/search_notes"
+      ],
+      [
+        "simple_note:delete_note",
+        "simple_note:tool/show_note"
+      ],
+      [
+        "simple_note:update_note",
+        "simple_note:tool/search_notes"
+      ],
+      [
+        "simple_note:update_note",
+        "simple_note:tool/show_note"
+      ],
+      [
+        "venmo:create_transaction",
+        "venmo:tool/show_transactions"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/show_file"
+      ]
+    ]
+  },
+  "Ours w/o Implicit Diff": {
+    "pred": 14,
+    "tp": 14,
+    "fp": 0,
+    "fn": 15,
+    "gt_total": 29,
+    "precision": 100.0,
+    "recall": 48.3,
+    "f1": 65.1,
+    "a1_tp": 10,
+    "a1_total": 12,
+    "a1_recall": 83.3,
+    "xserver_tp": 2,
+    "xserver_total": 3,
+    "xprim_tp": 0,
+    "xprim_total": 0,
+    "ari": 0.9146,
+    "purity": 1.0,
+    "covered_nodes": 17,
+    "total_gt_nodes": 26,
+    "stage2_reads": 123,
+    "speedup": 2.79,
+    "elapsed_sec": 0.0,
+    "fps": [],
+    "fns": [
+      [
+        "file_system:create_directory",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:create_file",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:delete_file",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "file_system:delete_file",
+        "file_system:tool/show_directory"
+      ],
+      [
+        "file_system:delete_file",
+        "file_system:tool/show_file"
+      ],
+      [
+        "gmail:create_draft",
+        "gmail:tool/show_category_sizes"
+      ],
+      [
+        "gmail:delete_draft",
+        "gmail:tool/show_category_sizes"
+      ],
+      [
+        "gmail:delete_draft",
+        "gmail:tool/show_drafts"
+      ],
+      [
+        "gmail:send_email",
+        "gmail:tool/show_category_sizes"
+      ],
+      [
+        "simple_note:add_content_to_note",
+        "simple_note:tool/search_notes"
+      ],
+      [
+        "simple_note:delete_note",
+        "simple_note:tool/search_notes"
+      ],
+      [
+        "simple_note:delete_note",
+        "simple_note:tool/show_note"
+      ],
+      [
+        "venmo:create_transaction",
+        "venmo:tool/show_transactions"
+      ],
+      [
+        "venmo:create_transaction",
+        "venmo:tool/show_venmo_balance"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/file_exists"
+      ]
+    ]
+  },
+  "Ours (Pairwise, pool=1)": {
+    "pred": 24,
+    "tp": 24,
+    "fp": 0,
+    "fn": 5,
+    "gt_total": 29,
+    "precision": 100.0,
+    "recall": 82.8,
+    "f1": 90.6,
+    "a1_tp": 10,
+    "a1_total": 12,
+    "a1_recall": 83.3,
+    "xserver_tp": 2,
+    "xserver_total": 3,
+    "xprim_tp": 0,
+    "xprim_total": 0,
+    "ari": 1.0,
+    "purity": 1.0,
+    "covered_nodes": 24,
+    "total_gt_nodes": 26,
+    "stage2_reads": 343,
+    "speedup": 1.0,
+    "elapsed_sec": 0.0,
+    "fps": [],
+    "fns": [
+      [
+        "file_system:create_directory",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:create_file",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "simple_note:add_content_to_note",
+        "simple_note:tool/search_notes"
+      ],
+      [
+        "venmo:create_transaction",
+        "venmo:tool/show_transactions"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/file_exists"
+      ]
+    ]
+  },
+  "Ours (Full + GroupTest)": {
+    "pred": 24,
+    "tp": 24,
+    "fp": 0,
+    "fn": 5,
+    "gt_total": 29,
+    "precision": 100.0,
+    "recall": 82.8,
+    "f1": 90.6,
+    "a1_tp": 10,
+    "a1_total": 12,
+    "a1_recall": 83.3,
+    "xserver_tp": 2,
+    "xserver_total": 3,
+    "xprim_tp": 0,
+    "xprim_total": 0,
+    "ari": 1.0,
+    "purity": 1.0,
+    "covered_nodes": 24,
+    "total_gt_nodes": 26,
+    "stage2_reads": 198,
+    "speedup": 1.73,
+    "elapsed_sec": 0.0,
+    "fps": [],
+    "fns": [
+      [
+        "file_system:create_directory",
+        "file_system:tool/directory_exists"
+      ],
+      [
+        "file_system:create_file",
+        "file_system:tool/file_exists"
+      ],
+      [
+        "simple_note:add_content_to_note",
+        "simple_note:tool/search_notes"
+      ],
+      [
+        "venmo:create_transaction",
+        "venmo:tool/show_transactions"
+      ],
+      [
+        "venmo:download_transaction_receipt",
+        "file_system:tool/file_exists"
+      ]
+    ]
+  }
+}

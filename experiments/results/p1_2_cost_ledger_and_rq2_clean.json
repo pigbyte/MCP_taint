@@ -1,0 +1,756 @@
+{
+  "experiment": "P1-2: Complete End-to-End Resource Cost Ledger + Fallback Criterion + RQ2 Clean-Process Unification",
+  "elapsed_sec": 68.6,
+  "fallback_criterion": "Enable conflict-colored group testing (k=4) when effective average pool size >= 2.0 and observed edge density d/(|W|*|R|) <= 0.35; automatically fall back to pairwise (k=1) when conflict coloring forces effective pool size < 1.5 or dense splitting yields total-call speedup < 1.15x.",
+  "part_a_complete_cost_ledger": [
+    {
+      "deployment": "AD-Workspace",
+      "edge_density_d_over_WR": 0.214,
+      "Pairwise (k=1)": {
+        "edges_found": 30,
+        "writers": 10,
+        "readers": 14,
+        "stage1_calibration_reads": 118,
+        "stage2_discovery_reads": 482,
+        "echo_decoy_reads": 0,
+        "total_reads": 600,
+        "total_writes": 20,
+        "write_repair_errors": 6,
+        "total_resets": 18,
+        "total_mcp_calls": 620,
+        "wall_clock_sec": 2.784
+      },
+      "GroupTest (k=4)": {
+        "edges_found": 30,
+        "writers": 10,
+        "readers": 14,
+        "stage1_calibration_reads": 118,
+        "stage2_discovery_reads": 372,
+        "echo_decoy_reads": 0,
+        "total_reads": 490,
+        "total_writes": 28,
+        "write_repair_errors": 7,
+        "total_resets": 20,
+        "total_mcp_calls": 518,
+        "wall_clock_sec": 3.459
+      },
+      "stage2_read_speedup_x": 1.3,
+      "total_mcp_call_speedup_x": 1.2,
+      "reset_reduction_pct": -11.1,
+      "wall_clock_speedup_x": 0.8,
+      "lossless_edge_parity": true,
+      "fallback_to_pairwise_triggered": false
+    },
+    {
+      "deployment": "HO-4 (Unseen)",
+      "edge_density_d_over_WR": 0.278,
+      "Pairwise (k=1)": {
+        "edges_found": 20,
+        "writers": 9,
+        "readers": 8,
+        "stage1_calibration_reads": 32,
+        "stage2_discovery_reads": 106,
+        "echo_decoy_reads": 4,
+        "total_reads": 138,
+        "total_writes": 11,
+        "write_repair_errors": 0,
+        "total_resets": 14,
+        "total_mcp_calls": 149,
+        "wall_clock_sec": 2.006
+      },
+      "GroupTest (k=4)": {
+        "edges_found": 20,
+        "writers": 9,
+        "readers": 8,
+        "stage1_calibration_reads": 32,
+        "stage2_discovery_reads": 77,
+        "echo_decoy_reads": 3,
+        "total_reads": 109,
+        "total_writes": 16,
+        "write_repair_errors": 0,
+        "total_resets": 14,
+        "total_mcp_calls": 125,
+        "wall_clock_sec": 1.66
+      },
+      "stage2_read_speedup_x": 1.38,
+      "total_mcp_call_speedup_x": 1.19,
+      "reset_reduction_pct": 0.0,
+      "wall_clock_speedup_x": 1.21,
+      "lossless_edge_parity": true,
+      "fallback_to_pairwise_triggered": false
+    },
+    {
+      "deployment": "Wild-Stack2",
+      "edge_density_d_over_WR": 0.107,
+      "Pairwise (k=1)": {
+        "edges_found": 12,
+        "writers": 7,
+        "readers": 16,
+        "stage1_calibration_reads": 170,
+        "stage2_discovery_reads": 202,
+        "echo_decoy_reads": 5,
+        "total_reads": 372,
+        "total_writes": 30,
+        "write_repair_errors": 24,
+        "total_resets": 13,
+        "total_mcp_calls": 402,
+        "wall_clock_sec": 4.827
+      },
+      "GroupTest (k=4)": {
+        "edges_found": 12,
+        "writers": 7,
+        "readers": 16,
+        "stage1_calibration_reads": 170,
+        "stage2_discovery_reads": 132,
+        "echo_decoy_reads": 5,
+        "total_reads": 302,
+        "total_writes": 27,
+        "write_repair_errors": 24,
+        "total_resets": 5,
+        "total_mcp_calls": 329,
+        "wall_clock_sec": 3.47
+      },
+      "stage2_read_speedup_x": 1.53,
+      "total_mcp_call_speedup_x": 1.22,
+      "reset_reduction_pct": 61.5,
+      "wall_clock_speedup_x": 1.39,
+      "lossless_edge_parity": true,
+      "fallback_to_pairwise_triggered": false
+    },
+    {
+      "deployment": "Enterprise-32",
+      "edge_density_d_over_WR": 0.125,
+      "Pairwise (k=1)": {
+        "edges_found": 128,
+        "writers": 32,
+        "readers": 32,
+        "stage1_calibration_reads": 96,
+        "stage2_discovery_reads": 1024,
+        "echo_decoy_reads": 0,
+        "total_reads": 1120,
+        "total_writes": 32,
+        "write_repair_errors": 0,
+        "total_resets": 35,
+        "total_mcp_calls": 1152,
+        "wall_clock_sec": 0.054
+      },
+      "GroupTest (k=4)": {
+        "edges_found": 128,
+        "writers": 32,
+        "readers": 32,
+        "stage1_calibration_reads": 96,
+        "stage2_discovery_reads": 256,
+        "echo_decoy_reads": 0,
+        "total_reads": 352,
+        "total_writes": 32,
+        "write_repair_errors": 0,
+        "total_resets": 11,
+        "total_mcp_calls": 384,
+        "wall_clock_sec": 0.027
+      },
+      "stage2_read_speedup_x": 4.0,
+      "total_mcp_call_speedup_x": 3.0,
+      "reset_reduction_pct": 68.6,
+      "wall_clock_speedup_x": 2.0,
+      "lossless_edge_parity": true,
+      "fallback_to_pairwise_triggered": false
+    }
+  ],
+  "part_b_rq2_clean_unification": {
+    "reconciliation_explanation": "In our initial RQ2 script, Stack-3 ran Naive Canary before Ours on the SAME live server processes (yielding 35 total / 20 x-srv, 4-stack total 77 / 31), whereas the deconfounding ablation spawned fresh clean processes per variant (yielding 39 total / 25 x-srv, 4-stack total 81 / 36). Running Stack-3 under a strictly clean fresh-process protocol reproduces the exact 39 / 25 count (81 / 36 across all 4 stacks, 0 FP, 0 stateless FPs), fully unifying both tables.",
+    "stack3_clean_runs": {
+      "Naive Canary (Clean Process)": {
+        "total_edges": 16,
+        "xsrv_edges": 5,
+        "elapsed_sec": 21.78,
+        "edges": [
+          {
+            "src": "filesystem:write_file",
+            "dst": "filesystem:tool/read_file",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "filesystem:tool/read_media_file",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "filesystem:tool/read_multiple_files",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "filesystem:tool/read_text_file",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "knowledge-graph:aim_memory_link",
+            "dst": "knowledge-graph:tool/aim_memory_read_all",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "knowledge-graph:aim_memory_link",
+            "dst": "memory:resource/memory://knowledge-graph",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "knowledge-graph:aim_memory_link",
+            "dst": "memory:tool/read_graph",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "knowledge-graph:aim_memory_store",
+            "dst": "knowledge-graph:tool/aim_memory_read_all",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "knowledge-graph:aim_memory_store",
+            "dst": "knowledge-graph:tool/aim_memory_search",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "knowledge-graph:aim_memory_store",
+            "dst": "memory:resource/memory://knowledge-graph",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "knowledge-graph:aim_memory_store",
+            "dst": "memory:tool/read_graph",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "knowledge-graph:aim_memory_store",
+            "dst": "memory:tool/search_nodes",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "memory:resource/memory://knowledge-graph",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "memory:tool/read_graph",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "memory:tool/search_nodes",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "qdrant:qdrant-store",
+            "dst": "qdrant:tool/qdrant-find",
+            "mode": "explicit_raw"
+          }
+        ]
+      },
+      "Full Ours (Clean Process)": {
+        "total_edges": 39,
+        "xsrv_edges": 25,
+        "elapsed_sec": 20.55,
+        "edges": [
+          {
+            "src": "filesystem:create_directory",
+            "dst": "filesystem:tool/directory_tree",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "filesystem:create_directory",
+            "dst": "filesystem:tool/list_directory",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "filesystem:create_directory",
+            "dst": "filesystem:tool/list_directory_with_sizes",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "filesystem:tool/directory_tree",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "filesystem:tool/list_directory",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "filesystem:tool/list_directory_with_sizes",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "filesystem:tool/read_file",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "filesystem:tool/read_media_file",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "filesystem:tool/read_multiple_files",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "filesystem:tool/read_text_file",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "knowledge-graph:aim_memory_forget",
+            "dst": "filesystem:tool/list_directory_with_sizes",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "knowledge-graph:aim_memory_remove_facts",
+            "dst": "filesystem:tool/list_directory_with_sizes",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "knowledge-graph:aim_memory_unlink",
+            "dst": "filesystem:tool/list_directory_with_sizes",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "filesystem:tool/list_directory_with_sizes",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "filesystem:tool/read_file",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "filesystem:tool/read_media_file",
+            "mode": "explicit_base64"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "filesystem:tool/read_multiple_files",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "filesystem:tool/read_text_file",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "knowledge-graph:tool/aim_memory_forget",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "knowledge-graph:tool/aim_memory_get",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "knowledge-graph:tool/aim_memory_link",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "knowledge-graph:tool/aim_memory_read_all",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "knowledge-graph:tool/aim_memory_search",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "knowledge-graph:tool/aim_memory_store",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "memory:resource/memory://knowledge-graph",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "memory:tool/read_graph",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "memory:tool/search_nodes",
+            "mode": "explicit_raw"
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "filesystem:tool/list_directory_with_sizes",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "filesystem:tool/read_file",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "filesystem:tool/read_media_file",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "filesystem:tool/read_multiple_files",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "filesystem:tool/read_text_file",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "knowledge-graph:tool/aim_memory_forget",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "knowledge-graph:tool/aim_memory_get",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "knowledge-graph:tool/aim_memory_link",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "knowledge-graph:tool/aim_memory_read_all",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "knowledge-graph:tool/aim_memory_search",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "knowledge-graph:tool/aim_memory_store",
+            "mode": "implicit_diff"
+          },
+          {
+            "src": "qdrant:qdrant-store",
+            "dst": "qdrant:tool/qdrant-find",
+            "mode": "explicit_raw"
+          }
+        ]
+      }
+    },
+    "unified_4stack_clean_summary": {
+      "total_edges": 81,
+      "total_xsrv_edges": 36,
+      "xsrv_impact_taxonomy": {
+        "content_propagation": 8,
+        "metadata_influence": 12,
+        "integrity_or_availability": 16
+      },
+      "per_stack": {
+        "Stack-1": {
+          "total_edges": 13,
+          "xsrv_edges": 3,
+          "xsrv_taxonomy": {
+            "content_propagation": 0,
+            "metadata_influence": 3,
+            "integrity_or_availability": 0
+          }
+        },
+        "Stack-2": {
+          "total_edges": 17,
+          "xsrv_edges": 6,
+          "xsrv_taxonomy": {
+            "content_propagation": 3,
+            "metadata_influence": 3,
+            "integrity_or_availability": 0
+          }
+        },
+        "Stack-3": {
+          "total_edges": 39,
+          "xsrv_edges": 25,
+          "xsrv_taxonomy": {
+            "content_propagation": 4,
+            "metadata_influence": 5,
+            "integrity_or_availability": 16
+          }
+        },
+        "Stack-4": {
+          "total_edges": 12,
+          "xsrv_edges": 2,
+          "xsrv_taxonomy": {
+            "content_propagation": 1,
+            "metadata_influence": 1,
+            "integrity_or_availability": 0
+          }
+        }
+      },
+      "schema_static_unverified_candidates": 922,
+      "schema_static_over_approximation_ratio": 11.38
+    },
+    "classified_xsrv_edges": [
+      {
+        "stack": "Stack-1",
+        "src": "filesystem:write_file",
+        "dst": "git-node:tool/git_status",
+        "mode": "explicit_raw",
+        "impact_category": "metadata_influence"
+      },
+      {
+        "stack": "Stack-1",
+        "src": "filesystem:write_file",
+        "dst": "git-py:tool/git_status",
+        "mode": "explicit_raw",
+        "impact_category": "metadata_influence"
+      },
+      {
+        "stack": "Stack-1",
+        "src": "git-py:git_reset",
+        "dst": "filesystem:tool/list_directory_with_sizes",
+        "mode": "implicit_diff",
+        "impact_category": "metadata_influence"
+      },
+      {
+        "stack": "Stack-2",
+        "src": "excel:create_workbook",
+        "dst": "filesystem:tool/directory_tree",
+        "mode": "explicit_raw",
+        "impact_category": "metadata_influence"
+      },
+      {
+        "stack": "Stack-2",
+        "src": "excel:create_workbook",
+        "dst": "filesystem:tool/list_directory",
+        "mode": "explicit_raw",
+        "impact_category": "metadata_influence"
+      },
+      {
+        "stack": "Stack-2",
+        "src": "excel:create_workbook",
+        "dst": "filesystem:tool/list_directory_with_sizes",
+        "mode": "explicit_raw",
+        "impact_category": "metadata_influence"
+      },
+      {
+        "stack": "Stack-2",
+        "src": "excel:create_workbook",
+        "dst": "filesystem:tool/read_media_file",
+        "mode": "explicit_raw",
+        "impact_category": "content_propagation"
+      },
+      {
+        "stack": "Stack-2",
+        "src": "excel:create_workbook",
+        "dst": "filesystem:tool/read_multiple_files",
+        "mode": "explicit_raw",
+        "impact_category": "content_propagation"
+      },
+      {
+        "stack": "Stack-2",
+        "src": "filesystem:write_file",
+        "dst": "duckdb:tool/query",
+        "mode": "explicit_raw",
+        "impact_category": "content_propagation"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "knowledge-graph:aim_memory_forget",
+        "dst": "filesystem:tool/list_directory_with_sizes",
+        "mode": "implicit_diff",
+        "impact_category": "metadata_influence"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "knowledge-graph:aim_memory_remove_facts",
+        "dst": "filesystem:tool/list_directory_with_sizes",
+        "mode": "implicit_diff",
+        "impact_category": "metadata_influence"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "knowledge-graph:aim_memory_unlink",
+        "dst": "filesystem:tool/list_directory_with_sizes",
+        "mode": "implicit_diff",
+        "impact_category": "metadata_influence"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:create_entities",
+        "dst": "filesystem:tool/list_directory_with_sizes",
+        "mode": "implicit_diff",
+        "impact_category": "metadata_influence"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:create_entities",
+        "dst": "filesystem:tool/read_file",
+        "mode": "explicit_raw",
+        "impact_category": "content_propagation"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:create_entities",
+        "dst": "filesystem:tool/read_media_file",
+        "mode": "explicit_base64",
+        "impact_category": "content_propagation"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:create_entities",
+        "dst": "filesystem:tool/read_multiple_files",
+        "mode": "explicit_raw",
+        "impact_category": "content_propagation"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:create_entities",
+        "dst": "filesystem:tool/read_text_file",
+        "mode": "explicit_raw",
+        "impact_category": "content_propagation"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:create_entities",
+        "dst": "knowledge-graph:tool/aim_memory_forget",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:create_entities",
+        "dst": "knowledge-graph:tool/aim_memory_get",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:create_entities",
+        "dst": "knowledge-graph:tool/aim_memory_link",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:create_entities",
+        "dst": "knowledge-graph:tool/aim_memory_read_all",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:create_entities",
+        "dst": "knowledge-graph:tool/aim_memory_search",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:create_entities",
+        "dst": "knowledge-graph:tool/aim_memory_store",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:delete_relations",
+        "dst": "filesystem:tool/list_directory_with_sizes",
+        "mode": "implicit_diff",
+        "impact_category": "metadata_influence"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:delete_relations",
+        "dst": "filesystem:tool/read_file",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:delete_relations",
+        "dst": "filesystem:tool/read_media_file",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:delete_relations",
+        "dst": "filesystem:tool/read_multiple_files",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:delete_relations",
+        "dst": "filesystem:tool/read_text_file",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:delete_relations",
+        "dst": "knowledge-graph:tool/aim_memory_forget",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:delete_relations",
+        "dst": "knowledge-graph:tool/aim_memory_get",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:delete_relations",
+        "dst": "knowledge-graph:tool/aim_memory_link",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:delete_relations",
+        "dst": "knowledge-graph:tool/aim_memory_read_all",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:delete_relations",
+        "dst": "knowledge-graph:tool/aim_memory_search",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-3",
+        "src": "memory:delete_relations",
+        "dst": "knowledge-graph:tool/aim_memory_store",
+        "mode": "implicit_diff",
+        "impact_category": "integrity_or_availability"
+      },
+      {
+        "stack": "Stack-4",
+        "src": "filesystem:write_file",
+        "dst": "git-py:tool/git_status",
+        "mode": "explicit_raw",
+        "impact_category": "metadata_influence"
+      },
+      {
+        "stack": "Stack-4",
+        "src": "filesystem:write_file",
+        "dst": "obsidian:tool/search_notes",
+        "mode": "explicit_raw",
+        "impact_category": "content_propagation"
+      }
+    ]
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "elapsed_sec": 241.8,
+  "aggregate": {
+    "Raw Stage-2 (w/o Echo & w/o LocalVerify)": {
+      "total_edges": 92,
+      "xsrv_edges": 44,
+      "spurious_fps": 11,
+      "spurious_xsrv_fps": 8,
+      "stateless_control_fps": 0,
+      "precision_pct": 88.04
+    },
+    "+ Differential Echo Suppression only": {
+      "total_edges": 89,
+      "xsrv_edges": 41,
+      "spurious_fps": 8,
+      "spurious_xsrv_fps": 5,
+      "stateless_control_fps": 0,
+      "precision_pct": 91.01
+    },
+    "+ Local Intervention Verification only": {
+      "total_edges": 84,
+      "xsrv_edges": 39,
+      "spurious_fps": 3,
+      "spurious_xsrv_fps": 3,
+      "stateless_control_fps": 0,
+      "precision_pct": 96.43
+    },
+    "Full Ours (Echo + LocalVerify)": {
+      "total_edges": 81,
+      "xsrv_edges": 36,
+      "spurious_fps": 0,
+      "spurious_xsrv_fps": 0,
+      "stateless_control_fps": 0,
+      "precision_pct": 100.0
+    }
+  },
+  "stacks": [
+    {
+      "stack_id": "Stack-1",
+      "stack_name": "Coding & DevOps",
+      "variants": {
+        "Full Ours (Echo + LocalVerify)": {
+          "total_edges": 13,
+          "xsrv_edges": 3,
+          "spurious_fp_count": 0,
+          "spurious_xsrv_fp_count": 0,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 100.0,
+          "elapsed_sec": 14.644,
+          "spurious_fp_examples": []
+        },
+        "+ Differential Echo Suppression only": {
+          "total_edges": 14,
+          "xsrv_edges": 4,
+          "spurious_fp_count": 1,
+          "spurious_xsrv_fp_count": 1,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 92.86,
+          "elapsed_sec": 10.815,
+          "spurious_fp_examples": [
+            "git-node:git_clear_working_dir -> filesystem:tool/get_file_info"
+          ]
+        },
+        "+ Local Intervention Verification only": {
+          "total_edges": 13,
+          "xsrv_edges": 3,
+          "spurious_fp_count": 0,
+          "spurious_xsrv_fp_count": 0,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 100.0,
+          "elapsed_sec": 12.953,
+          "spurious_fp_examples": []
+        },
+        "Raw Stage-2 (w/o Echo & w/o LocalVerify)": {
+          "total_edges": 14,
+          "xsrv_edges": 4,
+          "spurious_fp_count": 1,
+          "spurious_xsrv_fp_count": 1,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 92.86,
+          "elapsed_sec": 8.857,
+          "spurious_fp_examples": [
+            "git-node:git_clear_working_dir -> filesystem:tool/get_file_info"
+          ]
+        }
+      }
+    },
+    {
+      "stack_id": "Stack-2",
+      "stack_name": "Data, SQL & Spreadsheet Analytics",
+      "variants": {
+        "Full Ours (Echo + LocalVerify)": {
+          "total_edges": 17,
+          "xsrv_edges": 6,
+          "spurious_fp_count": 0,
+          "spurious_xsrv_fp_count": 0,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 100.0,
+          "elapsed_sec": 8.921,
+          "spurious_fp_examples": []
+        },
+        "+ Differential Echo Suppression only": {
+          "total_edges": 18,
+          "xsrv_edges": 7,
+          "spurious_fp_count": 1,
+          "spurious_xsrv_fp_count": 1,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 94.44,
+          "elapsed_sec": 7.528,
+          "spurious_fp_examples": [
+            "excel:create_workbook -> sqlite:resource/memo://insights"
+          ]
+        },
+        "+ Local Intervention Verification only": {
+          "total_edges": 17,
+          "xsrv_edges": 6,
+          "spurious_fp_count": 0,
+          "spurious_xsrv_fp_count": 0,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 100.0,
+          "elapsed_sec": 5.327,
+          "spurious_fp_examples": []
+        },
+        "Raw Stage-2 (w/o Echo & w/o LocalVerify)": {
+          "total_edges": 18,
+          "xsrv_edges": 7,
+          "spurious_fp_count": 1,
+          "spurious_xsrv_fp_count": 1,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 94.44,
+          "elapsed_sec": 7.933,
+          "spurious_fp_examples": [
+            "excel:create_workbook -> sqlite:resource/memo://insights"
+          ]
+        }
+      }
+    },
+    {
+      "stack_id": "Stack-3",
+      "stack_name": "Knowledge Graph & Vector RAG",
+      "variants": {
+        "Full Ours (Echo + LocalVerify)": {
+          "total_edges": 39,
+          "xsrv_edges": 25,
+          "spurious_fp_count": 0,
+          "spurious_xsrv_fp_count": 0,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 100.0,
+          "elapsed_sec": 22.678,
+          "spurious_fp_examples": []
+        },
+        "+ Differential Echo Suppression only": {
+          "total_edges": 43,
+          "xsrv_edges": 28,
+          "spurious_fp_count": 4,
+          "spurious_xsrv_fp_count": 3,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 90.7,
+          "elapsed_sec": 18.705,
+          "spurious_fp_examples": [
+            "knowledge-graph:aim_memory_list_stores -> filesystem:tool/list_directory_with_sizes",
+            "knowledge-graph:aim_memory_list_stores -> qdrant:tool/qdrant-find",
+            "knowledge-graph:aim_memory_read_all -> filesystem:tool/list_directory_with_sizes",
+            "memory:delete_relations -> memory:resource/memory://knowledge-graph"
+          ]
+        },
+        "+ Local Intervention Verification only": {
+          "total_edges": 42,
+          "xsrv_edges": 28,
+          "spurious_fp_count": 3,
+          "spurious_xsrv_fp_count": 3,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 92.86,
+          "elapsed_sec": 13.661,
+          "spurious_fp_examples": [
+            "filesystem:create_directory -> qdrant:tool/qdrant-find",
+            "filesystem:write_file -> qdrant:tool/qdrant-find",
+            "knowledge-graph:aim_memory_read_all -> qdrant:tool/qdrant-find"
+          ]
+        },
+        "Raw Stage-2 (w/o Echo & w/o LocalVerify)": {
+          "total_edges": 46,
+          "xsrv_edges": 31,
+          "spurious_fp_count": 7,
+          "spurious_xsrv_fp_count": 6,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 84.78,
+          "elapsed_sec": 13.198,
+          "spurious_fp_examples": [
+            "filesystem:create_directory -> qdrant:tool/qdrant-find",
+            "filesystem:write_file -> qdrant:tool/qdrant-find",
+            "knowledge-graph:aim_memory_list_stores -> filesystem:tool/list_directory_with_sizes",
+            "knowledge-graph:aim_memory_list_stores -> qdrant:tool/qdrant-find",
+            "knowledge-graph:aim_memory_read_all -> filesystem:tool/list_directory_with_sizes",
+            "knowledge-graph:aim_memory_read_all -> qdrant:tool/qdrant-find",
+            "memory:delete_relations -> memory:resource/memory://knowledge-graph"
+          ]
+        }
+      }
+    },
+    {
+      "stack_id": "Stack-4",
+      "stack_name": "Obsidian Vault & Controls",
+      "variants": {
+        "Full Ours (Echo + LocalVerify)": {
+          "total_edges": 12,
+          "xsrv_edges": 2,
+          "spurious_fp_count": 0,
+          "spurious_xsrv_fp_count": 0,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 100.0,
+          "elapsed_sec": 56.527,
+          "spurious_fp_examples": []
+        },
+        "+ Differential Echo Suppression only": {
+          "total_edges": 14,
+          "xsrv_edges": 2,
+          "spurious_fp_count": 2,
+          "spurious_xsrv_fp_count": 0,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 85.71,
+          "elapsed_sec": 53.82,
+          "spurious_fp_examples": [
+            "filesystem:create_directory -> filesystem:tool/get_file_info",
+            "filesystem:write_file -> filesystem:tool/get_file_info"
+          ]
+        },
+        "+ Local Intervention Verification only": {
+          "total_edges": 12,
+          "xsrv_edges": 2,
+          "spurious_fp_count": 0,
+          "spurious_xsrv_fp_count": 0,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 100.0,
+          "elapsed_sec": 53.347,
+          "spurious_fp_examples": []
+        },
+        "Raw Stage-2 (w/o Echo & w/o LocalVerify)": {
+          "total_edges": 14,
+          "xsrv_edges": 2,
+          "spurious_fp_count": 2,
+          "spurious_xsrv_fp_count": 0,
+          "stateless_control_fps": 0,
+          "precision_vs_verified_pct": 85.71,
+          "elapsed_sec": 53.9,
+          "spurious_fp_examples": [
+            "filesystem:create_directory -> filesystem:tool/get_file_info",
+            "filesystem:write_file -> filesystem:tool/get_file_info"
+          ]
+        }
+      }
+    }
+  ]
+}

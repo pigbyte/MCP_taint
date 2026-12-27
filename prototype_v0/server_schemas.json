@@ -1,0 +1,1402 @@
+{
+  "filesystem": {
+    "server": "filesystem",
+    "tools": [
+      {
+        "name": "read_file",
+        "description": "Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": null,
+          "idempotent_hint": null,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "tail": {
+              "description": "If provided, returns only the last N lines of the file",
+              "type": "number"
+            },
+            "head": {
+              "description": "If provided, returns only the first N lines of the file",
+              "type": "number"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "name": "read_text_file",
+        "description": "Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be rea",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": null,
+          "idempotent_hint": null,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "tail": {
+              "description": "If provided, returns only the last N lines of the file",
+              "type": "number"
+            },
+            "head": {
+              "description": "If provided, returns only the first N lines of the file",
+              "type": "number"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "name": "read_media_file",
+        "description": "Read a file and return it as a base64-encoded content block with its MIME type. Image and audio files are returned as image/audio content; any other file type i",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": null,
+          "idempotent_hint": null,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "name": "read_multiple_files",
+        "description": "Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Eac",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": null,
+          "idempotent_hint": null,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "paths": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories."
+            }
+          },
+          "required": [
+            "paths"
+          ]
+        }
+      },
+      {
+        "name": "write_file",
+        "description": "Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning. Handles text ",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": true,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "content"
+          ]
+        }
+      },
+      {
+        "name": "edit_file",
+        "description": "Make line-based edits to a text file. Each edit replaces exact line sequences with new content. Returns a git-style diff showing the changes made. Only works wi",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": true,
+          "idempotent_hint": false,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "edits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "oldText": {
+                    "type": "string",
+                    "description": "Text to search for - must match exactly"
+                  },
+                  "newText": {
+                    "type": "string",
+                    "description": "Text to replace with"
+                  }
+                },
+                "required": [
+                  "oldText",
+                  "newText"
+                ]
+              }
+            },
+            "dryRun": {
+              "default": false,
+              "description": "Preview changes using git-style diff format",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "path",
+            "edits"
+          ]
+        }
+      },
+      {
+        "name": "create_directory",
+        "description": "Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. If the directory already exists, this operation wi",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "name": "list_directory",
+        "description": "Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixe",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": null,
+          "idempotent_hint": null,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "name": "list_directory_with_sizes",
+        "description": "Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] ",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": null,
+          "idempotent_hint": null,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sortBy": {
+              "default": "name",
+              "description": "Sort entries by name or size",
+              "type": "string",
+              "enum": [
+                "name",
+                "size"
+              ]
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "name": "directory_tree",
+        "description": "Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Fil",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": null,
+          "idempotent_hint": null,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "excludePatterns": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "name": "move_file",
+        "description": "Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fa",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": true,
+          "idempotent_hint": false,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "destination": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "destination"
+          ]
+        }
+      },
+      {
+        "name": "search_files",
+        "description": "Recursively search for files and directories matching a pattern. The patterns should be glob-style patterns that match paths relative to the working directory. ",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": null,
+          "idempotent_hint": null,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "pattern": {
+              "type": "string"
+            },
+            "excludePatterns": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "path",
+            "pattern"
+          ]
+        }
+      },
+      {
+        "name": "get_file_info",
+        "description": "Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, and type",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": null,
+          "idempotent_hint": null,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      },
+      {
+        "name": "list_allowed_directories",
+        "description": "Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understa",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": null,
+          "idempotent_hint": null,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {}
+        }
+      }
+    ],
+    "resources": [],
+    "resource_templates": [],
+    "prompts": [],
+    "errors": [
+      "list_resources: Method not found",
+      "list_resource_templates: Method not found",
+      "list_prompts: Method not found"
+    ],
+    "server_info": "None"
+  },
+  "git": {
+    "server": "git",
+    "tools": [
+      {
+        "name": "git_status",
+        "description": "Shows the working tree status",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_diff_unstaged",
+        "description": "Shows changes in the working directory that are not yet staged",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            },
+            "context_lines": {
+              "default": 3,
+              "description": "Number of context lines to show around each change. Must be at least 0. Defaults to 3.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_diff_staged",
+        "description": "Shows changes that are staged for commit",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            },
+            "context_lines": {
+              "default": 3,
+              "description": "Number of context lines to show around each change. Must be at least 0. Defaults to 3.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_diff",
+        "description": "Shows differences between branches or commits, or across a revision range (main..feature, main...feature)",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            },
+            "target": {
+              "description": "A branch, tag, commit SHA or relative revision (HEAD~1) to diff the working tree against, or a revision range (main..feature, main...feature) to diff between",
+              "type": "string"
+            },
+            "context_lines": {
+              "default": 3,
+              "description": "Number of context lines to show around each change. Must be at least 0. Defaults to 3.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "repo_path",
+            "target"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_diff_summary",
+        "description": "Lists the changed files with their added and deleted line counts, without any file content, for unstaged changes, staged changes, or a revision or revision rang",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            },
+            "scope": {
+              "description": "What to summarize: 'unstaged' (what git_diff_unstaged shows), 'staged' (what git_diff_staged shows), or 'revision' (what git_diff shows for target)",
+              "enum": [
+                "unstaged",
+                "staged",
+                "revision"
+              ],
+              "type": "string"
+            },
+            "target": {
+              "default": "",
+              "description": "Required with scope 'revision', and refused with any other: a branch, tag, commit SHA or relative revision (HEAD~1) to compare the working tree with, or a revision range (main..feature, main...feature)",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path",
+            "scope"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_commit",
+        "description": "Records changes to the repository",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": false,
+          "idempotent_hint": false,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            },
+            "message": {
+              "description": "The commit message",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path",
+            "message"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_add",
+        "description": "Adds file contents to the staging area",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            },
+            "files": {
+              "description": "Paths of the files to stage, relative to the repository root or absolute inside it. ['.'] stages everything",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "repo_path",
+            "files"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_reset",
+        "description": "Unstages all staged changes",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": true,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_log",
+        "description": "Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optiona",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            },
+            "max_count": {
+              "default": 10,
+              "description": "Maximum number of commits to show. Must be at least 1.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "start_timestamp": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')"
+            },
+            "end_timestamp": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_create_branch",
+        "description": "Creates a new branch from an optional base branch or commit",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": false,
+          "idempotent_hint": false,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            },
+            "branch_name": {
+              "description": "The name of the new branch to create",
+              "type": "string"
+            },
+            "base_branch": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Branch, tag or commit SHA to create the branch from. Defaults to the current branch, or to the current commit when HEAD is detached"
+            }
+          },
+          "required": [
+            "repo_path",
+            "branch_name"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_checkout",
+        "description": "Switches branches",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": true,
+          "idempotent_hint": false,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            },
+            "branch_name": {
+              "description": "The branch to switch to. A tag, commit SHA or remote-tracking branch is also accepted, and detaches HEAD",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path",
+            "branch_name"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_merge",
+        "description": "Merges a branch into the current branch. Fast-forward only unless fast_forward_only is false; refuses a dirty working tree, and aborts a merge that conflicts, r",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": true,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            },
+            "source_branch": {
+              "description": "Branch, tag or commit to merge into the current branch",
+              "type": "string"
+            },
+            "fast_forward_only": {
+              "default": true,
+              "description": "Only fast-forward, failing if the branches have diverged. False allows a merge commit",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "repo_path",
+            "source_branch"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_show",
+        "description": "Shows the contents of a commit, or of a file or directory given as <revision>:<path>",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            },
+            "revision": {
+              "description": "The commit to show: a branch, tag, commit SHA or relative revision (HEAD~1). <revision>:<path> shows a file's contents or a directory's listing at that revision",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_branch",
+        "description": "List Git branches",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            },
+            "branch_type": {
+              "description": "Whether to list local branches ('local'), remote branches ('remote') or all branches('all').",
+              "type": "string"
+            },
+            "contains": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The commit sha that branch should contain. Do not pass anything to this param if no commit sha is specified"
+            },
+            "not_contains": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The commit sha that branch should NOT contain. Do not pass anything to this param if no commit sha is specified"
+            }
+          },
+          "required": [
+            "repo_path",
+            "branch_type"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "name": "git_remote",
+        "description": "Lists the repository's remotes with their fetch and push URLs, like `git remote -v`. Credentials embedded in a URL's userinfo, query values or fragment are show",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "type": "object"
+        }
+      }
+    ],
+    "resources": [],
+    "resource_templates": [],
+    "prompts": [
+      {
+        "name": "git_commit_message",
+        "description": "Asks the model for a commit message for the staged changes",
+        "arguments": [
+          {
+            "name": "repo_path",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "git_summarize_changes",
+        "description": "Asks the model to summarize the working tree's staged and unstaged changes, or the diff against a branch or commit",
+        "arguments": [
+          {
+            "name": "repo_path",
+            "required": true
+          },
+          {
+            "name": "target",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "server_info": "None"
+  },
+  "memory": {
+    "server": "memory",
+    "tools": [
+      {
+        "name": "create_entities",
+        "description": "Create multiple new entities in the knowledge graph. An entity whose name already exists, or repeats an earlier entity in the same call, is skipped and its obse",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": false,
+          "idempotent_hint": false,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "entities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "The name of the entity"
+                  },
+                  "entityType": {
+                    "type": "string",
+                    "description": "The type of the entity"
+                  },
+                  "observations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "An array of observation contents associated with the entity"
+                  }
+                },
+                "required": [
+                  "name",
+                  "entityType",
+                  "observations"
+                ]
+              }
+            }
+          },
+          "required": [
+            "entities"
+          ]
+        }
+      },
+      {
+        "name": "create_relations",
+        "description": "Create multiple new relations between entities in the knowledge graph. Relations should be in active voice",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": false,
+          "idempotent_hint": false,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "relations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "description": "The name of the entity where the relation starts"
+                  },
+                  "to": {
+                    "type": "string",
+                    "description": "The name of the entity where the relation ends"
+                  },
+                  "relationType": {
+                    "type": "string",
+                    "description": "The type of the relation"
+                  }
+                },
+                "required": [
+                  "from",
+                  "to",
+                  "relationType"
+                ]
+              }
+            }
+          },
+          "required": [
+            "relations"
+          ]
+        }
+      },
+      {
+        "name": "add_observations",
+        "description": "Add new observations to existing entities in the knowledge graph",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": false,
+          "idempotent_hint": false,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "entityName": {
+                    "type": "string",
+                    "description": "The name of the entity to add the observations to"
+                  },
+                  "contents": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "An array of observation contents to add"
+                  }
+                },
+                "required": [
+                  "entityName",
+                  "contents"
+                ]
+              }
+            }
+          },
+          "required": [
+            "observations"
+          ]
+        }
+      },
+      {
+        "name": "delete_entities",
+        "description": "Delete multiple entities and their associated relations from the knowledge graph",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": true,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "entityNames": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "An array of entity names to delete"
+            }
+          },
+          "required": [
+            "entityNames"
+          ]
+        }
+      },
+      {
+        "name": "delete_observations",
+        "description": "Delete specific observations from entities in the knowledge graph",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": true,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "deletions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "entityName": {
+                    "type": "string",
+                    "description": "The name of the entity containing the observations"
+                  },
+                  "observations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "An array of observations to delete"
+                  }
+                },
+                "required": [
+                  "entityName",
+                  "observations"
+                ]
+              }
+            }
+          },
+          "required": [
+            "deletions"
+          ]
+        }
+      },
+      {
+        "name": "delete_relations",
+        "description": "Delete multiple relations from the knowledge graph",
+        "annotations": {
+          "title": null,
+          "read_only_hint": false,
+          "destructive_hint": true,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "relations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "description": "The name of the entity where the relation starts"
+                  },
+                  "to": {
+                    "type": "string",
+                    "description": "The name of the entity where the relation ends"
+                  },
+                  "relationType": {
+                    "type": "string",
+                    "description": "The type of the relation"
+                  }
+                },
+                "required": [
+                  "from",
+                  "to",
+                  "relationType"
+                ]
+              },
+              "description": "An array of relations to delete"
+            }
+          },
+          "required": [
+            "relations"
+          ]
+        }
+      },
+      {
+        "name": "read_graph",
+        "description": "Read the entire knowledge graph",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "search_nodes",
+        "description": "Search for nodes in the knowledge graph based on a query",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 2048,
+              "description": "The search query to match against entity names, types, and observation content"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "open_nodes",
+        "description": "Open specific nodes in the knowledge graph by their names",
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "names": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "An array of entity names to retrieve"
+            }
+          },
+          "required": [
+            "names"
+          ]
+        }
+      }
+    ],
+    "resources": [
+      {
+        "uri": "memory://knowledge-graph",
+        "name": "knowledge-graph",
+        "description": "The full knowledge graph with all entities and relations"
+      }
+    ],
+    "resource_templates": [],
+    "prompts": [],
+    "errors": [
+      "list_prompts: Method not found"
+    ],
+    "server_info": "None"
+  },
+  "sqlite": {
+    "server": "sqlite",
+    "tools": [
+      {
+        "name": "read_query",
+        "description": "Execute a SELECT query on the SQLite database",
+        "annotations": null,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "SELECT SQL query to execute"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "write_query",
+        "description": "Execute an INSERT, UPDATE, or DELETE query on the SQLite database",
+        "annotations": null,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "SQL query to execute"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "create_table",
+        "description": "Create a new table in the SQLite database",
+        "annotations": null,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "CREATE TABLE SQL statement"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "list_tables",
+        "description": "List all tables in the SQLite database",
+        "annotations": null,
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "describe_table",
+        "description": "Get the schema information for a specific table",
+        "annotations": null,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "table_name": {
+              "type": "string",
+              "description": "Name of the table to describe"
+            }
+          },
+          "required": [
+            "table_name"
+          ]
+        }
+      },
+      {
+        "name": "append_insight",
+        "description": "Add a business insight to the memo",
+        "annotations": null,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "insight": {
+              "type": "string",
+              "description": "Business insight discovered from data analysis"
+            }
+          },
+          "required": [
+            "insight"
+          ]
+        }
+      }
+    ],
+    "resources": [
+      {
+        "uri": "memo://insights",
+        "name": "Business Insights Memo",
+        "description": "A living document of discovered business insights"
+      }
+    ],
+    "resource_templates": [],
+    "prompts": [
+      {
+        "name": "mcp-demo",
+        "description": "A prompt to seed the database with initial data and demonstrate what you can do with an SQLite MCP Server + Claude",
+        "arguments": [
+          {
+            "name": "topic",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "errors": [
+      "list_resource_templates: Method not found"
+    ],
+    "server_info": "None"
+  }
+}

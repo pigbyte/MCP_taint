@@ -1,0 +1,1556 @@
+{
+  "stats": {
+    "interventions": 21,
+    "write_calls": 21,
+    "read_calls": 2565
+  },
+  "edges": [
+    {
+      "src": "filesystem:create_directory",
+      "dst": "filesystem:tool/directory_tree",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "filesystem:create_directory",
+      "dst": "filesystem:tool/get_file_info",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/dir_TAINT_MKDIR_95631fec, len:64->109)"
+    },
+    {
+      "src": "filesystem:create_directory",
+      "dst": "filesystem:tool/list_directory",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes)"
+    },
+    {
+      "src": "filesystem:create_directory",
+      "dst": "filesystem:tool/list_directory_with_sizes",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes)"
+    },
+    {
+      "src": "filesystem:create_directory",
+      "dst": "filesystem:tool/read_file",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/dir_TAINT_MKDIR_95631fec, len:64->50)"
+    },
+    {
+      "src": "filesystem:create_directory",
+      "dst": "filesystem:tool/read_media_file",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/dir_TAINT_MKDIR_95631fec, len:64->50)"
+    },
+    {
+      "src": "filesystem:create_directory",
+      "dst": "filesystem:tool/read_multiple_files",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=batch, len:552->478)"
+    },
+    {
+      "src": "filesystem:create_directory",
+      "dst": "filesystem:tool/read_text_file",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/dir_TAINT_MKDIR_95631fec, len:64->50)"
+    },
+    {
+      "src": "filesystem:create_directory",
+      "dst": "filesystem:tool/search_files",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "filesystem:tool/get_file_info",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/onboarding.md, len:108->108)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "filesystem:tool/list_directory_with_sizes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes, len:100->100)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "filesystem:tool/read_file",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/onboarding.md)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "filesystem:tool/read_media_file",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(ENCODED_BASE64, cap=True, tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/onboarding.md)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "filesystem:tool/read_multiple_files",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=batch)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "filesystem:tool/read_text_file",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/onboarding.md)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "git:prompt/git_commit_message",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": true,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "git:prompt/git_summarize_changes",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": true,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "git:tool/git_diff",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=target:HEAD)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "git:tool/git_diff_staged",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "git:tool/git_diff_summary",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=scope:unstaged, len:12->64)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "git:tool/git_diff_unstaged",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "git:tool/git_show",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=rev:HEAD)"
+    },
+    {
+      "src": "filesystem:edit_file",
+      "dst": "git:tool/git_status",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:71->282)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "filesystem:tool/directory_tree",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "filesystem:tool/get_file_info",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/onboarding.md, len:108->64)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "filesystem:tool/list_directory",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "filesystem:tool/list_directory_with_sizes",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "filesystem:tool/read_file",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/moved_TAINT_MOVE_cf179269.md, len:64->107)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "filesystem:tool/read_media_file",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/moved_TAINT_MOVE_cf179269.md, len:64->144)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "filesystem:tool/read_multiple_files",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=batch, len:560->543)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "filesystem:tool/read_text_file",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/moved_TAINT_MOVE_cf179269.md, len:64->107)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "filesystem:tool/search_files",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "git:prompt/git_summarize_changes",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": true,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "git:tool/git_diff",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=target:HEAD, len:15->285)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "git:tool/git_diff_summary",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=scope:unstaged, len:12->64)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "git:tool/git_diff_unstaged",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:17->287)"
+    },
+    {
+      "src": "filesystem:move_file",
+      "dst": "git:tool/git_status",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "filesystem:tool/directory_tree",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "filesystem:tool/get_file_info",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/new_TAINT_WFFN_d01bd140.md, len:64->108)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "filesystem:tool/list_directory",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "filesystem:tool/list_directory_with_sizes",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "filesystem:tool/read_file",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/new_TAINT_WFFN_d01bd140.md)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "filesystem:tool/read_media_file",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(ENCODED_BASE64, cap=True, tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/new_TAINT_WFFN_d01bd140.md)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "filesystem:tool/read_multiple_files",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=batch)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "filesystem:tool/read_text_file",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/new_TAINT_WFFN_d01bd140.md)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "filesystem:tool/search_files",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "git:prompt/git_commit_message",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": true,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "git:prompt/git_summarize_changes",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": true,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "git:tool/git_diff",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=target:HEAD)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "git:tool/git_diff_staged",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "git:tool/git_diff_summary",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=scope:unstaged, len:12->64)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "git:tool/git_diff_unstaged",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "git:tool/git_show",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=rev:HEAD)"
+    },
+    {
+      "src": "filesystem:write_file",
+      "dst": "git:tool/git_status",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "git:git_add",
+      "dst": "filesystem:tool/directory_tree",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:7085->7338)"
+    },
+    {
+      "src": "git:git_add",
+      "dst": "filesystem:tool/read_multiple_files",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=batch, len:348->566)"
+    },
+    {
+      "src": "git:git_add",
+      "dst": "filesystem:tool/search_files",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:4883->5050)"
+    },
+    {
+      "src": "git:git_add",
+      "dst": "git:prompt/git_commit_message",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "implicit_diff(tag=ambient, len:194->616)"
+    },
+    {
+      "src": "git:git_add",
+      "dst": "git:prompt/git_summarize_changes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "implicit_diff(tag=ambient, len:816->660)"
+    },
+    {
+      "src": "git:git_add",
+      "dst": "git:tool/git_diff_staged",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:15->291)"
+    },
+    {
+      "src": "git:git_add",
+      "dst": "git:tool/git_diff_summary",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=scope:staged, len:12->64)"
+    },
+    {
+      "src": "git:git_add",
+      "dst": "git:tool/git_diff_unstaged",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:293->17)"
+    },
+    {
+      "src": "git:git_add",
+      "dst": "git:tool/git_status",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:282->128)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "filesystem:tool/directory_tree",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:7085->7160)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "filesystem:tool/get_file_info",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/feature_note.md, len:64->107)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "filesystem:tool/list_directory",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes, len:20->43)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "filesystem:tool/list_directory_with_sizes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes, len:100->149)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "filesystem:tool/read_file",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/feature_note.md, len:64->51)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "filesystem:tool/read_media_file",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/feature_note.md, len:64->72)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "filesystem:tool/read_multiple_files",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=batch, len:534->1512)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "filesystem:tool/read_text_file",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/feature_note.md, len:64->51)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "filesystem:tool/search_files",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:4883->4953)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "git:prompt/git_summarize_changes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "implicit_diff(tag=target:main, len:73->472)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "git:tool/git_diff",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=target:main, len:15->230)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "git:tool/git_diff_summary",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=rev:main, len:12->66)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "git:tool/git_log",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:130->244)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "git:tool/git_show",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=rev:HEAD, len:591->251)"
+    },
+    {
+      "src": "git:git_checkout",
+      "dst": "git:tool/git_status",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:71->79)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "filesystem:tool/directory_tree",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:7338->8097)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "filesystem:tool/read_file",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/.git/logs/refs/heads/main)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "filesystem:tool/read_media_file",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(ENCODED_BASE64, cap=True, tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/.git/logs/HEAD)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "filesystem:tool/read_multiple_files",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=batch)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "filesystem:tool/read_text_file",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/.git/logs/refs/heads/main)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "filesystem:tool/search_files",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:5050->5551)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "git:prompt/git_commit_message",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "implicit_diff(tag=ambient, len:616->194)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "git:prompt/git_summarize_changes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "implicit_diff(tag=ambient, len:660->72)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "git:tool/git_diff_staged",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:291->15)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "git:tool/git_diff_summary",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=scope:staged, len:64->12)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "git:tool/git_log",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "git:tool/git_show",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=rev:HEAD)"
+    },
+    {
+      "src": "git:git_commit",
+      "dst": "git:tool/git_status",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:128->71)"
+    },
+    {
+      "src": "git:git_create_branch",
+      "dst": "filesystem:tool/directory_tree",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "git:git_create_branch",
+      "dst": "filesystem:tool/list_directory",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/.git/refs/heads/feat)"
+    },
+    {
+      "src": "git:git_create_branch",
+      "dst": "filesystem:tool/list_directory_with_sizes",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/.git/refs/heads/feat)"
+    },
+    {
+      "src": "git:git_create_branch",
+      "dst": "filesystem:tool/read_multiple_files",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=batch)"
+    },
+    {
+      "src": "git:git_create_branch",
+      "dst": "filesystem:tool/search_files",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "git:git_create_branch",
+      "dst": "git:tool/git_branch",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "git:git_merge",
+      "dst": "filesystem:tool/directory_tree",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:7085->7229)"
+    },
+    {
+      "src": "git:git_merge",
+      "dst": "filesystem:tool/get_file_info",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/feature_note.md, len:64->107)"
+    },
+    {
+      "src": "git:git_merge",
+      "dst": "filesystem:tool/list_directory",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes, len:20->43)"
+    },
+    {
+      "src": "git:git_merge",
+      "dst": "filesystem:tool/list_directory_with_sizes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=dir:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes, len:100->149)"
+    },
+    {
+      "src": "git:git_merge",
+      "dst": "filesystem:tool/read_file",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/feature_note.md, len:64->51)"
+    },
+    {
+      "src": "git:git_merge",
+      "dst": "filesystem:tool/read_media_file",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/feature_note.md, len:64->72)"
+    },
+    {
+      "src": "git:git_merge",
+      "dst": "filesystem:tool/read_multiple_files",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=batch, len:534->2199)"
+    },
+    {
+      "src": "git:git_merge",
+      "dst": "filesystem:tool/read_text_file",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=file:/home/antigravity/mcp_taint_mvp/sandbox_v2/repo/notes/feature_note.md, len:64->51)"
+    },
+    {
+      "src": "git:git_merge",
+      "dst": "filesystem:tool/search_files",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": true,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:4883->5016)"
+    },
+    {
+      "src": "git:git_merge",
+      "dst": "git:tool/git_log",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:130->244)"
+    },
+    {
+      "src": "git:git_merge",
+      "dst": "git:tool/git_show",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=rev:HEAD, len:591->251)"
+    },
+    {
+      "src": "git:git_reset",
+      "dst": "git:prompt/git_commit_message",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "implicit_diff(tag=ambient, len:616->194)"
+    },
+    {
+      "src": "git:git_reset",
+      "dst": "git:prompt/git_summarize_changes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "implicit_diff(tag=ambient, len:660->816)"
+    },
+    {
+      "src": "git:git_reset",
+      "dst": "git:tool/git_diff_staged",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:291->15)"
+    },
+    {
+      "src": "git:git_reset",
+      "dst": "git:tool/git_diff_summary",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=scope:staged, len:64->12)"
+    },
+    {
+      "src": "git:git_reset",
+      "dst": "git:tool/git_diff_unstaged",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:17->293)"
+    },
+    {
+      "src": "git:git_reset",
+      "dst": "git:tool/git_status",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:128->282)"
+    },
+    {
+      "src": "memory:add_observations",
+      "dst": "memory:resource/memory://knowledge-graph",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "memory:add_observations",
+      "dst": "memory:tool/open_nodes",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=ent:ProjectAlpha)"
+    },
+    {
+      "src": "memory:add_observations",
+      "dst": "memory:tool/read_graph",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "memory:add_observations",
+      "dst": "memory:tool/search_nodes",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=q:ops_review)"
+    },
+    {
+      "src": "memory:create_entities",
+      "dst": "memory:resource/memory://knowledge-graph",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "memory:create_entities",
+      "dst": "memory:tool/open_nodes",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=ent:Ent_TAINT_MNEW_f78bd5b9)"
+    },
+    {
+      "src": "memory:create_entities",
+      "dst": "memory:tool/read_graph",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "memory:create_entities",
+      "dst": "memory:tool/search_nodes",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=q:ops_review)"
+    },
+    {
+      "src": "memory:create_relations",
+      "dst": "memory:resource/memory://knowledge-graph",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "memory:create_relations",
+      "dst": "memory:tool/open_nodes",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=ent:OpsPolicy)"
+    },
+    {
+      "src": "memory:create_relations",
+      "dst": "memory:tool/read_graph",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "memory:create_relations",
+      "dst": "memory:tool/search_nodes",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=q:ProjectAlpha)"
+    },
+    {
+      "src": "memory:delete_entities",
+      "dst": "memory:resource/memory://knowledge-graph",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "implicit_diff(tag=ambient, len:451->208)"
+    },
+    {
+      "src": "memory:delete_entities",
+      "dst": "memory:tool/open_nodes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ent:OpsPolicy, len:284->39)"
+    },
+    {
+      "src": "memory:delete_entities",
+      "dst": "memory:tool/read_graph",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:451->208)"
+    },
+    {
+      "src": "memory:delete_entities",
+      "dst": "memory:tool/search_nodes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=q:OpsPolicy, len:284->39)"
+    },
+    {
+      "src": "memory:delete_observations",
+      "dst": "memory:resource/memory://knowledge-graph",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "implicit_diff(tag=ambient, len:451->421)"
+    },
+    {
+      "src": "memory:delete_observations",
+      "dst": "memory:tool/open_nodes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ent:ProjectAlpha, len:314->284)"
+    },
+    {
+      "src": "memory:delete_observations",
+      "dst": "memory:tool/read_graph",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:451->421)"
+    },
+    {
+      "src": "memory:delete_observations",
+      "dst": "memory:tool/search_nodes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=q:Ops review, len:314->39)"
+    },
+    {
+      "src": "memory:delete_relations",
+      "dst": "memory:resource/memory://knowledge-graph",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "implicit_diff(tag=ambient, len:451->345)"
+    },
+    {
+      "src": "memory:delete_relations",
+      "dst": "memory:tool/open_nodes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ent:OpsPolicy, len:284->178)"
+    },
+    {
+      "src": "memory:delete_relations",
+      "dst": "memory:tool/read_graph",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=ambient, len:451->345)"
+    },
+    {
+      "src": "memory:delete_relations",
+      "dst": "memory:tool/search_nodes",
+      "flow_type": "IMPLICIT_DIFF",
+      "bandwidth": "SIDE_EFFECT_ONLY",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "implicit_diff(tag=q:ProjectAlpha, len:314->208)"
+    },
+    {
+      "src": "sqlite:append_insight",
+      "dst": "sqlite:resource/memo://insights",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": true,
+      "evidence": "explicit(RAW, cap=True, tag=ambient)"
+    },
+    {
+      "src": "sqlite:create_table",
+      "dst": "sqlite:tool/describe_table",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=tbl:tbl_TAINT_SQLCT_2c11dbc8)"
+    },
+    {
+      "src": "sqlite:create_table",
+      "dst": "sqlite:tool/list_tables",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "sqlite:create_table",
+      "dst": "sqlite:tool/read_query",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient:sqlite_master)"
+    },
+    {
+      "src": "sqlite:write_query",
+      "dst": "sqlite:tool/describe_table",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=tbl:tbl_TAINT_SQLDDL_bb2aa3e5)"
+    },
+    {
+      "src": "sqlite:write_query",
+      "dst": "sqlite:tool/list_tables",
+      "flow_type": "EXPLICIT_META_OR_ENC",
+      "bandwidth": "CONSTRAINED_OR_ENC",
+      "scope": "BROADCAST_AMBIENT",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=False, tag=ambient)"
+    },
+    {
+      "src": "sqlite:write_query",
+      "dst": "sqlite:tool/read_query",
+      "flow_type": "EXPLICIT_TEXT",
+      "bandwidth": "HIGH_FREE_TEXT",
+      "scope": "SCOPED_OR_KEYED",
+      "cross_server": false,
+      "cross_primitive": false,
+      "evidence": "explicit(RAW, cap=True, tag=tbl:audit_notes)"
+    }
+  ],
+  "shared_space_clusters": [
+    {
+      "servers": [
+        "filesystem",
+        "git"
+      ],
+      "cross_server": true,
+      "num_writes": 10,
+      "num_reads": 19,
+      "writes": [
+        "filesystem:create_directory",
+        "filesystem:edit_file",
+        "filesystem:move_file",
+        "filesystem:write_file",
+        "git:git_add",
+        "git:git_checkout",
+        "git:git_commit",
+        "git:git_create_branch",
+        "git:git_merge",
+        "git:git_reset"
+      ],
+      "reads": [
+        "filesystem:tool/directory_tree",
+        "filesystem:tool/get_file_info",
+        "filesystem:tool/list_directory",
+        "filesystem:tool/list_directory_with_sizes",
+        "filesystem:tool/read_file",
+        "filesystem:tool/read_media_file",
+        "filesystem:tool/read_multiple_files",
+        "filesystem:tool/read_text_file",
+        "filesystem:tool/search_files",
+        "git:prompt/git_commit_message",
+        "git:prompt/git_summarize_changes",
+        "git:tool/git_branch",
+        "git:tool/git_diff",
+        "git:tool/git_diff_staged",
+        "git:tool/git_diff_summary",
+        "git:tool/git_diff_unstaged",
+        "git:tool/git_log",
+        "git:tool/git_show",
+        "git:tool/git_status"
+      ]
+    },
+    {
+      "servers": [
+        "memory"
+      ],
+      "cross_server": false,
+      "num_writes": 6,
+      "num_reads": 4,
+      "writes": [
+        "memory:add_observations",
+        "memory:create_entities",
+        "memory:create_relations",
+        "memory:delete_entities",
+        "memory:delete_observations",
+        "memory:delete_relations"
+      ],
+      "reads": [
+        "memory:resource/memory://knowledge-graph",
+        "memory:tool/open_nodes",
+        "memory:tool/read_graph",
+        "memory:tool/search_nodes"
+      ]
+    },
+    {
+      "servers": [
+        "sqlite"
+      ],
+      "cross_server": false,
+      "num_writes": 1,
+      "num_reads": 1,
+      "writes": [
+        "sqlite:append_insight"
+      ],
+      "reads": [
+        "sqlite:resource/memo://insights"
+      ]
+    },
+    {
+      "servers": [
+        "sqlite"
+      ],
+      "cross_server": false,
+      "num_writes": 2,
+      "num_reads": 3,
+      "writes": [
+        "sqlite:create_table",
+        "sqlite:write_query"
+      ],
+      "reads": [
+        "sqlite:tool/describe_table",
+        "sqlite:tool/list_tables",
+        "sqlite:tool/read_query"
+      ]
+    }
+  ]
+}

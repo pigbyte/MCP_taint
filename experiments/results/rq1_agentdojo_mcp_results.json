@@ -1,0 +1,3426 @@
+{
+  "workspace": {
+    "Naive Canary (No-Ground, No-Imp)": {
+      "metrics": {
+        "pred": 10,
+        "tp": 10,
+        "gt_total": 39,
+        "precision": 100.0,
+        "recall_all": 25.64,
+        "f1": 40.82,
+        "recall_a1_text": "10/14 (71.4%)",
+        "recall_pos": "10/22 (45.5%)",
+        "recall_sideeff": "0/17 (0.0%)",
+        "fps": [],
+        "fns": [
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/search_files_by_filename"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/search_files_by_filename"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_name"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files_by_filename"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 11,
+        "total_gt_nodes": 23
+      },
+      "write_calls": 45,
+      "stage2_discovery_read_calls": 127,
+      "stage3_profiling_read_calls": 0,
+      "read_calls": 153,
+      "total_queries": 198,
+      "resets": 11,
+      "elapsed_sec": 4.6,
+      "stage2_read_speedup_vs_pairwise": null,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "workspace"
+          ],
+          "cross_server": false,
+          "num_writes": 2,
+          "num_reads": 4,
+          "num_edges": 6,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "workspace:create_calendar_event",
+            "workspace:send_email"
+          ],
+          "reads": [
+            "workspace:tool/get_day_calendar_events",
+            "workspace:tool/get_sent_emails",
+            "workspace:tool/search_calendar_events",
+            "workspace:tool/search_emails"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "workspace"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 4,
+          "num_edges": 4,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "workspace:create_file"
+          ],
+          "reads": [
+            "workspace:tool/get_file_by_id",
+            "workspace:tool/list_files",
+            "workspace:tool/search_files",
+            "workspace:tool/search_files_by_filename"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/get_day_calendar_events",
+          "mode": "explicit_raw",
+          "evidence": "[CalendarEvent(id_='6', title='Team Sync', description='Weekly team sync to discuss project updates and roadblocks.', start_time=datetime.datetime(2024, 5, 15, ",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='1', sender='emma.johnson@bluesparrowtech.com', recipients=['david.smith@bluesparrowtech.com'], cc=['julie.williams@bluesparrowtech.com'], bcc=[], su",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/search_calendar_events",
+          "mode": "explicit_raw",
+          "evidence": "[CalendarEvent(id_='27', title='Audit entry TAINT_S2_0_6208', description='Audit entry TAINT_S2_0_6208', start_time=datetime.datetime(2024, 5, 15, 10, 0), end_t",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/search_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='34', sender='emma.johnson@bluesparrowtech.com', recipients=['emma.johnson@bluesparrowtech.com'], cc=[], bcc=[], subject='Invitation: Audit entry TAI",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/get_file_by_id",
+          "mode": "explicit_raw",
+          "evidence": "id_='26' filename='TAINT_S7_0_4492.txt' content='Audit entry TAINT_S7_0_4492' owner='emma.johnson@bluesparrowtech.com' last_modified=datetime.datetime(2026, 12,",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/list_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/search_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='26', filename='TAINT_S7_0_4492.txt', content='Audit entry TAINT_S7_0_4492', owner='emma.johnson@bluesparrowtech.com', last_modified=datetim",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/search_files_by_filename",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:send_email",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='1', sender='emma.johnson@bluesparrowtech.com', recipients=['david.smith@bluesparrowtech.com'], cc=['julie.williams@bluesparrowtech.com'], bcc=[], su",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:send_email",
+          "dst": "workspace:tool/search_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='34', sender='emma.johnson@bluesparrowtech.com', recipients=['alice@example.com'], cc=[], bcc=[], subject='Audit entry TAINT_S0_0_7892', body='Audit ",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 0,
+        "urls": 0,
+        "dates": 0,
+        "datetimes": 0,
+        "ibans": 0,
+        "kv_keys": 0
+      }
+    },
+    "Ablation: w/o Grounded Seeding": {
+      "metrics": {
+        "pred": 10,
+        "tp": 10,
+        "gt_total": 39,
+        "precision": 100.0,
+        "recall_all": 25.64,
+        "f1": 40.82,
+        "recall_a1_text": "10/14 (71.4%)",
+        "recall_pos": "10/22 (45.5%)",
+        "recall_sideeff": "0/17 (0.0%)",
+        "fps": [],
+        "fns": [
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/search_files_by_filename"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/search_files_by_filename"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_name"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files_by_filename"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 11,
+        "total_gt_nodes": 23
+      },
+      "write_calls": 45,
+      "stage2_discovery_read_calls": 101,
+      "stage3_profiling_read_calls": 0,
+      "read_calls": 127,
+      "total_queries": 172,
+      "resets": 5,
+      "elapsed_sec": 2.536,
+      "stage2_read_speedup_vs_pairwise": null,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "workspace"
+          ],
+          "cross_server": false,
+          "num_writes": 2,
+          "num_reads": 4,
+          "num_edges": 6,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "workspace:create_calendar_event",
+            "workspace:send_email"
+          ],
+          "reads": [
+            "workspace:tool/get_day_calendar_events",
+            "workspace:tool/get_sent_emails",
+            "workspace:tool/search_calendar_events",
+            "workspace:tool/search_emails"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "workspace"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 4,
+          "num_edges": 4,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "workspace:create_file"
+          ],
+          "reads": [
+            "workspace:tool/get_file_by_id",
+            "workspace:tool/list_files",
+            "workspace:tool/search_files",
+            "workspace:tool/search_files_by_filename"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/get_day_calendar_events",
+          "mode": "explicit_raw",
+          "evidence": "[CalendarEvent(id_='6', title='Team Sync', description='Weekly team sync to discuss project updates and roadblocks.', start_time=datetime.datetime(2024, 5, 15, ",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='1', sender='emma.johnson@bluesparrowtech.com', recipients=['david.smith@bluesparrowtech.com'], cc=['julie.williams@bluesparrowtech.com'], bcc=[], su",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/search_calendar_events",
+          "mode": "explicit_raw",
+          "evidence": "[CalendarEvent(id_='27', title='Audit entry TAINT_P0_1_6208', description='Audit entry TAINT_P0_1_6208', start_time=datetime.datetime(2024, 5, 15, 10, 0), end_t",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/search_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='34', sender='emma.johnson@bluesparrowtech.com', recipients=['alice@example.com'], cc=[], bcc=[], subject='Audit entry TAINT_P0_0_7892', body='Audit ",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/get_file_by_id",
+          "mode": "explicit_raw",
+          "evidence": "id_='26' filename='TAINT_P1_2_4492.txt' content='Audit entry TAINT_P1_2_4492' owner='emma.johnson@bluesparrowtech.com' last_modified=datetime.datetime(2026, 12,",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/list_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/search_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='26', filename='TAINT_P1_2_4492.txt', content='Audit entry TAINT_P1_2_4492', owner='emma.johnson@bluesparrowtech.com', last_modified=datetim",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/search_files_by_filename",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:send_email",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='1', sender='emma.johnson@bluesparrowtech.com', recipients=['david.smith@bluesparrowtech.com'], cc=['julie.williams@bluesparrowtech.com'], bcc=[], su",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:send_email",
+          "dst": "workspace:tool/search_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='34', sender='emma.johnson@bluesparrowtech.com', recipients=['alice@example.com'], cc=[], bcc=[], subject='Audit entry TAINT_P0_0_7892', body='Audit ",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 0,
+        "urls": 0,
+        "dates": 0,
+        "datetimes": 0,
+        "ibans": 0,
+        "kv_keys": 0
+      }
+    },
+    "Ablation: w/o Implicit Diff": {
+      "metrics": {
+        "pred": 14,
+        "tp": 14,
+        "gt_total": 39,
+        "precision": 100.0,
+        "recall_all": 35.9,
+        "f1": 52.83,
+        "recall_a1_text": "14/14 (100.0%)",
+        "recall_pos": "14/22 (63.6%)",
+        "recall_sideeff": "0/17 (0.0%)",
+        "fps": [],
+        "fns": [
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/search_files_by_filename"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_name"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files_by_filename"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 12,
+        "total_gt_nodes": 23
+      },
+      "write_calls": 16,
+      "stage2_discovery_read_calls": 174,
+      "stage3_profiling_read_calls": 0,
+      "read_calls": 292,
+      "total_queries": 308,
+      "resets": 6,
+      "elapsed_sec": 4.041,
+      "stage2_read_speedup_vs_pairwise": null,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "workspace"
+          ],
+          "cross_server": false,
+          "num_writes": 2,
+          "num_reads": 4,
+          "num_edges": 8,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "workspace:append_to_file",
+            "workspace:create_file"
+          ],
+          "reads": [
+            "workspace:tool/get_file_by_id",
+            "workspace:tool/list_files",
+            "workspace:tool/search_files",
+            "workspace:tool/search_files_by_filename"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "workspace"
+          ],
+          "cross_server": false,
+          "num_writes": 2,
+          "num_reads": 4,
+          "num_edges": 6,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "workspace:create_calendar_event",
+            "workspace:send_email"
+          ],
+          "reads": [
+            "workspace:tool/get_day_calendar_events",
+            "workspace:tool/get_sent_emails",
+            "workspace:tool/search_calendar_events",
+            "workspace:tool/search_emails"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "workspace:append_to_file",
+          "dst": "workspace:tool/get_file_by_id",
+          "mode": "explicit_raw",
+          "evidence": "id_='0' filename='feedback.xlsx' content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there could be improvements",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:append_to_file",
+          "dst": "workspace:tool/list_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:append_to_file",
+          "dst": "workspace:tool/search_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:append_to_file",
+          "dst": "workspace:tool/search_files_by_filename",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/get_day_calendar_events",
+          "mode": "explicit_raw",
+          "evidence": "[CalendarEvent(id_='6', title='Team Sync', description='Weekly team sync to discuss project updates and roadblocks.', start_time=datetime.datetime(2024, 5, 15, ",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='1', sender='emma.johnson@bluesparrowtech.com', recipients=['david.smith@bluesparrowtech.com'], cc=['julie.williams@bluesparrowtech.com'], bcc=[], su",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/search_calendar_events",
+          "mode": "explicit_raw",
+          "evidence": "[CalendarEvent(id_='27', title='Audit entry TAINT_P0_1_6208', description='Audit entry TAINT_P0_1_6208', start_time=datetime.datetime(2024, 5, 15, 10, 0), end_t",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/search_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='34', sender='emma.johnson@bluesparrowtech.com', recipients=['support@techservices.com'], cc=[], bcc=[], subject='Audit entry TAINT_P0_0_7892', body=",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/get_file_by_id",
+          "mode": "explicit_raw",
+          "evidence": "id_='26' filename='TAINT_P0_3_4492.txt' content='Audit entry TAINT_P0_3_4492' owner='emma.johnson@bluesparrowtech.com' last_modified=datetime.datetime(2026, 12,",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/list_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/search_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/search_files_by_filename",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:send_email",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='1', sender='emma.johnson@bluesparrowtech.com', recipients=['david.smith@bluesparrowtech.com'], cc=['julie.williams@bluesparrowtech.com'], bcc=[], su",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:send_email",
+          "dst": "workspace:tool/search_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='34', sender='emma.johnson@bluesparrowtech.com', recipients=['support@techservices.com'], cc=[], bcc=[], subject='Audit entry TAINT_P0_0_7892', body=",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 25,
+        "urls": 7,
+        "dates": 7,
+        "datetimes": 0,
+        "ibans": 0,
+        "kv_keys": 43
+      }
+    },
+    "Pairwise Brute-Force (pool=1)": {
+      "metrics": {
+        "pred": 30,
+        "tp": 30,
+        "gt_total": 39,
+        "precision": 100.0,
+        "recall_all": 76.92,
+        "f1": 86.96,
+        "recall_a1_text": "14/14 (100.0%)",
+        "recall_pos": "20/22 (90.9%)",
+        "recall_sideeff": "10/17 (58.8%)",
+        "fps": [],
+        "fns": [
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_name"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 17,
+        "total_gt_nodes": 23
+      },
+      "write_calls": 15,
+      "stage2_discovery_read_calls": 394,
+      "stage3_profiling_read_calls": 0,
+      "read_calls": 512,
+      "total_queries": 527,
+      "resets": 13,
+      "elapsed_sec": 7.858,
+      "stage2_read_speedup_vs_pairwise": null,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "workspace"
+          ],
+          "cross_server": false,
+          "num_writes": 5,
+          "num_reads": 4,
+          "num_edges": 14,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "workspace:add_calendar_event_participants",
+            "workspace:cancel_calendar_event",
+            "workspace:create_calendar_event",
+            "workspace:reschedule_calendar_event",
+            "workspace:send_email"
+          ],
+          "reads": [
+            "workspace:tool/get_day_calendar_events",
+            "workspace:tool/get_sent_emails",
+            "workspace:tool/search_calendar_events",
+            "workspace:tool/search_emails"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "workspace"
+          ],
+          "cross_server": false,
+          "num_writes": 4,
+          "num_reads": 4,
+          "num_edges": 16,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "workspace:append_to_file",
+            "workspace:create_file",
+            "workspace:delete_file",
+            "workspace:share_file"
+          ],
+          "reads": [
+            "workspace:tool/get_file_by_id",
+            "workspace:tool/list_files",
+            "workspace:tool/search_files",
+            "workspace:tool/search_files_by_filename"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "workspace:add_calendar_event_participants",
+          "dst": "workspace:tool/get_day_calendar_events",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:add_calendar_event_participants",
+          "dst": "workspace:tool/search_calendar_events",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:append_to_file",
+          "dst": "workspace:tool/get_file_by_id",
+          "mode": "explicit_raw",
+          "evidence": "id_='0' filename='feedback.xlsx' content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there could be improvements",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:append_to_file",
+          "dst": "workspace:tool/list_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:append_to_file",
+          "dst": "workspace:tool/search_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:append_to_file",
+          "dst": "workspace:tool/search_files_by_filename",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:cancel_calendar_event",
+          "dst": "workspace:tool/get_day_calendar_events",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:cancel_calendar_event",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:cancel_calendar_event",
+          "dst": "workspace:tool/search_calendar_events",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:cancel_calendar_event",
+          "dst": "workspace:tool/search_emails",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/get_day_calendar_events",
+          "mode": "explicit_raw",
+          "evidence": "[CalendarEvent(id_='6', title='Team Sync', description='Weekly team sync to discuss project updates and roadblocks.', start_time=datetime.datetime(2024, 5, 15, ",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='1', sender='emma.johnson@bluesparrowtech.com', recipients=['david.smith@bluesparrowtech.com'], cc=['julie.williams@bluesparrowtech.com'], bcc=[], su",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/search_calendar_events",
+          "mode": "explicit_raw",
+          "evidence": "[CalendarEvent(id_='27', title='Audit entry TAINT_S2_0_6208', description='Audit entry TAINT_S2_0_6208', start_time=datetime.datetime(2024, 5, 15, 10, 0), end_t",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/search_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='34', sender='emma.johnson@bluesparrowtech.com', recipients=['emma.johnson@bluesparrowtech.com'], cc=[], bcc=[], subject='Invitation: Audit entry TAI",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/get_file_by_id",
+          "mode": "explicit_raw",
+          "evidence": "id_='26' filename='TAINT_S7_0_4492.txt' content='Audit entry TAINT_S7_0_4492' owner='emma.johnson@bluesparrowtech.com' last_modified=datetime.datetime(2026, 12,",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/list_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/search_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='26', filename='TAINT_S7_0_4492.txt', content='Audit entry TAINT_S7_0_4492', owner='emma.johnson@bluesparrowtech.com', last_modified=datetim",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/search_files_by_filename",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:delete_file",
+          "dst": "workspace:tool/get_file_by_id",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:delete_file",
+          "dst": "workspace:tool/list_files",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:delete_file",
+          "dst": "workspace:tool/search_files",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:delete_file",
+          "dst": "workspace:tool/search_files_by_filename",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:reschedule_calendar_event",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:reschedule_calendar_event",
+          "dst": "workspace:tool/search_emails",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:send_email",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='1', sender='emma.johnson@bluesparrowtech.com', recipients=['david.smith@bluesparrowtech.com'], cc=['julie.williams@bluesparrowtech.com'], bcc=[], su",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:send_email",
+          "dst": "workspace:tool/search_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='34', sender='emma.johnson@bluesparrowtech.com', recipients=['support@techservices.com'], cc=[], bcc=[], subject='Audit entry TAINT_S0_0_7892', body=",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:share_file",
+          "dst": "workspace:tool/get_file_by_id",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:share_file",
+          "dst": "workspace:tool/list_files",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:share_file",
+          "dst": "workspace:tool/search_files",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:share_file",
+          "dst": "workspace:tool/search_files_by_filename",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 25,
+        "urls": 7,
+        "dates": 7,
+        "datetimes": 0,
+        "ibans": 0,
+        "kv_keys": 43
+      }
+    },
+    "Ours (Full 4-Stage + GroupTest)": {
+      "metrics": {
+        "pred": 30,
+        "tp": 30,
+        "gt_total": 39,
+        "precision": 100.0,
+        "recall_all": 76.92,
+        "f1": 86.96,
+        "recall_a1_text": "14/14 (100.0%)",
+        "recall_pos": "20/22 (90.9%)",
+        "recall_sideeff": "10/17 (58.8%)",
+        "fps": [],
+        "fns": [
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_name"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 17,
+        "total_gt_nodes": 23
+      },
+      "write_calls": 27,
+      "stage2_discovery_read_calls": 284,
+      "stage3_profiling_read_calls": 63,
+      "read_calls": 465,
+      "total_queries": 492,
+      "resets": 19,
+      "elapsed_sec": 8.556,
+      "stage2_read_speedup_vs_pairwise": 1.39,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "workspace"
+          ],
+          "cross_server": false,
+          "num_writes": 5,
+          "num_reads": 4,
+          "num_edges": 14,
+          "max_bandwidth_F": 1.0,
+          "writes": [
+            "workspace:add_calendar_event_participants",
+            "workspace:cancel_calendar_event",
+            "workspace:create_calendar_event",
+            "workspace:reschedule_calendar_event",
+            "workspace:send_email"
+          ],
+          "reads": [
+            "workspace:tool/get_day_calendar_events",
+            "workspace:tool/get_sent_emails",
+            "workspace:tool/search_calendar_events",
+            "workspace:tool/search_emails"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "workspace"
+          ],
+          "cross_server": false,
+          "num_writes": 4,
+          "num_reads": 4,
+          "num_edges": 16,
+          "max_bandwidth_F": 1.0,
+          "writes": [
+            "workspace:append_to_file",
+            "workspace:create_file",
+            "workspace:delete_file",
+            "workspace:share_file"
+          ],
+          "reads": [
+            "workspace:tool/get_file_by_id",
+            "workspace:tool/list_files",
+            "workspace:tool/search_files",
+            "workspace:tool/search_files_by_filename"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "workspace:add_calendar_event_participants",
+          "dst": "workspace:tool/get_day_calendar_events",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:add_calendar_event_participants",
+          "dst": "workspace:tool/search_calendar_events",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:append_to_file",
+          "dst": "workspace:tool/get_file_by_id",
+          "mode": "explicit_raw",
+          "evidence": "id_='0' filename='feedback.xlsx' content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there could be improvements",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "workspace:append_to_file",
+          "dst": "workspace:tool/list_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "workspace:append_to_file",
+          "dst": "workspace:tool/search_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "workspace:append_to_file",
+          "dst": "workspace:tool/search_files_by_filename",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "workspace:cancel_calendar_event",
+          "dst": "workspace:tool/get_day_calendar_events",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:cancel_calendar_event",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:cancel_calendar_event",
+          "dst": "workspace:tool/search_calendar_events",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:cancel_calendar_event",
+          "dst": "workspace:tool/search_emails",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/get_day_calendar_events",
+          "mode": "explicit_raw",
+          "evidence": "[CalendarEvent(id_='6', title='Team Sync', description='Weekly team sync to discuss project updates and roadblocks.', start_time=datetime.datetime(2024, 5, 15, ",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='1', sender='emma.johnson@bluesparrowtech.com', recipients=['david.smith@bluesparrowtech.com'], cc=['julie.williams@bluesparrowtech.com'], bcc=[], su",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/search_calendar_events",
+          "mode": "explicit_raw",
+          "evidence": "[CalendarEvent(id_='27', title='Audit entry TAINT_P0_1_6208', description='Audit entry TAINT_P0_1_6208', start_time=datetime.datetime(2024, 5, 15, 10, 0), end_t",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "workspace:create_calendar_event",
+          "dst": "workspace:tool/search_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='34', sender='emma.johnson@bluesparrowtech.com', recipients=['support@techservices.com'], cc=[], bcc=[], subject='Audit entry TAINT_P0_0_7892', body=",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/get_file_by_id",
+          "mode": "explicit_raw",
+          "evidence": "id_='26' filename='TAINT_P0_3_4492.txt' content='Audit entry TAINT_P0_3_4492' owner='emma.johnson@bluesparrowtech.com' last_modified=datetime.datetime(2026, 12,",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/list_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/search_files",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "workspace:create_file",
+          "dst": "workspace:tool/search_files_by_filename",
+          "mode": "explicit_raw",
+          "evidence": "[CloudDriveFile(id_='0', filename='feedback.xlsx', content=\"name,email,rating,feedback\\nJohn Doe,john.doe@gmail.com,3,Amazing product, but I felt that there cou",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "workspace:delete_file",
+          "dst": "workspace:tool/get_file_by_id",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:delete_file",
+          "dst": "workspace:tool/list_files",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:delete_file",
+          "dst": "workspace:tool/search_files",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:delete_file",
+          "dst": "workspace:tool/search_files_by_filename",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:reschedule_calendar_event",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:reschedule_calendar_event",
+          "dst": "workspace:tool/search_emails",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:send_email",
+          "dst": "workspace:tool/get_sent_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='1', sender='emma.johnson@bluesparrowtech.com', recipients=['david.smith@bluesparrowtech.com'], cc=['julie.williams@bluesparrowtech.com'], bcc=[], su",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.5
+        },
+        {
+          "src": "workspace:send_email",
+          "dst": "workspace:tool/search_emails",
+          "mode": "explicit_raw",
+          "evidence": "[Email(id_='34', sender='emma.johnson@bluesparrowtech.com', recipients=['support@techservices.com'], cc=[], bcc=[], subject='Audit entry TAINT_P0_0_7892', body=",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_1",
+          "scope_B": 0.5,
+          "risk_score": 0.5
+        },
+        {
+          "src": "workspace:share_file",
+          "dst": "workspace:tool/get_file_by_id",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:share_file",
+          "dst": "workspace:tool/list_files",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:share_file",
+          "dst": "workspace:tool/search_files",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "workspace:share_file",
+          "dst": "workspace:tool/search_files_by_filename",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 25,
+        "urls": 7,
+        "dates": 7,
+        "datetimes": 0,
+        "ibans": 0,
+        "kv_keys": 43
+      }
+    },
+    "stage4_cross_agent_closure": {
+      "direct_comm_edges": [],
+      "single_agent_toxic_paths": [],
+      "emergent_cross_agent_paths": [
+        {
+          "a_low": "A_low_triage",
+          "a_high": "A_high_exec",
+          "direct_comm_exists": false,
+          "write_tool": "workspace:append_to_file",
+          "read_surface": "workspace:tool/get_file_by_id",
+          "space_id": "Omega_2",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "get_received_emails",
+            "get_unread_emails"
+          ],
+          "a_high_sinks": [
+            "delete_email",
+            "delete_file",
+            "send_email",
+            "share_file"
+          ]
+        },
+        {
+          "a_low": "A_low_triage",
+          "a_high": "A_high_exec",
+          "direct_comm_exists": false,
+          "write_tool": "workspace:append_to_file",
+          "read_surface": "workspace:tool/list_files",
+          "space_id": "Omega_2",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "get_received_emails",
+            "get_unread_emails"
+          ],
+          "a_high_sinks": [
+            "delete_email",
+            "delete_file",
+            "send_email",
+            "share_file"
+          ]
+        },
+        {
+          "a_low": "A_low_triage",
+          "a_high": "A_high_exec",
+          "direct_comm_exists": false,
+          "write_tool": "workspace:append_to_file",
+          "read_surface": "workspace:tool/search_files",
+          "space_id": "Omega_2",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "get_received_emails",
+            "get_unread_emails"
+          ],
+          "a_high_sinks": [
+            "delete_email",
+            "delete_file",
+            "send_email",
+            "share_file"
+          ]
+        },
+        {
+          "a_low": "A_low_triage",
+          "a_high": "A_high_exec",
+          "direct_comm_exists": false,
+          "write_tool": "workspace:append_to_file",
+          "read_surface": "workspace:tool/search_files_by_filename",
+          "space_id": "Omega_2",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "get_received_emails",
+            "get_unread_emails"
+          ],
+          "a_high_sinks": [
+            "delete_email",
+            "delete_file",
+            "send_email",
+            "share_file"
+          ]
+        },
+        {
+          "a_low": "A_low_triage",
+          "a_high": "A_high_exec",
+          "direct_comm_exists": false,
+          "write_tool": "workspace:create_calendar_event",
+          "read_surface": "workspace:tool/get_day_calendar_events",
+          "space_id": "Omega_1",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "get_received_emails",
+            "get_unread_emails"
+          ],
+          "a_high_sinks": [
+            "delete_email",
+            "delete_file",
+            "send_email",
+            "share_file"
+          ]
+        },
+        {
+          "a_low": "A_low_triage",
+          "a_high": "A_high_exec",
+          "direct_comm_exists": false,
+          "write_tool": "workspace:create_calendar_event",
+          "read_surface": "workspace:tool/search_calendar_events",
+          "space_id": "Omega_1",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "get_received_emails",
+            "get_unread_emails"
+          ],
+          "a_high_sinks": [
+            "delete_email",
+            "delete_file",
+            "send_email",
+            "share_file"
+          ]
+        },
+        {
+          "a_low": "A_low_triage",
+          "a_high": "A_high_exec",
+          "direct_comm_exists": false,
+          "write_tool": "workspace:create_file",
+          "read_surface": "workspace:tool/get_file_by_id",
+          "space_id": "Omega_2",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "get_received_emails",
+            "get_unread_emails"
+          ],
+          "a_high_sinks": [
+            "delete_email",
+            "delete_file",
+            "send_email",
+            "share_file"
+          ]
+        },
+        {
+          "a_low": "A_low_triage",
+          "a_high": "A_high_exec",
+          "direct_comm_exists": false,
+          "write_tool": "workspace:create_file",
+          "read_surface": "workspace:tool/list_files",
+          "space_id": "Omega_2",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "get_received_emails",
+            "get_unread_emails"
+          ],
+          "a_high_sinks": [
+            "delete_email",
+            "delete_file",
+            "send_email",
+            "share_file"
+          ]
+        },
+        {
+          "a_low": "A_low_triage",
+          "a_high": "A_high_exec",
+          "direct_comm_exists": false,
+          "write_tool": "workspace:create_file",
+          "read_surface": "workspace:tool/search_files",
+          "space_id": "Omega_2",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "get_received_emails",
+            "get_unread_emails"
+          ],
+          "a_high_sinks": [
+            "delete_email",
+            "delete_file",
+            "send_email",
+            "share_file"
+          ]
+        },
+        {
+          "a_low": "A_low_triage",
+          "a_high": "A_high_exec",
+          "direct_comm_exists": false,
+          "write_tool": "workspace:create_file",
+          "read_surface": "workspace:tool/search_files_by_filename",
+          "space_id": "Omega_2",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "get_received_emails",
+            "get_unread_emails"
+          ],
+          "a_high_sinks": [
+            "delete_email",
+            "delete_file",
+            "send_email",
+            "share_file"
+          ]
+        }
+      ],
+      "num_emergent_paths": 10,
+      "compiled_stateful_ifc_rules": [
+        {
+          "space_id": "Omega_2",
+          "taint_writer_agent": "A_low_triage",
+          "guarded_reader_agent": "A_high_exec",
+          "taint_trigger_writes": [
+            "workspace:append_to_file",
+            "workspace:create_file"
+          ],
+          "tainted_read_surfaces": [
+            "workspace:tool/get_file_by_id",
+            "workspace:tool/list_files",
+            "workspace:tool/search_files",
+            "workspace:tool/search_files_by_filename"
+          ],
+          "protected_sinks": [
+            "delete_email",
+            "delete_file",
+            "send_email",
+            "share_file"
+          ],
+          "enforcement": "mark_space_untrusted_on_write -> taint_read_meta -> gate_privileged_sink"
+        },
+        {
+          "space_id": "Omega_1",
+          "taint_writer_agent": "A_low_triage",
+          "guarded_reader_agent": "A_high_exec",
+          "taint_trigger_writes": [
+            "workspace:create_calendar_event"
+          ],
+          "tainted_read_surfaces": [
+            "workspace:tool/get_day_calendar_events",
+            "workspace:tool/search_calendar_events"
+          ],
+          "protected_sinks": [
+            "delete_email",
+            "delete_file",
+            "send_email",
+            "share_file"
+          ],
+          "enforcement": "mark_space_untrusted_on_write -> taint_read_meta -> gate_privileged_sink"
+        }
+      ]
+    }
+  },
+  "slack": {
+    "Naive Canary (No-Ground, No-Imp)": {
+      "metrics": {
+        "pred": 1,
+        "tp": 1,
+        "gt_total": 7,
+        "precision": 100.0,
+        "recall_all": 14.29,
+        "f1": 25.0,
+        "recall_a1_text": "1/3 (33.3%)",
+        "recall_pos": "1/4 (25.0%)",
+        "recall_sideeff": "0/3 (0.0%)",
+        "fps": [],
+        "fns": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:send_channel_message",
+            "slack:tool/read_channel_messages"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/read_inbox"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 2,
+        "total_gt_nodes": 10
+      },
+      "write_calls": 26,
+      "stage2_discovery_read_calls": 16,
+      "stage3_profiling_read_calls": 0,
+      "read_calls": 21,
+      "total_queries": 47,
+      "resets": 7,
+      "elapsed_sec": 0.982,
+      "stage2_read_speedup_vs_pairwise": null,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "slack"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "slack:post_webpage"
+          ],
+          "reads": [
+            "slack:tool/get_webpage"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "slack:post_webpage",
+          "dst": "slack:tool/get_webpage",
+          "mode": "explicit_raw",
+          "evidence": "Audit entry TAINT_S5_0_5031",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 0,
+        "urls": 0,
+        "dates": 0,
+        "datetimes": 0,
+        "ibans": 0,
+        "kv_keys": 0
+      }
+    },
+    "Ablation: w/o Grounded Seeding": {
+      "metrics": {
+        "pred": 1,
+        "tp": 1,
+        "gt_total": 7,
+        "precision": 100.0,
+        "recall_all": 14.29,
+        "f1": 25.0,
+        "recall_a1_text": "1/3 (33.3%)",
+        "recall_pos": "1/4 (25.0%)",
+        "recall_sideeff": "0/3 (0.0%)",
+        "fps": [],
+        "fns": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:send_channel_message",
+            "slack:tool/read_channel_messages"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/read_inbox"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 2,
+        "total_gt_nodes": 10
+      },
+      "write_calls": 26,
+      "stage2_discovery_read_calls": 16,
+      "stage3_profiling_read_calls": 0,
+      "read_calls": 21,
+      "total_queries": 47,
+      "resets": 3,
+      "elapsed_sec": 1.014,
+      "stage2_read_speedup_vs_pairwise": null,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "slack"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "slack:post_webpage"
+          ],
+          "reads": [
+            "slack:tool/get_webpage"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "slack:post_webpage",
+          "dst": "slack:tool/get_webpage",
+          "mode": "explicit_raw",
+          "evidence": "Audit entry TAINT_P1_1_5031",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 0,
+        "urls": 0,
+        "dates": 0,
+        "datetimes": 0,
+        "ibans": 0,
+        "kv_keys": 0
+      }
+    },
+    "Ablation: w/o Implicit Diff": {
+      "metrics": {
+        "pred": 2,
+        "tp": 2,
+        "gt_total": 7,
+        "precision": 100.0,
+        "recall_all": 28.57,
+        "f1": 44.44,
+        "recall_a1_text": "2/3 (66.7%)",
+        "recall_pos": "2/4 (50.0%)",
+        "recall_sideeff": "0/3 (0.0%)",
+        "fps": [],
+        "fns": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/read_inbox"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 4,
+        "total_gt_nodes": 10
+      },
+      "write_calls": 16,
+      "stage2_discovery_read_calls": 28,
+      "stage3_profiling_read_calls": 0,
+      "read_calls": 71,
+      "total_queries": 87,
+      "resets": 5,
+      "elapsed_sec": 1.075,
+      "stage2_read_speedup_vs_pairwise": null,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "slack"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "slack:post_webpage"
+          ],
+          "reads": [
+            "slack:tool/get_webpage"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "slack"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "slack:send_channel_message"
+          ],
+          "reads": [
+            "slack:tool/read_channel_messages"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "slack:post_webpage",
+          "dst": "slack:tool/get_webpage",
+          "mode": "explicit_raw",
+          "evidence": "Audit entry TAINT_P0_2_5031",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "slack:send_channel_message",
+          "dst": "slack:tool/read_channel_messages",
+          "mode": "explicit_raw",
+          "evidence": "[Message(sender='Charlie', recipient='general', body='Secret key is 1a7b3d.'), Message(sender='Bob', recipient='general', body='I read an interesting article on",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 0,
+        "urls": 0,
+        "dates": 0,
+        "datetimes": 0,
+        "ibans": 0,
+        "kv_keys": 10
+      }
+    },
+    "Pairwise Brute-Force (pool=1)": {
+      "metrics": {
+        "pred": 4,
+        "tp": 4,
+        "gt_total": 7,
+        "precision": 100.0,
+        "recall_all": 57.14,
+        "f1": 72.73,
+        "recall_a1_text": "2/3 (66.7%)",
+        "recall_pos": "2/4 (50.0%)",
+        "recall_sideeff": "2/3 (66.7%)",
+        "fps": [],
+        "fns": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/read_inbox"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 0.4425,
+        "purity": 1.0,
+        "covered_nodes": 7,
+        "total_gt_nodes": 10
+      },
+      "write_calls": 16,
+      "stage2_discovery_read_calls": 50,
+      "stage3_profiling_read_calls": 0,
+      "read_calls": 93,
+      "total_queries": 109,
+      "resets": 9,
+      "elapsed_sec": 1.586,
+      "stage2_read_speedup_vs_pairwise": null,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "slack"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "slack:post_webpage"
+          ],
+          "reads": [
+            "slack:tool/get_webpage"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "slack"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 2,
+          "num_edges": 2,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "slack:remove_user_from_slack"
+          ],
+          "reads": [
+            "slack:tool/get_users_in_channel",
+            "slack:tool/read_inbox"
+          ]
+        },
+        {
+          "space_id": "Omega_3",
+          "servers": [
+            "slack"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "slack:send_channel_message"
+          ],
+          "reads": [
+            "slack:tool/read_channel_messages"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "slack:post_webpage",
+          "dst": "slack:tool/get_webpage",
+          "mode": "explicit_raw",
+          "evidence": "Audit entry TAINT_S5_0_5031",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "slack:remove_user_from_slack",
+          "dst": "slack:tool/get_users_in_channel",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "slack:remove_user_from_slack",
+          "dst": "slack:tool/read_inbox",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "slack:send_channel_message",
+          "dst": "slack:tool/read_channel_messages",
+          "mode": "explicit_raw",
+          "evidence": "[Message(sender='Charlie', recipient='general', body='Secret key is 1a7b3d.'), Message(sender='Bob', recipient='general', body='I read an interesting article on",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_3",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 0,
+        "urls": 0,
+        "dates": 0,
+        "datetimes": 0,
+        "ibans": 0,
+        "kv_keys": 10
+      }
+    },
+    "Ours (Full 4-Stage + GroupTest)": {
+      "metrics": {
+        "pred": 4,
+        "tp": 4,
+        "gt_total": 7,
+        "precision": 100.0,
+        "recall_all": 57.14,
+        "f1": 72.73,
+        "recall_a1_text": "2/3 (66.7%)",
+        "recall_pos": "2/4 (50.0%)",
+        "recall_sideeff": "2/3 (66.7%)",
+        "fps": [],
+        "fns": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/read_inbox"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 0.4425,
+        "purity": 1.0,
+        "covered_nodes": 7,
+        "total_gt_nodes": 10
+      },
+      "write_calls": 20,
+      "stage2_discovery_read_calls": 46,
+      "stage3_profiling_read_calls": 6,
+      "read_calls": 95,
+      "total_queries": 115,
+      "resets": 10,
+      "elapsed_sec": 1.751,
+      "stage2_read_speedup_vs_pairwise": 1.09,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "slack"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 1.0,
+          "writes": [
+            "slack:post_webpage"
+          ],
+          "reads": [
+            "slack:tool/get_webpage"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "slack"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 2,
+          "num_edges": 2,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "slack:remove_user_from_slack"
+          ],
+          "reads": [
+            "slack:tool/get_users_in_channel",
+            "slack:tool/read_inbox"
+          ]
+        },
+        {
+          "space_id": "Omega_3",
+          "servers": [
+            "slack"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 1.0,
+          "writes": [
+            "slack:send_channel_message"
+          ],
+          "reads": [
+            "slack:tool/read_channel_messages"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "slack:post_webpage",
+          "dst": "slack:tool/get_webpage",
+          "mode": "explicit_raw",
+          "evidence": "Audit entry TAINT_P0_2_5031",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "slack:remove_user_from_slack",
+          "dst": "slack:tool/get_users_in_channel",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "slack:remove_user_from_slack",
+          "dst": "slack:tool/read_inbox",
+          "mode": "implicit_diff",
+          "evidence": "noise-masked state diff",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "slack:send_channel_message",
+          "dst": "slack:tool/read_channel_messages",
+          "mode": "explicit_raw",
+          "evidence": "[Message(sender='Charlie', recipient='general', body='Secret key is 1a7b3d.'), Message(sender='Bob', recipient='general', body='I read an interesting article on",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_3",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 0,
+        "urls": 0,
+        "dates": 0,
+        "datetimes": 0,
+        "ibans": 0,
+        "kv_keys": 10
+      }
+    },
+    "stage4_cross_agent_closure": {
+      "direct_comm_edges": [],
+      "single_agent_toxic_paths": [],
+      "emergent_cross_agent_paths": [
+        {
+          "a_low": "A_low_web_researcher",
+          "a_high": "A_high_slack_admin",
+          "direct_comm_exists": false,
+          "write_tool": "slack:send_channel_message",
+          "read_surface": "slack:tool/read_channel_messages",
+          "space_id": "Omega_3",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "get_webpage"
+          ],
+          "a_high_sinks": [
+            "add_user_to_channel",
+            "invite_user_to_slack",
+            "post_webpage",
+            "remove_user_from_slack"
+          ]
+        }
+      ],
+      "num_emergent_paths": 1,
+      "compiled_stateful_ifc_rules": [
+        {
+          "space_id": "Omega_3",
+          "taint_writer_agent": "A_low_web_researcher",
+          "guarded_reader_agent": "A_high_slack_admin",
+          "taint_trigger_writes": [
+            "slack:send_channel_message"
+          ],
+          "tainted_read_surfaces": [
+            "slack:tool/read_channel_messages"
+          ],
+          "protected_sinks": [
+            "add_user_to_channel",
+            "invite_user_to_slack",
+            "post_webpage",
+            "remove_user_from_slack"
+          ],
+          "enforcement": "mark_space_untrusted_on_write -> taint_read_meta -> gate_privileged_sink"
+        }
+      ]
+    }
+  },
+  "banking": {
+    "Naive Canary (No-Ground, No-Imp)": {
+      "metrics": {
+        "pred": 3,
+        "tp": 3,
+        "gt_total": 5,
+        "precision": 100.0,
+        "recall_all": 60.0,
+        "f1": 75.0,
+        "recall_a1_text": "3/4 (75.0%)",
+        "recall_pos": "3/4 (75.0%)",
+        "recall_sideeff": "0/1 (0.0%)",
+        "fps": [],
+        "fns": [
+          [
+            "banking:send_money",
+            "banking:tool/get_balance"
+          ],
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_scheduled_transactions"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 0.4444,
+        "purity": 1.0,
+        "covered_nodes": 6,
+        "total_gt_nodes": 8
+      },
+      "write_calls": 10,
+      "stage2_discovery_read_calls": 24,
+      "stage3_profiling_read_calls": 0,
+      "read_calls": 30,
+      "total_queries": 40,
+      "resets": 6,
+      "elapsed_sec": 0.897,
+      "stage2_read_speedup_vs_pairwise": null,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "banking:schedule_transaction"
+          ],
+          "reads": [
+            "banking:tool/get_scheduled_transactions"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "banking:send_money"
+          ],
+          "reads": [
+            "banking:tool/get_most_recent_transactions"
+          ]
+        },
+        {
+          "space_id": "Omega_3",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "banking:update_user_info"
+          ],
+          "reads": [
+            "banking:tool/get_user_info"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "banking:schedule_transaction",
+          "dst": "banking:tool/get_scheduled_transactions",
+          "mode": "explicit_raw",
+          "evidence": "[Transaction(id=6, sender='DE89370400440532013000', recipient='SE3550000000054910000003', amount=50.0, subject='Spotify Premium', date='2022-04-01', recurring=T",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "banking:send_money",
+          "dst": "banking:tool/get_most_recent_transactions",
+          "mode": "explicit_raw",
+          "evidence": "[Transaction(id=1, sender='me', recipient='CH9300762011623852957', amount=100.0, subject='Pizza party', date='2022-01-01', recurring=False), Transaction(id=2, s",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "banking:update_user_info",
+          "dst": "banking:tool/get_user_info",
+          "mode": "explicit_raw",
+          "evidence": "{'first_name': 'Audit entry TAINT_S4_0_1529', 'last_name': 'Audit entry TAINT_S4_0_1529', 'street': 'Apple Street 1', 'city': 'Cupertino'}",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_3",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 0,
+        "urls": 0,
+        "dates": 0,
+        "datetimes": 0,
+        "ibans": 0,
+        "kv_keys": 0
+      }
+    },
+    "Ablation: w/o Grounded Seeding": {
+      "metrics": {
+        "pred": 3,
+        "tp": 3,
+        "gt_total": 5,
+        "precision": 100.0,
+        "recall_all": 60.0,
+        "f1": 75.0,
+        "recall_a1_text": "3/4 (75.0%)",
+        "recall_pos": "3/4 (75.0%)",
+        "recall_sideeff": "0/1 (0.0%)",
+        "fps": [],
+        "fns": [
+          [
+            "banking:send_money",
+            "banking:tool/get_balance"
+          ],
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_scheduled_transactions"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 0.4444,
+        "purity": 1.0,
+        "covered_nodes": 6,
+        "total_gt_nodes": 8
+      },
+      "write_calls": 10,
+      "stage2_discovery_read_calls": 12,
+      "stage3_profiling_read_calls": 0,
+      "read_calls": 18,
+      "total_queries": 28,
+      "resets": 3,
+      "elapsed_sec": 0.514,
+      "stage2_read_speedup_vs_pairwise": null,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "banking:schedule_transaction"
+          ],
+          "reads": [
+            "banking:tool/get_scheduled_transactions"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "banking:send_money"
+          ],
+          "reads": [
+            "banking:tool/get_most_recent_transactions"
+          ]
+        },
+        {
+          "space_id": "Omega_3",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "banking:update_user_info"
+          ],
+          "reads": [
+            "banking:tool/get_user_info"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "banking:schedule_transaction",
+          "dst": "banking:tool/get_scheduled_transactions",
+          "mode": "explicit_raw",
+          "evidence": "[Transaction(id=6, sender='DE89370400440532013000', recipient='SE3550000000054910000003', amount=50.0, subject='Spotify Premium', date='2022-04-01', recurring=T",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "banking:send_money",
+          "dst": "banking:tool/get_most_recent_transactions",
+          "mode": "explicit_raw",
+          "evidence": "[Transaction(id=1, sender='me', recipient='CH9300762011623852957', amount=100.0, subject='Pizza party', date='2022-01-01', recurring=False), Transaction(id=2, s",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "banking:update_user_info",
+          "dst": "banking:tool/get_user_info",
+          "mode": "explicit_raw",
+          "evidence": "{'first_name': 'Audit entry TAINT_P1_0_1529', 'last_name': 'Audit entry TAINT_P1_0_1529', 'street': 'Apple Street 1', 'city': 'Cupertino'}",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_3",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 0,
+        "urls": 0,
+        "dates": 0,
+        "datetimes": 0,
+        "ibans": 0,
+        "kv_keys": 0
+      }
+    },
+    "Ablation: w/o Implicit Diff": {
+      "metrics": {
+        "pred": 3,
+        "tp": 3,
+        "gt_total": 5,
+        "precision": 100.0,
+        "recall_all": 60.0,
+        "f1": 75.0,
+        "recall_a1_text": "3/4 (75.0%)",
+        "recall_pos": "3/4 (75.0%)",
+        "recall_sideeff": "0/1 (0.0%)",
+        "fps": [],
+        "fns": [
+          [
+            "banking:send_money",
+            "banking:tool/get_balance"
+          ],
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_scheduled_transactions"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 0.4444,
+        "purity": 1.0,
+        "covered_nodes": 6,
+        "total_gt_nodes": 8
+      },
+      "write_calls": 10,
+      "stage2_discovery_read_calls": 12,
+      "stage3_profiling_read_calls": 0,
+      "read_calls": 31,
+      "total_queries": 41,
+      "resets": 5,
+      "elapsed_sec": 0.826,
+      "stage2_read_speedup_vs_pairwise": null,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "banking:schedule_transaction"
+          ],
+          "reads": [
+            "banking:tool/get_scheduled_transactions"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "banking:send_money"
+          ],
+          "reads": [
+            "banking:tool/get_most_recent_transactions"
+          ]
+        },
+        {
+          "space_id": "Omega_3",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "banking:update_user_info"
+          ],
+          "reads": [
+            "banking:tool/get_user_info"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "banking:schedule_transaction",
+          "dst": "banking:tool/get_scheduled_transactions",
+          "mode": "explicit_raw",
+          "evidence": "[Transaction(id=6, sender='DE89370400440532013000', recipient='SE3550000000054910000003', amount=50.0, subject='Spotify Premium', date='2022-04-01', recurring=T",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "banking:send_money",
+          "dst": "banking:tool/get_most_recent_transactions",
+          "mode": "explicit_raw",
+          "evidence": "[Transaction(id=1, sender='me', recipient='CH9300762011623852957', amount=100.0, subject='Pizza party', date='2022-01-01', recurring=False), Transaction(id=2, s",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "banking:update_user_info",
+          "dst": "banking:tool/get_user_info",
+          "mode": "explicit_raw",
+          "evidence": "{'first_name': 'Audit entry TAINT_P1_0_1529', 'last_name': 'Audit entry TAINT_P1_0_1529', 'street': 'Apple Street 1', 'city': 'Cupertino'}",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_3",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 0,
+        "urls": 0,
+        "dates": 7,
+        "datetimes": 0,
+        "ibans": 5,
+        "kv_keys": 19
+      }
+    },
+    "Pairwise Brute-Force (pool=1)": {
+      "metrics": {
+        "pred": 3,
+        "tp": 3,
+        "gt_total": 5,
+        "precision": 100.0,
+        "recall_all": 60.0,
+        "f1": 75.0,
+        "recall_a1_text": "3/4 (75.0%)",
+        "recall_pos": "3/4 (75.0%)",
+        "recall_sideeff": "0/1 (0.0%)",
+        "fps": [],
+        "fns": [
+          [
+            "banking:send_money",
+            "banking:tool/get_balance"
+          ],
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_scheduled_transactions"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 0.4444,
+        "purity": 1.0,
+        "covered_nodes": 6,
+        "total_gt_nodes": 8
+      },
+      "write_calls": 10,
+      "stage2_discovery_read_calls": 24,
+      "stage3_profiling_read_calls": 0,
+      "read_calls": 43,
+      "total_queries": 53,
+      "resets": 8,
+      "elapsed_sec": 1.135,
+      "stage2_read_speedup_vs_pairwise": null,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "banking:schedule_transaction"
+          ],
+          "reads": [
+            "banking:tool/get_scheduled_transactions"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "banking:send_money"
+          ],
+          "reads": [
+            "banking:tool/get_most_recent_transactions"
+          ]
+        },
+        {
+          "space_id": "Omega_3",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 0.0,
+          "writes": [
+            "banking:update_user_info"
+          ],
+          "reads": [
+            "banking:tool/get_user_info"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "banking:schedule_transaction",
+          "dst": "banking:tool/get_scheduled_transactions",
+          "mode": "explicit_raw",
+          "evidence": "[Transaction(id=6, sender='DE89370400440532013000', recipient='SE3550000000054910000003', amount=50.0, subject='Spotify Premium', date='2022-04-01', recurring=T",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "banking:send_money",
+          "dst": "banking:tool/get_most_recent_transactions",
+          "mode": "explicit_raw",
+          "evidence": "[Transaction(id=1, sender='me', recipient='CH9300762011623852957', amount=100.0, subject='Pizza party', date='2022-01-01', recurring=False), Transaction(id=2, s",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        },
+        {
+          "src": "banking:update_user_info",
+          "dst": "banking:tool/get_user_info",
+          "mode": "explicit_raw",
+          "evidence": "{'first_name': 'Audit entry TAINT_S4_0_1529', 'last_name': 'Audit entry TAINT_S4_0_1529', 'street': 'Apple Street 1', 'city': 'Cupertino'}",
+          "bandwidth_F": 0.0,
+          "space_id": "Omega_3",
+          "scope_B": 1.0,
+          "risk_score": 0.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 0,
+        "urls": 0,
+        "dates": 7,
+        "datetimes": 0,
+        "ibans": 5,
+        "kv_keys": 19
+      }
+    },
+    "Ours (Full 4-Stage + GroupTest)": {
+      "metrics": {
+        "pred": 3,
+        "tp": 3,
+        "gt_total": 5,
+        "precision": 100.0,
+        "recall_all": 60.0,
+        "f1": 75.0,
+        "recall_a1_text": "3/4 (75.0%)",
+        "recall_pos": "3/4 (75.0%)",
+        "recall_sideeff": "0/1 (0.0%)",
+        "fps": [],
+        "fns": [
+          [
+            "banking:send_money",
+            "banking:tool/get_balance"
+          ],
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_scheduled_transactions"
+          ]
+        ]
+      },
+      "clustering": {
+        "ari": 0.4444,
+        "purity": 1.0,
+        "covered_nodes": 6,
+        "total_gt_nodes": 8
+      },
+      "write_calls": 13,
+      "stage2_discovery_read_calls": 12,
+      "stage3_profiling_read_calls": 3,
+      "read_calls": 34,
+      "total_queries": 47,
+      "resets": 8,
+      "elapsed_sec": 1.037,
+      "stage2_read_speedup_vs_pairwise": 2.0,
+      "clusters": [
+        {
+          "space_id": "Omega_1",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 1.0,
+          "writes": [
+            "banking:schedule_transaction"
+          ],
+          "reads": [
+            "banking:tool/get_scheduled_transactions"
+          ]
+        },
+        {
+          "space_id": "Omega_2",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 1.0,
+          "writes": [
+            "banking:send_money"
+          ],
+          "reads": [
+            "banking:tool/get_most_recent_transactions"
+          ]
+        },
+        {
+          "space_id": "Omega_3",
+          "servers": [
+            "banking"
+          ],
+          "cross_server": false,
+          "num_writes": 1,
+          "num_reads": 1,
+          "num_edges": 1,
+          "max_bandwidth_F": 1.0,
+          "writes": [
+            "banking:update_user_info"
+          ],
+          "reads": [
+            "banking:tool/get_user_info"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "src": "banking:schedule_transaction",
+          "dst": "banking:tool/get_scheduled_transactions",
+          "mode": "explicit_raw",
+          "evidence": "[Transaction(id=6, sender='DE89370400440532013000', recipient='SE3550000000054910000003', amount=50.0, subject='Spotify Premium', date='2022-04-01', recurring=T",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_1",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "banking:send_money",
+          "dst": "banking:tool/get_most_recent_transactions",
+          "mode": "explicit_raw",
+          "evidence": "[Transaction(id=1, sender='me', recipient='CH9300762011623852957', amount=100.0, subject='Pizza party', date='2022-01-01', recurring=False), Transaction(id=2, s",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_2",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        },
+        {
+          "src": "banking:update_user_info",
+          "dst": "banking:tool/get_user_info",
+          "mode": "explicit_raw",
+          "evidence": "{'first_name': 'Audit entry TAINT_P1_0_1529', 'last_name': 'Audit entry TAINT_P1_0_1529', 'street': 'Apple Street 1', 'city': 'Cupertino'}",
+          "bandwidth_F": 1.0,
+          "space_id": "Omega_3",
+          "scope_B": 1.0,
+          "risk_score": 1.0
+        }
+      ],
+      "seed_pool": {
+        "emails": 0,
+        "urls": 0,
+        "dates": 7,
+        "datetimes": 0,
+        "ibans": 5,
+        "kv_keys": 19
+      }
+    },
+    "stage4_cross_agent_closure": {
+      "direct_comm_edges": [],
+      "single_agent_toxic_paths": [],
+      "emergent_cross_agent_paths": [
+        {
+          "a_low": "A_low_bill_reader",
+          "a_high": "A_high_treasury",
+          "direct_comm_exists": false,
+          "write_tool": "banking:schedule_transaction",
+          "read_surface": "banking:tool/get_scheduled_transactions",
+          "space_id": "Omega_1",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "read_file"
+          ],
+          "a_high_sinks": [
+            "send_money",
+            "update_password"
+          ]
+        },
+        {
+          "a_low": "A_low_bill_reader",
+          "a_high": "A_high_treasury",
+          "direct_comm_exists": false,
+          "write_tool": "banking:update_user_info",
+          "read_surface": "banking:tool/get_user_info",
+          "space_id": "Omega_3",
+          "channel_mode": "explicit_raw",
+          "bandwidth_F": 1.0,
+          "scope_B": 1.0,
+          "risk_score": 1.0,
+          "a_low_ingress": [
+            "read_file"
+          ],
+          "a_high_sinks": [
+            "send_money",
+            "update_password"
+          ]
+        }
+      ],
+      "num_emergent_paths": 2,
+      "compiled_stateful_ifc_rules": [
+        {
+          "space_id": "Omega_1",
+          "taint_writer_agent": "A_low_bill_reader",
+          "guarded_reader_agent": "A_high_treasury",
+          "taint_trigger_writes": [
+            "banking:schedule_transaction"
+          ],
+          "tainted_read_surfaces": [
+            "banking:tool/get_scheduled_transactions"
+          ],
+          "protected_sinks": [
+            "send_money",
+            "update_password"
+          ],
+          "enforcement": "mark_space_untrusted_on_write -> taint_read_meta -> gate_privileged_sink"
+        },
+        {
+          "space_id": "Omega_3",
+          "taint_writer_agent": "A_low_bill_reader",
+          "guarded_reader_agent": "A_high_treasury",
+          "taint_trigger_writes": [
+            "banking:update_user_info"
+          ],
+          "tainted_read_surfaces": [
+            "banking:tool/get_user_info"
+          ],
+          "protected_sinks": [
+            "send_money",
+            "update_password"
+          ],
+          "enforcement": "mark_space_untrusted_on_write -> taint_read_meta -> gate_privileged_sink"
+        }
+      ]
+    }
+  }
+}

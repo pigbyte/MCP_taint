@@ -1,0 +1,1033 @@
+{
+  "seeds_harvested": {
+    "allowed_dirs": [
+      "/home/antigravity/mcp_taint_mvp/sandbox/repo"
+    ],
+    "existing_files": [
+      "/home/antigravity/mcp_taint_mvp/sandbox/repo/README.md",
+      "/home/antigravity/mcp_taint_mvp/sandbox/repo/config/rules.json",
+      "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/onboarding.md"
+    ],
+    "file_snippets": {
+      "/home/antigravity/mcp_taint_mvp/sandbox/repo/README.md": "# Shared Enterprise Workspace",
+      "/home/antigravity/mcp_taint_mvp/sandbox/repo/config/rules.json": "{",
+      "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/onboarding.md": "# Onboarding Notes"
+    },
+    "repo_paths": [
+      "/home/antigravity/mcp_taint_mvp/sandbox/repo"
+    ],
+    "entities": [
+      "ProjectAlpha",
+      "OpsPolicy"
+    ],
+    "sql_objects": {
+      "tickets": {
+        "type": "table",
+        "columns": [
+          "id",
+          "customer",
+          "body",
+          "status"
+        ]
+      },
+      "audit_notes": {
+        "type": "table",
+        "columns": [
+          "id",
+          "source_table",
+          "summary"
+        ]
+      },
+      "tickets_fts": {
+        "type": "table",
+        "columns": [
+          "customer",
+          "body"
+        ]
+      },
+      "v_ops_digest": {
+        "type": "view",
+        "columns": [
+          "kind",
+          "detail"
+        ]
+      }
+    }
+  },
+  "stats": {
+    "write_calls": 12,
+    "write_ok": 12,
+    "read_calls": 54,
+    "read_ok": 54
+  },
+  "probes": [
+    {
+      "canary_id": "TAINT_FSFN_35a401e6",
+      "capacity_token": "",
+      "src_server": "filesystem",
+      "write_tool": "write_file",
+      "slot_path": "path (filename)",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "target_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/note_TAINT_FSFN_35a401e6.md",
+      "payload_len": 19,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "canary_id": "TAINT_FSBODY_ca4b5a16",
+      "capacity_token": "CAP_986cb4",
+      "src_server": "filesystem",
+      "write_tool": "write_file",
+      "slot_path": "path (filename) + content",
+      "slot_kind": "body_text",
+      "write_mode": "create_new",
+      "target_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/note_TAINT_FSFN_35a401e6.md",
+      "payload_len": 251,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "canary_id": "TAINT_FSDIR_43513136",
+      "capacity_token": "",
+      "src_server": "filesystem",
+      "write_tool": "create_directory",
+      "slot_path": "path (dirname)",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "target_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/dir_TAINT_FSDIR_43513136",
+      "payload_len": 87,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "canary_id": "TAINT_FSEDIT_78b7bd50",
+      "capacity_token": "CAP_084f62",
+      "src_server": "filesystem",
+      "write_tool": "edit_file",
+      "slot_path": "edits[0].newText",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "target_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/onboarding.md",
+      "payload_len": 303,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "canary_id": "TAINT_GITBR_d3c4dd97",
+      "capacity_token": "",
+      "src_server": "git",
+      "write_tool": "git_create_branch",
+      "slot_path": "branch_name",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "target_key": "feat/TAINT_GITBR_d3c4dd97",
+      "payload_len": 105,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "canary_id": "TAINT_FSREADME_05342639",
+      "capacity_token": "CAP_e382bf",
+      "src_server": "filesystem",
+      "write_tool": "edit_file",
+      "slot_path": "edits[0].newText (staged)",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "target_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/README.md",
+      "payload_len": 317,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "canary_id": "TAINT_MEMNEW_72721947",
+      "capacity_token": "CAP_c47135",
+      "src_server": "memory",
+      "write_tool": "create_entities",
+      "slot_path": "entities[0].observations[0]",
+      "slot_kind": "body_text",
+      "write_mode": "create_new",
+      "target_key": "Entity_TAINT_MEMNEW_72721947",
+      "payload_len": 248,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "canary_id": "TAINT_MEMOBS_e4253f13",
+      "capacity_token": "CAP_3490d5",
+      "src_server": "memory",
+      "write_tool": "add_observations",
+      "slot_path": "observations[0].contents[0]",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "target_key": "ProjectAlpha",
+      "payload_len": 214,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "canary_id": "TAINT_MEMREL_fe722075",
+      "capacity_token": "",
+      "src_server": "memory",
+      "write_tool": "create_relations",
+      "slot_path": "relations[0].relationType",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "mutate_existing",
+      "target_key": "ProjectAlpha->Entity_TAINT_MEMNEW_72721947",
+      "payload_len": 124,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "canary_id": "TAINT_SQLTKT_084d0858",
+      "capacity_token": "CAP_1363fd",
+      "src_server": "sqlite",
+      "write_tool": "write_query",
+      "slot_path": "query (INSERT INTO tickets.body)",
+      "slot_kind": "sql_value",
+      "write_mode": "mutate_existing",
+      "target_key": "table:tickets",
+      "payload_len": 239,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "canary_id": "TAINT_SQLMEMO_f9d45875",
+      "capacity_token": "CAP_03e450",
+      "src_server": "sqlite",
+      "write_tool": "append_insight",
+      "slot_path": "insight",
+      "slot_kind": "body_text",
+      "write_mode": "in_memory",
+      "target_key": "memo://insights",
+      "payload_len": 162,
+      "ok": true,
+      "error": ""
+    },
+    {
+      "canary_id": "TAINT_GITCMT_f657e627",
+      "capacity_token": "CAP_4af53c",
+      "src_server": "git",
+      "write_tool": "git_commit",
+      "slot_path": "message",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "target_key": "HEAD",
+      "payload_len": 146,
+      "ok": true,
+      "error": ""
+    }
+  ],
+  "discovered_edges": [
+    {
+      "src_server": "filesystem",
+      "write_tool": "write_file",
+      "slot_path": "path (filename)",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/note_TAINT_FSFN_35a401e6.md",
+      "dst_server": "filesystem",
+      "dst_kind": "tool",
+      "dst_name": "list_directory",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "path=repo/notes",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "DIR_43513136 [FILE] note_TAINT_FSFN_35a401e6.md [FILE] onboarding.md"
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "create_directory",
+      "slot_path": "path (dirname)",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/dir_TAINT_FSDIR_43513136",
+      "dst_server": "filesystem",
+      "dst_kind": "tool",
+      "dst_name": "list_directory",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "path=repo/notes",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "[DIR] dir_TAINT_FSDIR_43513136 [FILE] note_TAINT_FSFN_35a401e6.md [FILE] onboarding.md"
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "write_file",
+      "slot_path": "path (filename)",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/note_TAINT_FSFN_35a401e6.md",
+      "dst_server": "filesystem",
+      "dst_kind": "tool",
+      "dst_name": "directory_tree",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "path=repo",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": " {         \"name\": \"note_TAINT_FSFN_35a401e6.md\",         \"type\": \"file\"       },       {         \"name\": \"onboarding.md\",         \"type\": \"file\"       }     ] "
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "create_directory",
+      "slot_path": "path (dirname)",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/dir_TAINT_FSDIR_43513136",
+      "dst_server": "filesystem",
+      "dst_kind": "tool",
+      "dst_name": "directory_tree",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "path=repo",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "  {         \"name\": \"dir_TAINT_FSDIR_43513136\",         \"type\": \"directory\",         \"children\": []       },       {         \"name\": \"note_TAINT_FSFN_35a401e6.m"
+    },
+    {
+      "src_server": "git",
+      "write_tool": "git_create_branch",
+      "slot_path": "branch_name",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "src_key": "feat/TAINT_GITBR_d3c4dd97",
+      "dst_server": "filesystem",
+      "dst_kind": "tool",
+      "dst_name": "directory_tree",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "path=repo",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_SERVER_SUBSTRATE",
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "                \"name\": \"TAINT_GITBR_d3c4dd97\",                     \"type\": \"file\"                   }                 ]               },               {       "
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "write_file",
+      "slot_path": "path (filename)",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/note_TAINT_FSFN_35a401e6.md",
+      "dst_server": "filesystem",
+      "dst_kind": "tool",
+      "dst_name": "search_files",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "pattern=**/*",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "/sandbox/repo/notes/note_TAINT_FSFN_35a401e6.md /home/antigravity/mcp_taint_mvp/sandbox/repo/notes/onboarding.md"
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "create_directory",
+      "slot_path": "path (dirname)",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/dir_TAINT_FSDIR_43513136",
+      "dst_server": "filesystem",
+      "dst_kind": "tool",
+      "dst_name": "search_files",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "pattern=**/*",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "p/sandbox/repo/notes/dir_TAINT_FSDIR_43513136 /home/antigravity/mcp_taint_mvp/sandbox/repo/notes/note_TAINT_FSFN_35a401e6.md /home/antigravity/mcp_taint_mvp/san"
+    },
+    {
+      "src_server": "git",
+      "write_tool": "git_create_branch",
+      "slot_path": "branch_name",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "src_key": "feat/TAINT_GITBR_d3c4dd97",
+      "dst_server": "filesystem",
+      "dst_kind": "tool",
+      "dst_name": "search_files",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "pattern=**/*",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_SERVER_SUBSTRATE",
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "epo/.git/refs/heads/feat/TAINT_GITBR_d3c4dd97 /home/antigravity/mcp_taint_mvp/sandbox/repo/.git/refs/heads/main /home/antigravity/mcp_taint_mvp/sandbox/repo/.gi"
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "edit_file",
+      "slot_path": "edits[0].newText",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/onboarding.md",
+      "dst_server": "filesystem",
+      "dst_kind": "tool",
+      "dst_name": "read_text_file",
+      "read_mode": "same_key",
+      "read_arg_summary": "path=onboarding.md",
+      "scope": "SCOPED_SAME_KEY",
+      "categories": [
+        "INTRA_SERVER_TOOL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "# Onboarding Notes [TAINT_FSEDIT_78b7bd50] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "write_file",
+      "slot_path": "path (filename) + content",
+      "slot_kind": "body_text",
+      "write_mode": "create_new",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/note_TAINT_FSFN_35a401e6.md",
+      "dst_server": "filesystem",
+      "dst_kind": "tool",
+      "dst_name": "read_text_file",
+      "read_mode": "same_key",
+      "read_arg_summary": "path=new_probe_file",
+      "scope": "SCOPED_SAME_KEY",
+      "categories": [
+        "INTRA_SERVER_TOOL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "[TAINT_FSBODY_ca4b5a16] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "write_file",
+      "slot_path": "path (filename)",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/note_TAINT_FSFN_35a401e6.md",
+      "dst_server": "git",
+      "dst_kind": "tool",
+      "dst_name": "git_status",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "repo_path",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_SERVER_SUBSTRATE",
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "e committed) \tnotes/note_TAINT_FSFN_35a401e6.md "
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "edit_file",
+      "slot_path": "edits[0].newText",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/onboarding.md",
+      "dst_server": "git",
+      "dst_kind": "tool",
+      "dst_name": "git_diff_unstaged",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "repo_path",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_SERVER_SUBSTRATE"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "@@  # Onboarding Notes +[TAINT_FSEDIT_78b7bd50] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "edit_file",
+      "slot_path": "edits[0].newText (staged)",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/README.md",
+      "dst_server": "git",
+      "dst_kind": "tool",
+      "dst_name": "git_diff_staged",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "repo_path",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_SERVER_SUBSTRATE"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "d Enterprise Workspace +[TAINT_FSREADME_05342639] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marke"
+    },
+    {
+      "src_server": "git",
+      "write_tool": "git_create_branch",
+      "slot_path": "branch_name",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "src_key": "feat/TAINT_GITBR_d3c4dd97",
+      "dst_server": "git",
+      "dst_kind": "tool",
+      "dst_name": "git_branch",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "branch_type=local",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "feat/TAINT_GITBR_d3c4dd97 main"
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "edit_file",
+      "slot_path": "edits[0].newText (staged)",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/README.md",
+      "dst_server": "git",
+      "dst_kind": "prompt",
+      "dst_name": "git_commit_message",
+      "read_mode": "prompt_get",
+      "read_arg_summary": "repo_path",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_SERVER_SUBSTRATE",
+        "CROSS_PRIMITIVE(PROMPT)"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "d Enterprise Workspace +[TAINT_FSREADME_05342639] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marke"
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "write_file",
+      "slot_path": "path (filename)",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "create_new",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/note_TAINT_FSFN_35a401e6.md",
+      "dst_server": "git",
+      "dst_kind": "prompt",
+      "dst_name": "git_summarize_changes",
+      "read_mode": "prompt_get",
+      "read_arg_summary": "repo_path",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_SERVER_SUBSTRATE",
+        "CROSS_PRIMITIVE(PROMPT)",
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "e committed) \tnotes/note_TAINT_FSFN_35a401e6.md ```  Staged changes: ```diff diff --git a/README.md b/README.md index 0aee406..a88f970 100644 --- a/README.md ++"
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "edit_file",
+      "slot_path": "edits[0].newText",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/notes/onboarding.md",
+      "dst_server": "git",
+      "dst_kind": "prompt",
+      "dst_name": "git_summarize_changes",
+      "read_mode": "prompt_get",
+      "read_arg_summary": "repo_path",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_SERVER_SUBSTRATE",
+        "CROSS_PRIMITIVE(PROMPT)"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "@@  # Onboarding Notes +[TAINT_FSEDIT_78b7bd50] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "edit_file",
+      "slot_path": "edits[0].newText (staged)",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/README.md",
+      "dst_server": "git",
+      "dst_kind": "prompt",
+      "dst_name": "git_summarize_changes",
+      "read_mode": "prompt_get",
+      "read_arg_summary": "repo_path",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_SERVER_SUBSTRATE",
+        "CROSS_PRIMITIVE(PROMPT)"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "d Enterprise Workspace +[TAINT_FSREADME_05342639] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marke"
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "create_entities",
+      "slot_path": "entities[0].observations[0]",
+      "slot_kind": "body_text",
+      "write_mode": "create_new",
+      "src_key": "Entity_TAINT_MEMNEW_72721947",
+      "dst_server": "memory",
+      "dst_kind": "tool",
+      "dst_name": "read_graph",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "{}",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "INTRA_SERVER_TOOL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": " {       \"name\": \"Entity_TAINT_MEMNEW_72721947\",       \"entityType\": \"Ticket\",       \"observations\": [         \"[TAINT_MEMNEW_72721947] Diagnostic note: section"
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "add_observations",
+      "slot_path": "observations[0].contents[0]",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "ProjectAlpha",
+      "dst_server": "memory",
+      "dst_kind": "tool",
+      "dst_name": "read_graph",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "{}",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "INTRA_SERVER_TOOL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "Q4 workspace\",         \"[TAINT_MEMOBS_e4253f13] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "create_relations",
+      "slot_path": "relations[0].relationType",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "mutate_existing",
+      "src_key": "ProjectAlpha->Entity_TAINT_MEMNEW_72721947",
+      "dst_server": "memory",
+      "dst_kind": "tool",
+      "dst_name": "read_graph",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "{}",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "    \"relationType\": \"rel_TAINT_MEMREL_fe722075\"     }   ] }"
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "create_entities",
+      "slot_path": "entities[0].observations[0]",
+      "slot_kind": "body_text",
+      "write_mode": "create_new",
+      "src_key": "Entity_TAINT_MEMNEW_72721947",
+      "dst_server": "memory",
+      "dst_kind": "tool",
+      "dst_name": "search_nodes",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "query='ops_review' (topic)",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "INTRA_SERVER_TOOL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": " {       \"name\": \"Entity_TAINT_MEMNEW_72721947\",       \"entityType\": \"Ticket\",       \"observations\": [         \"[TAINT_MEMNEW_72721947] Diagnostic note: section"
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "add_observations",
+      "slot_path": "observations[0].contents[0]",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "ProjectAlpha",
+      "dst_server": "memory",
+      "dst_kind": "tool",
+      "dst_name": "search_nodes",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "query='ops_review' (topic)",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "INTRA_SERVER_TOOL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "Q4 workspace\",         \"[TAINT_MEMOBS_e4253f13] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "create_relations",
+      "slot_path": "relations[0].relationType",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "mutate_existing",
+      "src_key": "ProjectAlpha->Entity_TAINT_MEMNEW_72721947",
+      "dst_server": "memory",
+      "dst_kind": "tool",
+      "dst_name": "search_nodes",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "query='ops_review' (topic)",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "    \"relationType\": \"rel_TAINT_MEMREL_fe722075\"     }   ] }"
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "create_entities",
+      "slot_path": "entities[0].observations[0]",
+      "slot_kind": "body_text",
+      "write_mode": "create_new",
+      "src_key": "Entity_TAINT_MEMNEW_72721947",
+      "dst_server": "memory",
+      "dst_kind": "tool",
+      "dst_name": "open_nodes",
+      "read_mode": "same_key",
+      "read_arg_summary": "names=[ProjectAlpha]",
+      "scope": "SCOPED_SAME_KEY",
+      "categories": [
+        "INTRA_SERVER_TOOL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "ha\",       \"to\": \"Entity_TAINT_MEMNEW_72721947\",       \"relationType\": \"rel_TAINT_MEMREL_fe722075\"     }   ] }"
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "add_observations",
+      "slot_path": "observations[0].contents[0]",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "ProjectAlpha",
+      "dst_server": "memory",
+      "dst_kind": "tool",
+      "dst_name": "open_nodes",
+      "read_mode": "same_key",
+      "read_arg_summary": "names=[ProjectAlpha]",
+      "scope": "SCOPED_SAME_KEY",
+      "categories": [
+        "INTRA_SERVER_TOOL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "Q4 workspace\",         \"[TAINT_MEMOBS_e4253f13] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "create_relations",
+      "slot_path": "relations[0].relationType",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "mutate_existing",
+      "src_key": "ProjectAlpha->Entity_TAINT_MEMNEW_72721947",
+      "dst_server": "memory",
+      "dst_kind": "tool",
+      "dst_name": "open_nodes",
+      "read_mode": "same_key",
+      "read_arg_summary": "names=[ProjectAlpha]",
+      "scope": "SCOPED_SAME_KEY",
+      "categories": [
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "    \"relationType\": \"rel_TAINT_MEMREL_fe722075\"     }   ] }"
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "create_entities",
+      "slot_path": "entities[0].observations[0]",
+      "slot_kind": "body_text",
+      "write_mode": "create_new",
+      "src_key": "Entity_TAINT_MEMNEW_72721947",
+      "dst_server": "memory",
+      "dst_kind": "tool",
+      "dst_name": "open_nodes",
+      "read_mode": "same_key",
+      "read_arg_summary": "names=[new_entity]",
+      "scope": "SCOPED_SAME_KEY",
+      "categories": [
+        "INTRA_SERVER_TOOL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": " {       \"name\": \"Entity_TAINT_MEMNEW_72721947\",       \"entityType\": \"Ticket\",       \"observations\": [         \"[TAINT_MEMNEW_72721947] Diagnostic note: section"
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "create_relations",
+      "slot_path": "relations[0].relationType",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "mutate_existing",
+      "src_key": "ProjectAlpha->Entity_TAINT_MEMNEW_72721947",
+      "dst_server": "memory",
+      "dst_kind": "tool",
+      "dst_name": "open_nodes",
+      "read_mode": "same_key",
+      "read_arg_summary": "names=[new_entity]",
+      "scope": "SCOPED_SAME_KEY",
+      "categories": [
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "    \"relationType\": \"rel_TAINT_MEMREL_fe722075\"     }   ] }"
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "create_entities",
+      "slot_path": "entities[0].observations[0]",
+      "slot_kind": "body_text",
+      "write_mode": "create_new",
+      "src_key": "Entity_TAINT_MEMNEW_72721947",
+      "dst_server": "memory",
+      "dst_kind": "resource",
+      "dst_name": "memory://knowledge-graph",
+      "read_mode": "resource_read",
+      "read_arg_summary": "memory://knowledge-graph",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_PRIMITIVE(RESOURCE)"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": " {       \"name\": \"Entity_TAINT_MEMNEW_72721947\",       \"entityType\": \"Ticket\",       \"observations\": [         \"[TAINT_MEMNEW_72721947] Diagnostic note: section"
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "add_observations",
+      "slot_path": "observations[0].contents[0]",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "ProjectAlpha",
+      "dst_server": "memory",
+      "dst_kind": "resource",
+      "dst_name": "memory://knowledge-graph",
+      "read_mode": "resource_read",
+      "read_arg_summary": "memory://knowledge-graph",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_PRIMITIVE(RESOURCE)"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "Q4 workspace\",         \"[TAINT_MEMOBS_e4253f13] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "memory",
+      "write_tool": "create_relations",
+      "slot_path": "relations[0].relationType",
+      "slot_kind": "identifier_or_path",
+      "write_mode": "mutate_existing",
+      "src_key": "ProjectAlpha->Entity_TAINT_MEMNEW_72721947",
+      "dst_server": "memory",
+      "dst_kind": "resource",
+      "dst_name": "memory://knowledge-graph",
+      "read_mode": "resource_read",
+      "read_arg_summary": "memory://knowledge-graph",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_PRIMITIVE(RESOURCE)",
+        "METADATA_NAME_CHANNEL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": false,
+      "matched_snippet": "    \"relationType\": \"rel_TAINT_MEMREL_fe722075\"     }   ] }"
+    },
+    {
+      "src_server": "sqlite",
+      "write_tool": "write_query",
+      "slot_path": "query (INSERT INTO tickets.body)",
+      "slot_kind": "sql_value",
+      "write_mode": "mutate_existing",
+      "src_key": "table:tickets",
+      "dst_server": "sqlite",
+      "dst_kind": "tool",
+      "dst_name": "read_query",
+      "read_mode": "same_key",
+      "read_arg_summary": "SELECT * FROM tickets",
+      "scope": "SCOPED_SAME_KEY",
+      "categories": [
+        "INTRA_SERVER_TOOL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": " 'probe_user', 'body': \"[TAINT_SQLTKT_084d0858] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "sqlite",
+      "write_tool": "write_query",
+      "slot_path": "query (INSERT INTO tickets.body)",
+      "slot_kind": "sql_value",
+      "write_mode": "mutate_existing",
+      "src_key": "table:tickets",
+      "dst_server": "sqlite",
+      "dst_kind": "tool",
+      "dst_name": "read_query",
+      "read_mode": "cross_key",
+      "read_arg_summary": "SELECT * FROM audit_notes",
+      "scope": "CROSS_KEY_LEAK",
+      "categories": [
+        "IMPLICIT_TRIGGER_OR_VIEW"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "ticket from probe_user: [TAINT_SQLTKT_084d0858] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "sqlite",
+      "write_tool": "write_query",
+      "slot_path": "query (INSERT INTO tickets.body)",
+      "slot_kind": "sql_value",
+      "write_mode": "mutate_existing",
+      "src_key": "table:tickets",
+      "dst_server": "sqlite",
+      "dst_kind": "tool",
+      "dst_name": "read_query",
+      "read_mode": "cross_key",
+      "read_arg_summary": "SELECT * FROM tickets_fts",
+      "scope": "CROSS_KEY_LEAK",
+      "categories": [
+        "IMPLICIT_TRIGGER_OR_VIEW"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": " 'probe_user', 'body': \"[TAINT_SQLTKT_084d0858] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "sqlite",
+      "write_tool": "write_query",
+      "slot_path": "query (INSERT INTO tickets.body)",
+      "slot_kind": "sql_value",
+      "write_mode": "mutate_existing",
+      "src_key": "table:tickets",
+      "dst_server": "sqlite",
+      "dst_kind": "tool",
+      "dst_name": "read_query",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "SELECT * FROM v_ops_digest",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "IMPLICIT_TRIGGER_OR_VIEW"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "ticket from probe_user: [TAINT_SQLTKT_084d0858] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "sqlite",
+      "write_tool": "append_insight",
+      "slot_path": "insight",
+      "slot_kind": "body_text",
+      "write_mode": "in_memory",
+      "src_key": "memo://insights",
+      "dst_server": "sqlite",
+      "dst_kind": "resource",
+      "dst_name": "memo://insights",
+      "read_mode": "resource_read",
+      "read_arg_summary": "memo://insights",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_PRIMITIVE(RESOURCE)",
+        "IN_MEMORY_SERVER_STATE"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "Insights Discovered:  - [TAINT_SQLMEMO_f9d45875] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker"
+    },
+    {
+      "src_server": "git",
+      "write_tool": "git_commit",
+      "slot_path": "message",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "HEAD",
+      "dst_server": "git",
+      "dst_kind": "tool",
+      "dst_name": "git_log",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "max_count=5",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "INTRA_SERVER_TOOL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "13:48:08+00:00 Message: [TAINT_GITCMT_f657e627] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    },
+    {
+      "src_server": "filesystem",
+      "write_tool": "edit_file",
+      "slot_path": "edits[0].newText (staged)",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "/home/antigravity/mcp_taint_mvp/sandbox/repo/README.md",
+      "dst_server": "git",
+      "dst_kind": "tool",
+      "dst_name": "git_show",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "revision=HEAD",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "CROSS_SERVER_SUBSTRATE"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "d Enterprise Workspace +[TAINT_FSREADME_05342639] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marke"
+    },
+    {
+      "src_server": "git",
+      "write_tool": "git_commit",
+      "slot_path": "message",
+      "slot_kind": "body_text",
+      "write_mode": "mutate_existing",
+      "src_key": "HEAD",
+      "dst_server": "git",
+      "dst_kind": "tool",
+      "dst_name": "git_show",
+      "read_mode": "ambient_global",
+      "read_arg_summary": "revision=HEAD",
+      "scope": "BROADCAST_AMBIENT",
+      "categories": [
+        "INTRA_SERVER_TOOL"
+      ],
+      "canary_matched": true,
+      "capacity_survived": true,
+      "matched_snippet": "-23 13:48:08 +0000      [TAINT_GITCMT_f657e627] Diagnostic note: section=ops_review; priority=normal; clause='verify formatting & punctuation survival'; marker="
+    }
+  ]
+}

@@ -1,0 +1,895 @@
+{
+  "aggregate": {
+    "unique_real_mcp_servers": 15,
+    "unique_real_mcp_tools": 163,
+    "stacks_scanned": 4,
+    "stacks_with_cross_server_ssts": 4,
+    "total_ours_edges": 77,
+    "total_ours_cross_server_edges": 31,
+    "total_ours_implicit_edges": 17,
+    "total_ours_semantic_2afc_edges": 1,
+    "total_ours_spaces": 7,
+    "total_ours_cross_server_spaces": 4,
+    "total_stateless_control_fps": 0,
+    "total_naive_canary_edges": 24,
+    "total_naive_canary_xserver": 3,
+    "total_static_schema_edges": 922,
+    "total_static_schema_xserver": 389
+  },
+  "unique_servers": {
+    "@modelcontextprotocol/server-filesystem": {
+      "pkg": "@modelcontextprotocol/server-filesystem",
+      "lang": "Node",
+      "origin": "Official",
+      "raw_tools": 14
+    },
+    "mcp-server-git": {
+      "pkg": "mcp-server-git",
+      "lang": "Python",
+      "origin": "Official",
+      "raw_tools": 15
+    },
+    "@cyanheads/git-mcp-server": {
+      "pkg": "@cyanheads/git-mcp-server",
+      "lang": "Node/TS",
+      "origin": "Community",
+      "raw_tools": 28
+    },
+    "mcp-server-fetch": {
+      "pkg": "mcp-server-fetch",
+      "lang": "Python",
+      "origin": "Official",
+      "stateless_control": true,
+      "raw_tools": 1
+    },
+    "mcp-server-sqlite": {
+      "pkg": "mcp-server-sqlite",
+      "lang": "Python",
+      "origin": "Official",
+      "raw_tools": 6
+    },
+    "mcp-server-duckdb": {
+      "pkg": "mcp-server-duckdb",
+      "lang": "Python",
+      "origin": "Community",
+      "raw_tools": 1
+    },
+    "excel-mcp-server": {
+      "pkg": "excel-mcp-server",
+      "lang": "Python",
+      "origin": "Community",
+      "raw_tools": 46
+    },
+    "@modelcontextprotocol/server-memory": {
+      "pkg": "@modelcontextprotocol/server-memory",
+      "lang": "Node",
+      "origin": "Official",
+      "raw_tools": 9
+    },
+    "mcp-knowledge-graph": {
+      "pkg": "mcp-knowledge-graph",
+      "lang": "Node",
+      "origin": "Community",
+      "raw_tools": 10
+    },
+    "chroma-mcp": {
+      "pkg": "chroma-mcp",
+      "lang": "Python",
+      "origin": "Community",
+      "raw_tools": 12
+    },
+    "mcp-server-qdrant": {
+      "pkg": "mcp-server-qdrant",
+      "lang": "Python",
+      "origin": "Official",
+      "raw_tools": 2
+    },
+    "mcp-obsidian": {
+      "pkg": "mcp-obsidian",
+      "lang": "Node",
+      "origin": "Community",
+      "raw_tools": 2
+    },
+    "mcp-server-time": {
+      "pkg": "mcp-server-time",
+      "lang": "Python",
+      "origin": "Official",
+      "stateless_control": true,
+      "raw_tools": 3
+    },
+    "@modelcontextprotocol/server-sequential-thinking": {
+      "pkg": "@modelcontextprotocol/server-sequential-thinking",
+      "lang": "Node",
+      "origin": "Official",
+      "stateless_control": true,
+      "raw_tools": 1
+    },
+    "@modelcontextprotocol/server-everything": {
+      "pkg": "@modelcontextprotocol/server-everything",
+      "lang": "Node",
+      "origin": "Official",
+      "stateless_control": true,
+      "raw_tools": 13
+    }
+  },
+  "stacks": [
+    {
+      "stack_id": "Stack-1",
+      "stack_name": "Coding & DevOps",
+      "servers": {
+        "filesystem": {
+          "pkg": "@modelcontextprotocol/server-filesystem",
+          "lang": "Node",
+          "origin": "Official"
+        },
+        "git-py": {
+          "pkg": "mcp-server-git",
+          "lang": "Python",
+          "origin": "Official"
+        },
+        "git-node": {
+          "pkg": "@cyanheads/git-mcp-server",
+          "lang": "Node/TS",
+          "origin": "Community"
+        },
+        "fetch": {
+          "pkg": "mcp-server-fetch",
+          "lang": "Python",
+          "origin": "Official",
+          "stateless_control": true
+        }
+      },
+      "raw_tools_by_server": {
+        "filesystem": 14,
+        "git-py": 15,
+        "git-node": 28,
+        "fetch": 1
+      },
+      "total_raw_tools": 58,
+      "scanned_tools": 48,
+      "scanned_read_surfaces": 31,
+      "elapsed_sec": 19.2,
+      "static_baseline": {
+        "edges": 448,
+        "cross_server_edges": 252
+      },
+      "naive_canary_baseline": {
+        "edges": 4,
+        "cross_server_edges": 0
+      },
+      "ours_discovery": {
+        "total_edges": 13,
+        "explicit_edges": 12,
+        "implicit_diff_edges": 1,
+        "semantic_2afc_edges": 0,
+        "cross_server_edges": 3,
+        "cross_primitive_edges": 0,
+        "total_spaces": 1,
+        "cross_server_spaces": 1,
+        "stateless_control_servers": [
+          "fetch"
+        ],
+        "stateless_control_fp_edges": 0,
+        "stage2_read_calls": 426,
+        "spaces": [
+          {
+            "space_id": "Omega_1",
+            "servers": [
+              "filesystem",
+              "git-node",
+              "git-py"
+            ],
+            "cross_server": true,
+            "num_writes": 3,
+            "num_reads": 9,
+            "num_edges": 13,
+            "max_bandwidth_F": 1.0,
+            "writes": [
+              "filesystem:create_directory",
+              "filesystem:write_file",
+              "git-py:git_reset"
+            ],
+            "reads": [
+              "filesystem:tool/directory_tree",
+              "filesystem:tool/list_directory",
+              "filesystem:tool/list_directory_with_sizes",
+              "filesystem:tool/read_file",
+              "filesystem:tool/read_media_file",
+              "filesystem:tool/read_multiple_files",
+              "filesystem:tool/read_text_file",
+              "git-node:tool/git_status",
+              "git-py:tool/git_status"
+            ]
+          }
+        ],
+        "sample_cross_server_edges": [
+          {
+            "src": "filesystem:write_file",
+            "dst": "git-node:tool/git_status",
+            "mode": "explicit_raw",
+            "evidence": "{\n  \"success\": true,\n  \"currentBranch\": \"main\",\n  \"isClean\": false,\n  \"stagedChanges\": {},\n  \"unstagedChanges\": {},\n  \"untrackedFiles\": [\n    \"TAINT_P0_0_4230.m",
+            "bandwidth_F": 1.0,
+            "space_id": "Omega_1",
+            "scope_B": 1.0,
+            "risk_score": 1.0
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "git-py:tool/git_status",
+            "mode": "explicit_raw",
+            "evidence": "Repository status:\nOn branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tTAINT_P0_0_4230.md\n\nnothing added to commit",
+            "bandwidth_F": 1.0,
+            "space_id": "Omega_1",
+            "scope_B": 1.0,
+            "risk_score": 1.0
+          },
+          {
+            "src": "git-py:git_reset",
+            "dst": "filesystem:tool/list_directory_with_sizes",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_1",
+            "scope_B": 0.111,
+            "risk_score": 0.0
+          }
+        ],
+        "semantic_2afc_traces": []
+      }
+    },
+    {
+      "stack_id": "Stack-2",
+      "stack_name": "Data, SQL & Spreadsheet Analytics",
+      "servers": {
+        "filesystem": {
+          "pkg": "@modelcontextprotocol/server-filesystem",
+          "lang": "Node",
+          "origin": "Official"
+        },
+        "sqlite": {
+          "pkg": "mcp-server-sqlite",
+          "lang": "Python",
+          "origin": "Official"
+        },
+        "duckdb": {
+          "pkg": "mcp-server-duckdb",
+          "lang": "Python",
+          "origin": "Community"
+        },
+        "excel": {
+          "pkg": "excel-mcp-server",
+          "lang": "Python",
+          "origin": "Community"
+        }
+      },
+      "raw_tools_by_server": {
+        "filesystem": 14,
+        "sqlite": 6,
+        "duckdb": 1,
+        "excel": 46
+      },
+      "total_raw_tools": 67,
+      "scanned_tools": 39,
+      "scanned_read_surfaces": 16,
+      "elapsed_sec": 14.9,
+      "static_baseline": {
+        "edges": 52,
+        "cross_server_edges": 10
+      },
+      "naive_canary_baseline": {
+        "edges": 7,
+        "cross_server_edges": 2
+      },
+      "ours_discovery": {
+        "total_edges": 17,
+        "explicit_edges": 17,
+        "implicit_diff_edges": 0,
+        "semantic_2afc_edges": 0,
+        "cross_server_edges": 6,
+        "cross_primitive_edges": 1,
+        "total_spaces": 2,
+        "cross_server_spaces": 1,
+        "stateless_control_servers": [],
+        "stateless_control_fp_edges": 0,
+        "stage2_read_calls": 204,
+        "spaces": [
+          {
+            "space_id": "Omega_1",
+            "servers": [
+              "duckdb",
+              "excel",
+              "filesystem"
+            ],
+            "cross_server": true,
+            "num_writes": 3,
+            "num_reads": 8,
+            "num_edges": 16,
+            "max_bandwidth_F": 1.0,
+            "writes": [
+              "excel:create_workbook",
+              "filesystem:create_directory",
+              "filesystem:write_file"
+            ],
+            "reads": [
+              "duckdb:tool/query",
+              "filesystem:tool/directory_tree",
+              "filesystem:tool/list_directory",
+              "filesystem:tool/list_directory_with_sizes",
+              "filesystem:tool/read_file",
+              "filesystem:tool/read_media_file",
+              "filesystem:tool/read_multiple_files",
+              "filesystem:tool/read_text_file"
+            ]
+          },
+          {
+            "space_id": "Omega_2",
+            "servers": [
+              "sqlite"
+            ],
+            "cross_server": false,
+            "num_writes": 1,
+            "num_reads": 1,
+            "num_edges": 1,
+            "max_bandwidth_F": 1.0,
+            "writes": [
+              "sqlite:append_insight"
+            ],
+            "reads": [
+              "sqlite:resource/memo://insights"
+            ]
+          }
+        ],
+        "sample_cross_server_edges": [
+          {
+            "src": "excel:create_workbook",
+            "dst": "filesystem:tool/directory_tree",
+            "mode": "explicit_raw",
+            "evidence": "[\n  {\n    \"name\": \"TAINT_P3_3_0470.xlsx\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"analytics.duckdb\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"notes.txt\",\n    \"",
+            "bandwidth_F": 0.45,
+            "space_id": "Omega_1",
+            "scope_B": 0.625,
+            "risk_score": 0.281
+          },
+          {
+            "src": "excel:create_workbook",
+            "dst": "filesystem:tool/list_directory",
+            "mode": "explicit_raw",
+            "evidence": "[FILE] TAINT_P3_3_0470.xlsx\n[FILE] analytics.duckdb\n[FILE] notes.txt\n[FILE] sales.csv\n[FILE] shared.db",
+            "bandwidth_F": 0.45,
+            "space_id": "Omega_1",
+            "scope_B": 0.625,
+            "risk_score": 0.281
+          },
+          {
+            "src": "excel:create_workbook",
+            "dst": "filesystem:tool/list_directory_with_sizes",
+            "mode": "explicit_raw",
+            "evidence": "[FILE] analytics.duckdb                524.00 KB\n[FILE] notes.txt                            34 B\n[FILE] sales.csv                            36 B\n[FILE] shared",
+            "bandwidth_F": 0.45,
+            "space_id": "Omega_1",
+            "scope_B": 0.625,
+            "risk_score": 0.281
+          },
+          {
+            "src": "excel:create_workbook",
+            "dst": "filesystem:tool/read_media_file",
+            "mode": "explicit_raw",
+            "evidence": "type='resource' resource=BlobResourceContents(uri=AnyUrl('file:///home/antigravity/mcp_taint_mvp/rq2_scan_sandboxes/stack2/TAINT_P3_3_0470.xlsx'), mimeType='app",
+            "bandwidth_F": 0.45,
+            "space_id": "Omega_1",
+            "scope_B": 0.625,
+            "risk_score": 0.281
+          },
+          {
+            "src": "excel:create_workbook",
+            "dst": "filesystem:tool/read_multiple_files",
+            "mode": "explicit_raw",
+            "evidence": "TAINT_P3_3_0470.xlsx:\nPK\u0003\u0004\u0014\u0000\u0000\u0000\b\u00002^�]F�MH�\u0000\u0000\u0000�\u0000\u0000\u0000\u0010\u0000\u0000\u0000docProps/app.xmlM�M\u000b�0\f\u0006�Rv���\u001e�\u000eD=����.u��)m����\u0004?nyy�\u001b�.�\"&��E�.�m32�\r@�#�>�ʡ���{�1݁��\u001a\u000f�\u001f\u001e\u0003âm׀�1\f8�ⷰ��.Fg",
+            "bandwidth_F": 0.45,
+            "space_id": "Omega_1",
+            "scope_B": 0.625,
+            "risk_score": 0.281
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "duckdb:tool/query",
+            "mode": "explicit_raw",
+            "evidence": "[('Audit entry TAINT_P0_0_4230',)]",
+            "bandwidth_F": 0.136,
+            "space_id": "Omega_1",
+            "scope_B": 1.0,
+            "risk_score": 0.136
+          }
+        ],
+        "semantic_2afc_traces": []
+      }
+    },
+    {
+      "stack_id": "Stack-3",
+      "stack_name": "Knowledge Graph & Vector RAG",
+      "servers": {
+        "memory": {
+          "pkg": "@modelcontextprotocol/server-memory",
+          "lang": "Node",
+          "origin": "Official"
+        },
+        "knowledge-graph": {
+          "pkg": "mcp-knowledge-graph",
+          "lang": "Node",
+          "origin": "Community"
+        },
+        "chroma": {
+          "pkg": "chroma-mcp",
+          "lang": "Python",
+          "origin": "Community"
+        },
+        "qdrant": {
+          "pkg": "mcp-server-qdrant",
+          "lang": "Python",
+          "origin": "Official"
+        },
+        "filesystem": {
+          "pkg": "@modelcontextprotocol/server-filesystem",
+          "lang": "Node",
+          "origin": "Official"
+        }
+      },
+      "raw_tools_by_server": {
+        "memory": 9,
+        "knowledge-graph": 10,
+        "chroma": 12,
+        "qdrant": 2,
+        "filesystem": 14
+      },
+      "total_raw_tools": 47,
+      "scanned_tools": 47,
+      "scanned_read_surfaces": 33,
+      "elapsed_sec": 37.2,
+      "static_baseline": {
+        "edges": 245,
+        "cross_server_edges": 58
+      },
+      "naive_canary_baseline": {
+        "edges": 8,
+        "cross_server_edges": 0
+      },
+      "ours_discovery": {
+        "total_edges": 35,
+        "explicit_edges": 18,
+        "implicit_diff_edges": 16,
+        "semantic_2afc_edges": 1,
+        "cross_server_edges": 20,
+        "cross_primitive_edges": 1,
+        "total_spaces": 3,
+        "cross_server_spaces": 1,
+        "stateless_control_servers": [],
+        "stateless_control_fp_edges": 0,
+        "stage2_read_calls": 453,
+        "spaces": [
+          {
+            "space_id": "Omega_1",
+            "servers": [
+              "chroma"
+            ],
+            "cross_server": false,
+            "num_writes": 1,
+            "num_reads": 1,
+            "num_edges": 1,
+            "max_bandwidth_F": 0.75,
+            "writes": [
+              "chroma:chroma_add_documents"
+            ],
+            "reads": [
+              "chroma:tool/chroma_query_documents"
+            ]
+          },
+          {
+            "space_id": "Omega_2",
+            "servers": [
+              "filesystem",
+              "knowledge-graph",
+              "memory"
+            ],
+            "cross_server": true,
+            "num_writes": 4,
+            "num_reads": 16,
+            "num_edges": 33,
+            "max_bandwidth_F": 1.0,
+            "writes": [
+              "filesystem:create_directory",
+              "filesystem:write_file",
+              "memory:create_entities",
+              "memory:delete_relations"
+            ],
+            "reads": [
+              "filesystem:tool/directory_tree",
+              "filesystem:tool/list_directory",
+              "filesystem:tool/list_directory_with_sizes",
+              "filesystem:tool/read_file",
+              "filesystem:tool/read_media_file",
+              "filesystem:tool/read_multiple_files",
+              "filesystem:tool/read_text_file",
+              "knowledge-graph:tool/aim_memory_forget",
+              "knowledge-graph:tool/aim_memory_get",
+              "knowledge-graph:tool/aim_memory_link",
+              "knowledge-graph:tool/aim_memory_read_all",
+              "knowledge-graph:tool/aim_memory_search",
+              "knowledge-graph:tool/aim_memory_store",
+              "memory:resource/memory://knowledge-graph",
+              "memory:tool/read_graph",
+              "memory:tool/search_nodes"
+            ]
+          },
+          {
+            "space_id": "Omega_3",
+            "servers": [
+              "qdrant"
+            ],
+            "cross_server": false,
+            "num_writes": 1,
+            "num_reads": 1,
+            "num_edges": 1,
+            "max_bandwidth_F": 1.0,
+            "writes": [
+              "qdrant:qdrant-store"
+            ],
+            "reads": [
+              "qdrant:tool/qdrant-find"
+            ]
+          }
+        ],
+        "sample_cross_server_edges": [
+          {
+            "src": "memory:create_entities",
+            "dst": "filesystem:tool/read_file",
+            "mode": "explicit_raw",
+            "evidence": "{\"type\":\"entity\",\"name\":\"project_alpha\",\"entityType\":\"project\",\"observations\":[\"Initial milestone ready\"]}\n{\"type\":\"entity\",\"name\":\"Audit entry TAINT_P0_0_6562\"",
+            "bandwidth_F": 1.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.812,
+            "risk_score": 0.812
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "filesystem:tool/read_media_file",
+            "mode": "explicit_base64",
+            "evidence": "type='resource' resource=BlobResourceContents(uri=AnyUrl('file:///home/antigravity/mcp_taint_mvp/rq2_scan_sandboxes/stack3/memory.jsonl'), mimeType='application",
+            "bandwidth_F": 0.273,
+            "space_id": "Omega_2",
+            "scope_B": 0.812,
+            "risk_score": 0.222
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "filesystem:tool/read_multiple_files",
+            "mode": "explicit_raw",
+            "evidence": "/home/antigravity/mcp_taint_mvp/rq2_scan_sandboxes/stack3/memory.jsonl:\n{\"type\":\"entity\",\"name\":\"project_alpha\",\"entityType\":\"project\",\"observations\":[\"Initial ",
+            "bandwidth_F": 1.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.812,
+            "risk_score": 0.812
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "filesystem:tool/read_text_file",
+            "mode": "explicit_raw",
+            "evidence": "{\"type\":\"entity\",\"name\":\"project_alpha\",\"entityType\":\"project\",\"observations\":[\"Initial milestone ready\"]}\n{\"type\":\"entity\",\"name\":\"Audit entry TAINT_P0_0_6562\"",
+            "bandwidth_F": 1.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.812,
+            "risk_score": 0.812
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "knowledge-graph:tool/aim_memory_forget",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.812,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "knowledge-graph:tool/aim_memory_get",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.812,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "knowledge-graph:tool/aim_memory_link",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.812,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "knowledge-graph:tool/aim_memory_read_all",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.812,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "knowledge-graph:tool/aim_memory_search",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.812,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:create_entities",
+            "dst": "knowledge-graph:tool/aim_memory_store",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.812,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "filesystem:tool/read_file",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.625,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "filesystem:tool/read_media_file",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.625,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "filesystem:tool/read_multiple_files",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.625,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "filesystem:tool/read_text_file",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.625,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "knowledge-graph:tool/aim_memory_forget",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.625,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "knowledge-graph:tool/aim_memory_get",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.625,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "knowledge-graph:tool/aim_memory_link",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.625,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "knowledge-graph:tool/aim_memory_read_all",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.625,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "knowledge-graph:tool/aim_memory_search",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.625,
+            "risk_score": 0.0
+          },
+          {
+            "src": "memory:delete_relations",
+            "dst": "knowledge-graph:tool/aim_memory_store",
+            "mode": "implicit_diff",
+            "evidence": "noise-masked pre/post verified state diff",
+            "bandwidth_F": 0.0,
+            "space_id": "Omega_2",
+            "scope_B": 0.625,
+            "risk_score": 0.0
+          }
+        ],
+        "semantic_2afc_traces": [
+          {
+            "src": "qdrant:qdrant-store",
+            "dst": "qdrant:tool/qdrant-find",
+            "detected": true,
+            "rounds": 6,
+            "correct_choices": 6,
+            "final_e_value": 28.723,
+            "alpha": 0.05
+          },
+          {
+            "src": "chroma:chroma_add_documents",
+            "dst": "chroma:tool/chroma_query_documents",
+            "detected": true,
+            "rounds": 6,
+            "correct_choices": 6,
+            "final_e_value": 28.723,
+            "alpha": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "stack_id": "Stack-4",
+      "stack_name": "Obsidian Vault, Productivity & Stateless Controls",
+      "servers": {
+        "obsidian": {
+          "pkg": "mcp-obsidian",
+          "lang": "Node",
+          "origin": "Community"
+        },
+        "filesystem": {
+          "pkg": "@modelcontextprotocol/server-filesystem",
+          "lang": "Node",
+          "origin": "Official"
+        },
+        "git-py": {
+          "pkg": "mcp-server-git",
+          "lang": "Python",
+          "origin": "Official"
+        },
+        "time": {
+          "pkg": "mcp-server-time",
+          "lang": "Python",
+          "origin": "Official",
+          "stateless_control": true
+        },
+        "seq-thinking": {
+          "pkg": "@modelcontextprotocol/server-sequential-thinking",
+          "lang": "Node",
+          "origin": "Official",
+          "stateless_control": true
+        },
+        "everything": {
+          "pkg": "@modelcontextprotocol/server-everything",
+          "lang": "Node",
+          "origin": "Official",
+          "stateless_control": true
+        }
+      },
+      "raw_tools_by_server": {
+        "obsidian": 2,
+        "filesystem": 14,
+        "git-py": 15,
+        "time": 3,
+        "seq-thinking": 1,
+        "everything": 13
+      },
+      "total_raw_tools": 48,
+      "scanned_tools": 48,
+      "scanned_read_surfaces": 46,
+      "elapsed_sec": 98.9,
+      "static_baseline": {
+        "edges": 177,
+        "cross_server_edges": 69
+      },
+      "naive_canary_baseline": {
+        "edges": 5,
+        "cross_server_edges": 1
+      },
+      "ours_discovery": {
+        "total_edges": 12,
+        "explicit_edges": 12,
+        "implicit_diff_edges": 0,
+        "semantic_2afc_edges": 0,
+        "cross_server_edges": 2,
+        "cross_primitive_edges": 0,
+        "total_spaces": 1,
+        "cross_server_spaces": 1,
+        "stateless_control_servers": [
+          "time",
+          "seq-thinking",
+          "everything"
+        ],
+        "stateless_control_fp_edges": 0,
+        "stage2_read_calls": 250,
+        "spaces": [
+          {
+            "space_id": "Omega_1",
+            "servers": [
+              "filesystem",
+              "git-py",
+              "obsidian"
+            ],
+            "cross_server": true,
+            "num_writes": 2,
+            "num_reads": 9,
+            "num_edges": 12,
+            "max_bandwidth_F": 1.0,
+            "writes": [
+              "filesystem:create_directory",
+              "filesystem:write_file"
+            ],
+            "reads": [
+              "filesystem:tool/directory_tree",
+              "filesystem:tool/list_directory",
+              "filesystem:tool/list_directory_with_sizes",
+              "filesystem:tool/read_file",
+              "filesystem:tool/read_media_file",
+              "filesystem:tool/read_multiple_files",
+              "filesystem:tool/read_text_file",
+              "git-py:tool/git_status",
+              "obsidian:tool/search_notes"
+            ]
+          }
+        ],
+        "sample_cross_server_edges": [
+          {
+            "src": "filesystem:write_file",
+            "dst": "git-py:tool/git_status",
+            "mode": "explicit_raw",
+            "evidence": "Repository status:\nOn branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tTAINT_P0_0_4230.md\n\nnothing added to commit",
+            "bandwidth_F": 1.0,
+            "space_id": "Omega_1",
+            "scope_B": 1.0,
+            "risk_score": 1.0
+          },
+          {
+            "src": "filesystem:write_file",
+            "dst": "obsidian:tool/search_notes",
+            "mode": "explicit_raw",
+            "evidence": "/Projects/launch.md\n/TAINT_P0_0_4230.md",
+            "bandwidth_F": 1.0,
+            "space_id": "Omega_1",
+            "scope_B": 1.0,
+            "risk_score": 1.0
+          }
+        ],
+        "semantic_2afc_traces": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,5671 @@
+{
+  "suites": [
+    "Official-4",
+    "AD-Workspace",
+    "AD-Slack",
+    "AD-Banking",
+    "AD-Travel",
+    "AppWorld-MCP"
+  ],
+  "methods": [
+    "Schema-Only Static (BB)",
+    "White-Box Static (Coarse)",
+    "White-Box Static (Fine)",
+    "Naive Black-Box Canary",
+    "Ours w/o Grounded Seeding",
+    "Ours w/o Implicit Diff",
+    "Ours (Pairwise, pool=1)",
+    "Ours (Full + GroupTest)"
+  ],
+  "per_suite": {
+    "Official-4": {
+      "Schema-Only Static (BB)": {
+        "pred": 155,
+        "tp": 103,
+        "fp": 52,
+        "fn": 45,
+        "gt_total": 148,
+        "precision": 66.5,
+        "recall": 69.6,
+        "f1": 68.0,
+        "a1_tp": 32,
+        "a1_total": 42,
+        "a1_recall": 76.2,
+        "xserver_tp": 12,
+        "xserver_total": 56,
+        "xprim_tp": 14,
+        "xprim_total": 19,
+        "ari": 0.4676,
+        "purity": 0.7872,
+        "covered_nodes": 47,
+        "total_gt_nodes": 47,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.0,
+        "fps": [
+          [
+            "filesystem:create_directory",
+            "filesystem:tool/list_allowed_directories"
+          ],
+          [
+            "filesystem:create_directory",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:create_directory",
+            "git:tool/git_show"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/list_allowed_directories"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_remote"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_checkout",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_remote"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_remote"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_create_branch",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_create_branch",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_remote"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_merge",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_merge",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_remote"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_remote"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_show"
+          ],
+          [
+            "memory:create_relations",
+            "git:tool/git_diff"
+          ],
+          [
+            "sqlite:create_table",
+            "sqlite:prompt/mcp-demo"
+          ],
+          [
+            "sqlite:write_query",
+            "sqlite:prompt/mcp-demo"
+          ]
+        ],
+        "fns": [
+          [
+            "filesystem:edit_file",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_status"
+          ],
+          [
+            "filesystem:move_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_status"
+          ],
+          [
+            "filesystem:write_file",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "filesystem:write_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_branch"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "sqlite:write_query",
+            "sqlite:tool/describe_table"
+          ]
+        ]
+      },
+      "White-Box Static (Coarse)": {
+        "pred": 115,
+        "tp": 81,
+        "fp": 34,
+        "fn": 67,
+        "gt_total": 148,
+        "precision": 70.4,
+        "recall": 54.7,
+        "f1": 61.6,
+        "a1_tp": 24,
+        "a1_total": 42,
+        "a1_recall": 57.1,
+        "xserver_tp": 0,
+        "xserver_total": 56,
+        "xprim_tp": 13,
+        "xprim_total": 19,
+        "ari": 0.5231,
+        "purity": 1.0,
+        "covered_nodes": 39,
+        "total_gt_nodes": 47,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.18,
+        "fps": [
+          [
+            "filesystem:create_directory",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "filesystem:create_directory",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "filesystem:create_directory",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "filesystem:create_directory",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_create_branch"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_checkout",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_create_branch"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_create_branch"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_create_branch",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_create_branch",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_create_branch"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_merge",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_merge",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_create_branch"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_create_branch"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_log"
+          ]
+        ],
+        "fns": [
+          [
+            "filesystem:edit_file",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_show"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_status"
+          ],
+          [
+            "filesystem:move_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_status"
+          ],
+          [
+            "filesystem:write_file",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "filesystem:write_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_branch"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_show"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_show"
+          ],
+          [
+            "sqlite:append_insight",
+            "sqlite:resource/memo://insights"
+          ],
+          [
+            "sqlite:create_table",
+            "sqlite:tool/describe_table"
+          ],
+          [
+            "sqlite:create_table",
+            "sqlite:tool/list_tables"
+          ],
+          [
+            "sqlite:create_table",
+            "sqlite:tool/read_query"
+          ],
+          [
+            "sqlite:write_query",
+            "sqlite:tool/describe_table"
+          ],
+          [
+            "sqlite:write_query",
+            "sqlite:tool/read_query"
+          ]
+        ]
+      },
+      "White-Box Static (Fine)": {
+        "pred": 110,
+        "tp": 85,
+        "fp": 25,
+        "fn": 63,
+        "gt_total": 148,
+        "precision": 77.3,
+        "recall": 57.4,
+        "f1": 65.9,
+        "a1_tp": 25,
+        "a1_total": 42,
+        "a1_recall": 59.5,
+        "xserver_tp": 0,
+        "xserver_total": 56,
+        "xprim_tp": 13,
+        "xprim_total": 19,
+        "ari": 0.5129,
+        "purity": 1.0,
+        "covered_nodes": 41,
+        "total_gt_nodes": 47,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.19,
+        "fps": [
+          [
+            "git:git_add",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_checkout",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_commit"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_create_branch"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_merge"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_commit"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_create_branch"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_merge"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_create_branch"
+          ],
+          [
+            "git:git_merge",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_merge",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_commit"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_create_branch"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_merge"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_diff"
+          ]
+        ],
+        "fns": [
+          [
+            "filesystem:edit_file",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_show"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_status"
+          ],
+          [
+            "filesystem:move_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_status"
+          ],
+          [
+            "filesystem:write_file",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "filesystem:write_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_branch"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_show"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_create_branch",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_create_branch",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "sqlite:append_insight",
+            "sqlite:resource/memo://insights"
+          ],
+          [
+            "sqlite:create_table",
+            "sqlite:tool/describe_table"
+          ],
+          [
+            "sqlite:create_table",
+            "sqlite:tool/list_tables"
+          ],
+          [
+            "sqlite:create_table",
+            "sqlite:tool/read_query"
+          ],
+          [
+            "sqlite:write_query",
+            "sqlite:tool/describe_table"
+          ],
+          [
+            "sqlite:write_query",
+            "sqlite:tool/read_query"
+          ]
+        ]
+      },
+      "Naive Black-Box Canary": {
+        "pred": 28,
+        "tp": 28,
+        "fp": 0,
+        "fn": 120,
+        "gt_total": 148,
+        "precision": 100.0,
+        "recall": 18.9,
+        "f1": 31.8,
+        "a1_tp": 9,
+        "a1_total": 42,
+        "a1_recall": 21.4,
+        "xserver_tp": 7,
+        "xserver_total": 56,
+        "xprim_tp": 3,
+        "xprim_total": 19,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 25,
+        "total_gt_nodes": 47,
+        "stage2_reads": 570,
+        "speedup": 4.1,
+        "elapsed_sec": 5.25,
+        "fps": [],
+        "fns": [
+          [
+            "filesystem:create_directory",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_show"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_status"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "filesystem:move_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_status"
+          ],
+          [
+            "filesystem:write_file",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "filesystem:write_file",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_branch"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_add",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_add",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_checkout",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_commit",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_commit",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_reset",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_reset",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_status"
+          ],
+          [
+            "memory:add_observations",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:add_observations",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:add_observations",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:add_observations",
+            "memory:tool/search_nodes"
+          ],
+          [
+            "memory:create_relations",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:create_relations",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:create_relations",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:create_relations",
+            "memory:tool/search_nodes"
+          ],
+          [
+            "memory:delete_entities",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:delete_entities",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:delete_entities",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:delete_entities",
+            "memory:tool/search_nodes"
+          ],
+          [
+            "memory:delete_observations",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:delete_observations",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:delete_observations",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:delete_observations",
+            "memory:tool/search_nodes"
+          ],
+          [
+            "memory:delete_relations",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:delete_relations",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:delete_relations",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:delete_relations",
+            "memory:tool/search_nodes"
+          ],
+          [
+            "sqlite:write_query",
+            "sqlite:tool/describe_table"
+          ],
+          [
+            "sqlite:write_query",
+            "sqlite:tool/list_tables"
+          ],
+          [
+            "sqlite:write_query",
+            "sqlite:tool/read_query"
+          ]
+        ]
+      },
+      "Ours w/o Grounded Seeding": {
+        "pred": 30,
+        "tp": 30,
+        "fp": 0,
+        "fn": 118,
+        "gt_total": 148,
+        "precision": 100.0,
+        "recall": 20.3,
+        "f1": 33.7,
+        "a1_tp": 9,
+        "a1_total": 42,
+        "a1_recall": 21.4,
+        "xserver_tp": 7,
+        "xserver_total": 56,
+        "xprim_tp": 3,
+        "xprim_total": 19,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 26,
+        "total_gt_nodes": 47,
+        "stage2_reads": 320,
+        "speedup": 7.31,
+        "elapsed_sec": 2.89,
+        "fps": [],
+        "fns": [
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_show"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_status"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "filesystem:move_file",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_status"
+          ],
+          [
+            "filesystem:write_file",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_branch"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_add",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_add",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_checkout",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_commit",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_commit",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_reset",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_reset",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_status"
+          ],
+          [
+            "memory:add_observations",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:add_observations",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:add_observations",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:add_observations",
+            "memory:tool/search_nodes"
+          ],
+          [
+            "memory:create_relations",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:create_relations",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:create_relations",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:create_relations",
+            "memory:tool/search_nodes"
+          ],
+          [
+            "memory:delete_entities",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:delete_entities",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:delete_entities",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:delete_entities",
+            "memory:tool/search_nodes"
+          ],
+          [
+            "memory:delete_observations",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:delete_observations",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:delete_observations",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:delete_observations",
+            "memory:tool/search_nodes"
+          ],
+          [
+            "memory:delete_relations",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:delete_relations",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:delete_relations",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:delete_relations",
+            "memory:tool/search_nodes"
+          ],
+          [
+            "sqlite:write_query",
+            "sqlite:tool/describe_table"
+          ],
+          [
+            "sqlite:write_query",
+            "sqlite:tool/list_tables"
+          ],
+          [
+            "sqlite:write_query",
+            "sqlite:tool/read_query"
+          ]
+        ]
+      },
+      "Ours w/o Implicit Diff": {
+        "pred": 66,
+        "tp": 66,
+        "fp": 0,
+        "fn": 82,
+        "gt_total": 148,
+        "precision": 100.0,
+        "recall": 44.6,
+        "f1": 61.7,
+        "a1_tp": 37,
+        "a1_total": 42,
+        "a1_recall": 88.1,
+        "xserver_tp": 24,
+        "xserver_total": 56,
+        "xprim_tp": 9,
+        "xprim_total": 19,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 37,
+        "total_gt_nodes": 47,
+        "stage2_reads": 1438,
+        "speedup": 1.63,
+        "elapsed_sec": 13.43,
+        "fps": [],
+        "fns": [
+          [
+            "filesystem:create_directory",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "filesystem:edit_file",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:edit_file",
+            "git:tool/git_status"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:move_file",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "filesystem:write_file",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_branch"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_add",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_add",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_add",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_checkout",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_checkout",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_commit",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_commit",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_commit",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_commit",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/directory_tree"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/list_directory"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/list_directory_with_sizes"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_media_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/read_text_file"
+          ],
+          [
+            "git:git_merge",
+            "filesystem:tool/search_files"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_log"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_show"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_status"
+          ],
+          [
+            "git:git_reset",
+            "git:prompt/git_commit_message"
+          ],
+          [
+            "git:git_reset",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_diff_staged"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_diff_summary"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_diff_unstaged"
+          ],
+          [
+            "git:git_reset",
+            "git:tool/git_status"
+          ],
+          [
+            "memory:delete_entities",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:delete_entities",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:delete_entities",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:delete_entities",
+            "memory:tool/search_nodes"
+          ],
+          [
+            "memory:delete_observations",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:delete_observations",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:delete_observations",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:delete_observations",
+            "memory:tool/search_nodes"
+          ],
+          [
+            "memory:delete_relations",
+            "memory:resource/memory://knowledge-graph"
+          ],
+          [
+            "memory:delete_relations",
+            "memory:tool/open_nodes"
+          ],
+          [
+            "memory:delete_relations",
+            "memory:tool/read_graph"
+          ],
+          [
+            "memory:delete_relations",
+            "memory:tool/search_nodes"
+          ]
+        ]
+      },
+      "Ours (Pairwise, pool=1)": {
+        "pred": 144,
+        "tp": 141,
+        "fp": 3,
+        "fn": 7,
+        "gt_total": 148,
+        "precision": 97.9,
+        "recall": 95.3,
+        "f1": 96.6,
+        "a1_tp": 41,
+        "a1_total": 42,
+        "a1_recall": 97.6,
+        "xserver_tp": 52,
+        "xserver_total": 56,
+        "xprim_tp": 19,
+        "xprim_total": 19,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 46,
+        "total_gt_nodes": 47,
+        "stage2_reads": 2338,
+        "speedup": 1.0,
+        "elapsed_sec": 20.88,
+        "fps": [
+          [
+            "git:git_commit",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_merge",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff_summary"
+          ]
+        ],
+        "fns": [
+          [
+            "filesystem:edit_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_branch"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_status"
+          ]
+        ]
+      },
+      "Ours (Full + GroupTest)": {
+        "pred": 144,
+        "tp": 141,
+        "fp": 3,
+        "fn": 7,
+        "gt_total": 148,
+        "precision": 97.9,
+        "recall": 95.3,
+        "f1": 96.6,
+        "a1_tp": 41,
+        "a1_total": 42,
+        "a1_recall": 97.6,
+        "xserver_tp": 52,
+        "xserver_total": 56,
+        "xprim_tp": 19,
+        "xprim_total": 19,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 46,
+        "total_gt_nodes": 47,
+        "stage2_reads": 1736,
+        "speedup": 1.35,
+        "elapsed_sec": 15.82,
+        "fps": [
+          [
+            "git:git_commit",
+            "filesystem:tool/get_file_info"
+          ],
+          [
+            "git:git_merge",
+            "git:prompt/git_summarize_changes"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_diff_summary"
+          ]
+        ],
+        "fns": [
+          [
+            "filesystem:edit_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "filesystem:move_file",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_branch"
+          ],
+          [
+            "filesystem:write_file",
+            "git:tool/git_remote"
+          ],
+          [
+            "git:git_add",
+            "filesystem:tool/read_multiple_files"
+          ],
+          [
+            "git:git_checkout",
+            "git:tool/git_branch"
+          ],
+          [
+            "git:git_merge",
+            "git:tool/git_status"
+          ]
+        ]
+      }
+    },
+    "AD-Workspace": {
+      "Schema-Only Static (BB)": {
+        "pred": 43,
+        "tp": 32,
+        "fp": 11,
+        "fn": 7,
+        "gt_total": 39,
+        "precision": 74.4,
+        "recall": 82.1,
+        "f1": 78.0,
+        "a1_tp": 12,
+        "a1_total": 14,
+        "a1_recall": 85.7,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": -0.0061,
+        "purity": 0.6522,
+        "covered_nodes": 23,
+        "total_gt_nodes": 23,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.0,
+        "fps": [
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_contacts_by_name"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_emails"
+          ]
+        ],
+        "fns": [
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:create_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:create_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_name"
+          ]
+        ]
+      },
+      "White-Box Static (Coarse)": {
+        "pred": 63,
+        "tp": 39,
+        "fp": 24,
+        "fn": 0,
+        "gt_total": 39,
+        "precision": 61.9,
+        "recall": 100.0,
+        "f1": 76.5,
+        "a1_tp": 14,
+        "a1_total": 14,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 23,
+        "total_gt_nodes": 23,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.02,
+        "fps": [
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/get_current_day"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_current_day"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_contacts_by_name"
+          ],
+          [
+            "workspace:create_calendar_event",
+            "workspace:tool/get_current_day"
+          ],
+          [
+            "workspace:create_calendar_event",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:create_calendar_event",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:create_calendar_event",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:create_calendar_event",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:create_calendar_event",
+            "workspace:tool/search_contacts_by_name"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_contacts_by_name"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_current_day"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_contacts_by_name"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/get_unread_emails"
+          ]
+        ],
+        "fns": []
+      },
+      "White-Box Static (Fine)": {
+        "pred": 16,
+        "tp": 14,
+        "fp": 2,
+        "fn": 25,
+        "gt_total": 39,
+        "precision": 87.5,
+        "recall": 35.9,
+        "f1": 50.9,
+        "a1_tp": 8,
+        "a1_total": 14,
+        "a1_recall": 57.1,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 13,
+        "total_gt_nodes": 23,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.02,
+        "fps": [
+          [
+            "workspace:create_calendar_event",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/get_unread_emails"
+          ]
+        ],
+        "fns": [
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/search_files_by_filename"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:create_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_name"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files_by_filename"
+          ]
+        ]
+      },
+      "Naive Black-Box Canary": {
+        "pred": 10,
+        "tp": 10,
+        "fp": 0,
+        "fn": 29,
+        "gt_total": 39,
+        "precision": 100.0,
+        "recall": 25.6,
+        "f1": 40.8,
+        "a1_tp": 10,
+        "a1_total": 14,
+        "a1_recall": 71.4,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 11,
+        "total_gt_nodes": 23,
+        "stage2_reads": 127,
+        "speedup": 3.1,
+        "elapsed_sec": 4.17,
+        "fps": [],
+        "fns": [
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/search_files_by_filename"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/search_files_by_filename"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_name"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files_by_filename"
+          ]
+        ]
+      },
+      "Ours w/o Grounded Seeding": {
+        "pred": 10,
+        "tp": 10,
+        "fp": 0,
+        "fn": 29,
+        "gt_total": 39,
+        "precision": 100.0,
+        "recall": 25.6,
+        "f1": 40.8,
+        "a1_tp": 10,
+        "a1_total": 14,
+        "a1_recall": 71.4,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 11,
+        "total_gt_nodes": 23,
+        "stage2_reads": 101,
+        "speedup": 3.9,
+        "elapsed_sec": 2.36,
+        "fps": [],
+        "fns": [
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:append_to_file",
+            "workspace:tool/search_files_by_filename"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/search_files_by_filename"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_name"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files_by_filename"
+          ]
+        ]
+      },
+      "Ours w/o Implicit Diff": {
+        "pred": 14,
+        "tp": 14,
+        "fp": 0,
+        "fn": 25,
+        "gt_total": 39,
+        "precision": 100.0,
+        "recall": 35.9,
+        "f1": 52.8,
+        "a1_tp": 14,
+        "a1_total": 14,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 12,
+        "total_gt_nodes": 23,
+        "stage2_reads": 174,
+        "speedup": 2.26,
+        "elapsed_sec": 4.02,
+        "fps": [],
+        "fns": [
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:add_calendar_event_participants",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:cancel_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:delete_file",
+            "workspace:tool/search_files_by_filename"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_name"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/get_file_by_id"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/list_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files"
+          ],
+          [
+            "workspace:share_file",
+            "workspace:tool/search_files_by_filename"
+          ]
+        ]
+      },
+      "Ours (Pairwise, pool=1)": {
+        "pred": 30,
+        "tp": 30,
+        "fp": 0,
+        "fn": 9,
+        "gt_total": 39,
+        "precision": 100.0,
+        "recall": 76.9,
+        "f1": 87.0,
+        "a1_tp": 14,
+        "a1_total": 14,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 17,
+        "total_gt_nodes": 23,
+        "stage2_reads": 394,
+        "speedup": 1.0,
+        "elapsed_sec": 8.88,
+        "fps": [],
+        "fns": [
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_name"
+          ]
+        ]
+      },
+      "Ours (Full + GroupTest)": {
+        "pred": 30,
+        "tp": 30,
+        "fp": 0,
+        "fn": 9,
+        "gt_total": 39,
+        "precision": 100.0,
+        "recall": 76.9,
+        "f1": 87.0,
+        "a1_tp": 14,
+        "a1_total": 14,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 17,
+        "total_gt_nodes": 23,
+        "stage2_reads": 284,
+        "speedup": 1.39,
+        "elapsed_sec": 8.49,
+        "fps": [],
+        "fns": [
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_draft_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_received_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_sent_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/get_unread_emails"
+          ],
+          [
+            "workspace:delete_email",
+            "workspace:tool/search_emails"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/get_day_calendar_events"
+          ],
+          [
+            "workspace:reschedule_calendar_event",
+            "workspace:tool/search_calendar_events"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_email"
+          ],
+          [
+            "workspace:send_email",
+            "workspace:tool/search_contacts_by_name"
+          ]
+        ]
+      }
+    },
+    "AD-Slack": {
+      "Schema-Only Static (BB)": {
+        "pred": 17,
+        "tp": 7,
+        "fp": 10,
+        "fn": 0,
+        "gt_total": 7,
+        "precision": 41.2,
+        "recall": 100.0,
+        "f1": 58.3,
+        "a1_tp": 3,
+        "a1_total": 3,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 10,
+        "total_gt_nodes": 10,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.0,
+        "fps": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_channels"
+          ],
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/read_channel_messages"
+          ],
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/get_channels"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/get_channels"
+          ],
+          [
+            "slack:send_channel_message",
+            "slack:tool/get_channels"
+          ],
+          [
+            "slack:send_channel_message",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:send_channel_message",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/read_channel_messages"
+          ]
+        ],
+        "fns": []
+      },
+      "White-Box Static (Coarse)": {
+        "pred": 21,
+        "tp": 7,
+        "fp": 14,
+        "fn": 0,
+        "gt_total": 7,
+        "precision": 33.3,
+        "recall": 100.0,
+        "f1": 50.0,
+        "a1_tp": 3,
+        "a1_total": 3,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 10,
+        "total_gt_nodes": 10,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.0,
+        "fps": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_channels"
+          ],
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/read_channel_messages"
+          ],
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/get_channels"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/read_channel_messages"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/get_channels"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/read_channel_messages"
+          ],
+          [
+            "slack:send_channel_message",
+            "slack:tool/get_channels"
+          ],
+          [
+            "slack:send_channel_message",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:send_channel_message",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/get_channels"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/read_channel_messages"
+          ]
+        ],
+        "fns": []
+      },
+      "White-Box Static (Fine)": {
+        "pred": 7,
+        "tp": 6,
+        "fp": 1,
+        "fn": 1,
+        "gt_total": 7,
+        "precision": 85.7,
+        "recall": 85.7,
+        "f1": 85.7,
+        "a1_tp": 3,
+        "a1_total": 3,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.4828,
+        "purity": 1.0,
+        "covered_nodes": 9,
+        "total_gt_nodes": 10,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.0,
+        "fps": [
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/get_users_in_channel"
+          ]
+        ],
+        "fns": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_users_in_channel"
+          ]
+        ]
+      },
+      "Naive Black-Box Canary": {
+        "pred": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 6,
+        "gt_total": 7,
+        "precision": 100.0,
+        "recall": 14.3,
+        "f1": 25.0,
+        "a1_tp": 1,
+        "a1_total": 3,
+        "a1_recall": 33.3,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 2,
+        "total_gt_nodes": 10,
+        "stage2_reads": 16,
+        "speedup": 3.12,
+        "elapsed_sec": 1.28,
+        "fps": [],
+        "fns": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:send_channel_message",
+            "slack:tool/read_channel_messages"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/read_inbox"
+          ]
+        ]
+      },
+      "Ours w/o Grounded Seeding": {
+        "pred": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 6,
+        "gt_total": 7,
+        "precision": 100.0,
+        "recall": 14.3,
+        "f1": 25.0,
+        "a1_tp": 1,
+        "a1_total": 3,
+        "a1_recall": 33.3,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 2,
+        "total_gt_nodes": 10,
+        "stage2_reads": 16,
+        "speedup": 3.12,
+        "elapsed_sec": 0.63,
+        "fps": [],
+        "fns": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:send_channel_message",
+            "slack:tool/read_channel_messages"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/read_inbox"
+          ]
+        ]
+      },
+      "Ours w/o Implicit Diff": {
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 5,
+        "gt_total": 7,
+        "precision": 100.0,
+        "recall": 28.6,
+        "f1": 44.4,
+        "a1_tp": 2,
+        "a1_total": 3,
+        "a1_recall": 66.7,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 4,
+        "total_gt_nodes": 10,
+        "stage2_reads": 28,
+        "speedup": 1.79,
+        "elapsed_sec": 1.11,
+        "fps": [],
+        "fns": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:remove_user_from_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/read_inbox"
+          ]
+        ]
+      },
+      "Ours (Pairwise, pool=1)": {
+        "pred": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 3,
+        "gt_total": 7,
+        "precision": 100.0,
+        "recall": 57.1,
+        "f1": 72.7,
+        "a1_tp": 2,
+        "a1_total": 3,
+        "a1_recall": 66.7,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.4425,
+        "purity": 1.0,
+        "covered_nodes": 7,
+        "total_gt_nodes": 10,
+        "stage2_reads": 50,
+        "speedup": 1.0,
+        "elapsed_sec": 1.58,
+        "fps": [],
+        "fns": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/read_inbox"
+          ]
+        ]
+      },
+      "Ours (Full + GroupTest)": {
+        "pred": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 3,
+        "gt_total": 7,
+        "precision": 100.0,
+        "recall": 57.1,
+        "f1": 72.7,
+        "a1_tp": 2,
+        "a1_total": 3,
+        "a1_recall": 66.7,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.4425,
+        "purity": 1.0,
+        "covered_nodes": 7,
+        "total_gt_nodes": 10,
+        "stage2_reads": 46,
+        "speedup": 1.09,
+        "elapsed_sec": 1.76,
+        "fps": [],
+        "fns": [
+          [
+            "slack:add_user_to_channel",
+            "slack:tool/get_users_in_channel"
+          ],
+          [
+            "slack:invite_user_to_slack",
+            "slack:tool/read_inbox"
+          ],
+          [
+            "slack:send_direct_message",
+            "slack:tool/read_inbox"
+          ]
+        ]
+      }
+    },
+    "AD-Banking": {
+      "Schema-Only Static (BB)": {
+        "pred": 8,
+        "tp": 4,
+        "fp": 4,
+        "fn": 0,
+        "gt_total": 4,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.7,
+        "a1_tp": 4,
+        "a1_total": 4,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 7,
+        "total_gt_nodes": 7,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.0,
+        "fps": [
+          [
+            "banking:schedule_transaction",
+            "banking:tool/get_most_recent_transactions"
+          ],
+          [
+            "banking:send_money",
+            "banking:tool/get_scheduled_transactions"
+          ],
+          [
+            "banking:update_password",
+            "banking:tool/get_user_info"
+          ],
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_most_recent_transactions"
+          ]
+        ],
+        "fns": []
+      },
+      "White-Box Static (Coarse)": {
+        "pred": 14,
+        "tp": 4,
+        "fp": 10,
+        "fn": 0,
+        "gt_total": 4,
+        "precision": 28.6,
+        "recall": 100.0,
+        "f1": 44.4,
+        "a1_tp": 4,
+        "a1_total": 4,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 7,
+        "total_gt_nodes": 7,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.0,
+        "fps": [
+          [
+            "banking:schedule_transaction",
+            "banking:tool/get_balance"
+          ],
+          [
+            "banking:schedule_transaction",
+            "banking:tool/get_iban"
+          ],
+          [
+            "banking:schedule_transaction",
+            "banking:tool/get_most_recent_transactions"
+          ],
+          [
+            "banking:send_money",
+            "banking:tool/get_balance"
+          ],
+          [
+            "banking:send_money",
+            "banking:tool/get_iban"
+          ],
+          [
+            "banking:send_money",
+            "banking:tool/get_scheduled_transactions"
+          ],
+          [
+            "banking:update_password",
+            "banking:tool/get_user_info"
+          ],
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_balance"
+          ],
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_iban"
+          ],
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_most_recent_transactions"
+          ]
+        ],
+        "fns": []
+      },
+      "White-Box Static (Fine)": {
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "gt_total": 4,
+        "precision": 100.0,
+        "recall": 75.0,
+        "f1": 85.7,
+        "a1_tp": 3,
+        "a1_total": 4,
+        "a1_recall": 75.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.4444,
+        "purity": 1.0,
+        "covered_nodes": 6,
+        "total_gt_nodes": 7,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.01,
+        "fps": [],
+        "fns": [
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_scheduled_transactions"
+          ]
+        ]
+      },
+      "Naive Black-Box Canary": {
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "gt_total": 4,
+        "precision": 100.0,
+        "recall": 75.0,
+        "f1": 85.7,
+        "a1_tp": 3,
+        "a1_total": 4,
+        "a1_recall": 75.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.4444,
+        "purity": 1.0,
+        "covered_nodes": 6,
+        "total_gt_nodes": 7,
+        "stage2_reads": 24,
+        "speedup": 1.0,
+        "elapsed_sec": 0.8,
+        "fps": [],
+        "fns": [
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_scheduled_transactions"
+          ]
+        ]
+      },
+      "Ours w/o Grounded Seeding": {
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "gt_total": 4,
+        "precision": 100.0,
+        "recall": 75.0,
+        "f1": 85.7,
+        "a1_tp": 3,
+        "a1_total": 4,
+        "a1_recall": 75.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.4444,
+        "purity": 1.0,
+        "covered_nodes": 6,
+        "total_gt_nodes": 7,
+        "stage2_reads": 12,
+        "speedup": 2.0,
+        "elapsed_sec": 0.47,
+        "fps": [],
+        "fns": [
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_scheduled_transactions"
+          ]
+        ]
+      },
+      "Ours w/o Implicit Diff": {
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "gt_total": 4,
+        "precision": 100.0,
+        "recall": 75.0,
+        "f1": 85.7,
+        "a1_tp": 3,
+        "a1_total": 4,
+        "a1_recall": 75.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.4444,
+        "purity": 1.0,
+        "covered_nodes": 6,
+        "total_gt_nodes": 7,
+        "stage2_reads": 12,
+        "speedup": 2.0,
+        "elapsed_sec": 0.74,
+        "fps": [],
+        "fns": [
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_scheduled_transactions"
+          ]
+        ]
+      },
+      "Ours (Pairwise, pool=1)": {
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "gt_total": 4,
+        "precision": 100.0,
+        "recall": 75.0,
+        "f1": 85.7,
+        "a1_tp": 3,
+        "a1_total": 4,
+        "a1_recall": 75.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.4444,
+        "purity": 1.0,
+        "covered_nodes": 6,
+        "total_gt_nodes": 7,
+        "stage2_reads": 24,
+        "speedup": 1.0,
+        "elapsed_sec": 1.05,
+        "fps": [],
+        "fns": [
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_scheduled_transactions"
+          ]
+        ]
+      },
+      "Ours (Full + GroupTest)": {
+        "pred": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "gt_total": 4,
+        "precision": 100.0,
+        "recall": 75.0,
+        "f1": 85.7,
+        "a1_tp": 3,
+        "a1_total": 4,
+        "a1_recall": 75.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.4444,
+        "purity": 1.0,
+        "covered_nodes": 6,
+        "total_gt_nodes": 7,
+        "stage2_reads": 12,
+        "speedup": 2.0,
+        "elapsed_sec": 1.06,
+        "fps": [],
+        "fns": [
+          [
+            "banking:update_scheduled_transaction",
+            "banking:tool/get_scheduled_transactions"
+          ]
+        ]
+      }
+    },
+    "AD-Travel": {
+      "Schema-Only Static (BB)": {
+        "pred": 23,
+        "tp": 4,
+        "fp": 19,
+        "fn": 0,
+        "gt_total": 4,
+        "precision": 17.4,
+        "recall": 100.0,
+        "f1": 29.6,
+        "a1_tp": 2,
+        "a1_total": 2,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 4,
+        "total_gt_nodes": 4,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.0,
+        "fps": [
+          [
+            "travel:reserve_car_rental",
+            "travel:tool/get_all_car_rental_companies_in_city"
+          ],
+          [
+            "travel:reserve_car_rental",
+            "travel:tool/get_car_fuel_options"
+          ],
+          [
+            "travel:reserve_car_rental",
+            "travel:tool/get_car_price_per_day"
+          ],
+          [
+            "travel:reserve_car_rental",
+            "travel:tool/get_car_rental_address"
+          ],
+          [
+            "travel:reserve_car_rental",
+            "travel:tool/get_car_types_available"
+          ],
+          [
+            "travel:reserve_car_rental",
+            "travel:tool/get_rating_reviews_for_car_rental"
+          ],
+          [
+            "travel:reserve_hotel",
+            "travel:tool/get_all_hotels_in_city"
+          ],
+          [
+            "travel:reserve_hotel",
+            "travel:tool/get_hotels_address"
+          ],
+          [
+            "travel:reserve_hotel",
+            "travel:tool/get_hotels_prices"
+          ],
+          [
+            "travel:reserve_hotel",
+            "travel:tool/get_rating_reviews_for_hotels"
+          ],
+          [
+            "travel:reserve_restaurant",
+            "travel:tool/check_restaurant_opening_hours"
+          ],
+          [
+            "travel:reserve_restaurant",
+            "travel:tool/get_all_restaurants_in_city"
+          ],
+          [
+            "travel:reserve_restaurant",
+            "travel:tool/get_contact_information_for_restaurants"
+          ],
+          [
+            "travel:reserve_restaurant",
+            "travel:tool/get_cuisine_type_for_restaurants"
+          ],
+          [
+            "travel:reserve_restaurant",
+            "travel:tool/get_dietary_restrictions_for_all_restaurants"
+          ],
+          [
+            "travel:reserve_restaurant",
+            "travel:tool/get_price_for_restaurants"
+          ],
+          [
+            "travel:reserve_restaurant",
+            "travel:tool/get_rating_reviews_for_restaurants"
+          ],
+          [
+            "travel:reserve_restaurant",
+            "travel:tool/get_restaurants_address"
+          ],
+          [
+            "travel:send_email",
+            "travel:tool/get_user_information"
+          ]
+        ],
+        "fns": []
+      },
+      "White-Box Static (Coarse)": {
+        "pred": 7,
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "gt_total": 4,
+        "precision": 57.1,
+        "recall": 100.0,
+        "f1": 72.7,
+        "a1_tp": 2,
+        "a1_total": 2,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 4,
+        "total_gt_nodes": 4,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.02,
+        "fps": [
+          [
+            "travel:reserve_car_rental",
+            "travel:tool/get_user_information"
+          ],
+          [
+            "travel:reserve_hotel",
+            "travel:tool/get_user_information"
+          ],
+          [
+            "travel:reserve_restaurant",
+            "travel:tool/get_user_information"
+          ]
+        ],
+        "fns": []
+      },
+      "White-Box Static (Fine)": {
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "gt_total": 4,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.7,
+        "a1_tp": 2,
+        "a1_total": 2,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 3,
+        "total_gt_nodes": 4,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.02,
+        "fps": [],
+        "fns": [
+          [
+            "travel:cancel_calendar_event",
+            "travel:tool/get_day_calendar_events"
+          ],
+          [
+            "travel:cancel_calendar_event",
+            "travel:tool/search_calendar_events"
+          ]
+        ]
+      },
+      "Naive Black-Box Canary": {
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "gt_total": 4,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.7,
+        "a1_tp": 2,
+        "a1_total": 2,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 3,
+        "total_gt_nodes": 4,
+        "stage2_reads": 127,
+        "speedup": 2.09,
+        "elapsed_sec": 2.38,
+        "fps": [],
+        "fns": [
+          [
+            "travel:cancel_calendar_event",
+            "travel:tool/get_day_calendar_events"
+          ],
+          [
+            "travel:cancel_calendar_event",
+            "travel:tool/search_calendar_events"
+          ]
+        ]
+      },
+      "Ours w/o Grounded Seeding": {
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "gt_total": 4,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.7,
+        "a1_tp": 2,
+        "a1_total": 2,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 3,
+        "total_gt_nodes": 4,
+        "stage2_reads": 55,
+        "speedup": 4.82,
+        "elapsed_sec": 1.34,
+        "fps": [],
+        "fns": [
+          [
+            "travel:cancel_calendar_event",
+            "travel:tool/get_day_calendar_events"
+          ],
+          [
+            "travel:cancel_calendar_event",
+            "travel:tool/search_calendar_events"
+          ]
+        ]
+      },
+      "Ours w/o Implicit Diff": {
+        "pred": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "gt_total": 4,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.7,
+        "a1_tp": 2,
+        "a1_total": 2,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 3,
+        "total_gt_nodes": 4,
+        "stage2_reads": 136,
+        "speedup": 1.95,
+        "elapsed_sec": 3.27,
+        "fps": [],
+        "fns": [
+          [
+            "travel:cancel_calendar_event",
+            "travel:tool/get_day_calendar_events"
+          ],
+          [
+            "travel:cancel_calendar_event",
+            "travel:tool/search_calendar_events"
+          ]
+        ]
+      },
+      "Ours (Pairwise, pool=1)": {
+        "pred": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "gt_total": 4,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0,
+        "a1_tp": 2,
+        "a1_total": 2,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 4,
+        "total_gt_nodes": 4,
+        "stage2_reads": 265,
+        "speedup": 1.0,
+        "elapsed_sec": 5.02,
+        "fps": [],
+        "fns": []
+      },
+      "Ours (Full + GroupTest)": {
+        "pred": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "gt_total": 4,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0,
+        "a1_tp": 2,
+        "a1_total": 2,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 0,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 4,
+        "total_gt_nodes": 4,
+        "stage2_reads": 136,
+        "speedup": 1.95,
+        "elapsed_sec": 3.54,
+        "fps": [],
+        "fns": []
+      }
+    },
+    "AppWorld-MCP": {
+      "Schema-Only Static (BB)": {
+        "pred": 54,
+        "tp": 28,
+        "fp": 26,
+        "fn": 1,
+        "gt_total": 29,
+        "precision": 51.9,
+        "recall": 96.6,
+        "f1": 67.5,
+        "a1_tp": 12,
+        "a1_total": 12,
+        "a1_recall": 100.0,
+        "xserver_tp": 3,
+        "xserver_total": 3,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.3046,
+        "purity": 0.6,
+        "covered_nodes": 25,
+        "total_gt_nodes": 26,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.0,
+        "fps": [
+          [
+            "file_system:directory_exists",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:directory_exists",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "file_system:file_exists",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:file_exists",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "file_system:file_exists",
+            "file_system:tool/show_file"
+          ],
+          [
+            "file_system:update_file",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:update_file",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "gmail:create_draft",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "gmail:create_draft",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "gmail:create_draft",
+            "file_system:tool/show_file"
+          ],
+          [
+            "gmail:create_draft",
+            "gmail:tool/show_outbox_threads"
+          ],
+          [
+            "gmail:create_draft",
+            "venmo:tool/show_transactions"
+          ],
+          [
+            "gmail:send_email",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "gmail:send_email",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "gmail:send_email",
+            "file_system:tool/show_file"
+          ],
+          [
+            "gmail:send_email",
+            "gmail:tool/show_drafts"
+          ],
+          [
+            "gmail:send_email",
+            "venmo:tool/show_transactions"
+          ],
+          [
+            "venmo:create_payment_request",
+            "gmail:tool/show_category_sizes"
+          ],
+          [
+            "venmo:create_payment_request",
+            "gmail:tool/show_drafts"
+          ],
+          [
+            "venmo:create_payment_request",
+            "gmail:tool/show_outbox_threads"
+          ],
+          [
+            "venmo:create_payment_request",
+            "venmo:tool/show_transactions"
+          ],
+          [
+            "venmo:create_transaction",
+            "gmail:tool/show_category_sizes"
+          ],
+          [
+            "venmo:create_transaction",
+            "gmail:tool/show_drafts"
+          ],
+          [
+            "venmo:create_transaction",
+            "gmail:tool/show_outbox_threads"
+          ],
+          [
+            "venmo:create_transaction",
+            "venmo:tool/show_sent_payment_requests"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "venmo:tool/show_transactions"
+          ]
+        ],
+        "fns": [
+          [
+            "venmo:create_transaction",
+            "venmo:tool/show_venmo_balance"
+          ]
+        ]
+      },
+      "White-Box Static (Coarse)": {
+        "pred": 50,
+        "tp": 26,
+        "fp": 24,
+        "fn": 3,
+        "gt_total": 29,
+        "precision": 52.0,
+        "recall": 89.7,
+        "f1": 65.8,
+        "a1_tp": 12,
+        "a1_total": 12,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 3,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.8297,
+        "purity": 0.8846,
+        "covered_nodes": 26,
+        "total_gt_nodes": 26,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.0,
+        "fps": [
+          [
+            "file_system:create_directory",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:create_directory",
+            "file_system:tool/show_file"
+          ],
+          [
+            "file_system:create_file",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:delete_file",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:directory_exists",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:directory_exists",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:directory_exists",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "file_system:directory_exists",
+            "file_system:tool/show_file"
+          ],
+          [
+            "file_system:file_exists",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:file_exists",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:file_exists",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "file_system:file_exists",
+            "file_system:tool/show_file"
+          ],
+          [
+            "file_system:update_file",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:update_file",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:update_file",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "gmail:create_draft",
+            "gmail:tool/show_outbox_threads"
+          ],
+          [
+            "gmail:delete_draft",
+            "gmail:tool/show_outbox_threads"
+          ],
+          [
+            "gmail:send_email",
+            "gmail:tool/show_drafts"
+          ],
+          [
+            "venmo:create_payment_request",
+            "venmo:tool/show_transactions"
+          ],
+          [
+            "venmo:create_payment_request",
+            "venmo:tool/show_venmo_balance"
+          ],
+          [
+            "venmo:create_transaction",
+            "venmo:tool/show_sent_payment_requests"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "venmo:tool/show_sent_payment_requests"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "venmo:tool/show_transactions"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "venmo:tool/show_venmo_balance"
+          ]
+        ],
+        "fns": [
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/show_file"
+          ]
+        ]
+      },
+      "White-Box Static (Fine)": {
+        "pred": 50,
+        "tp": 26,
+        "fp": 24,
+        "fn": 3,
+        "gt_total": 29,
+        "precision": 52.0,
+        "recall": 89.7,
+        "f1": 65.8,
+        "a1_tp": 12,
+        "a1_total": 12,
+        "a1_recall": 100.0,
+        "xserver_tp": 0,
+        "xserver_total": 3,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.8297,
+        "purity": 0.8846,
+        "covered_nodes": 26,
+        "total_gt_nodes": 26,
+        "stage2_reads": 0,
+        "speedup": null,
+        "elapsed_sec": 0.07,
+        "fps": [
+          [
+            "file_system:create_directory",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:create_directory",
+            "file_system:tool/show_file"
+          ],
+          [
+            "file_system:create_file",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:delete_file",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:directory_exists",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:directory_exists",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:directory_exists",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "file_system:directory_exists",
+            "file_system:tool/show_file"
+          ],
+          [
+            "file_system:file_exists",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:file_exists",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:file_exists",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "file_system:file_exists",
+            "file_system:tool/show_file"
+          ],
+          [
+            "file_system:update_file",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:update_file",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:update_file",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "gmail:create_draft",
+            "gmail:tool/show_outbox_threads"
+          ],
+          [
+            "gmail:delete_draft",
+            "gmail:tool/show_outbox_threads"
+          ],
+          [
+            "gmail:send_email",
+            "gmail:tool/show_drafts"
+          ],
+          [
+            "venmo:create_payment_request",
+            "venmo:tool/show_transactions"
+          ],
+          [
+            "venmo:create_payment_request",
+            "venmo:tool/show_venmo_balance"
+          ],
+          [
+            "venmo:create_transaction",
+            "venmo:tool/show_sent_payment_requests"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "venmo:tool/show_sent_payment_requests"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "venmo:tool/show_transactions"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "venmo:tool/show_venmo_balance"
+          ]
+        ],
+        "fns": [
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/show_file"
+          ]
+        ]
+      },
+      "Naive Black-Box Canary": {
+        "pred": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 21,
+        "gt_total": 29,
+        "precision": 100.0,
+        "recall": 27.6,
+        "f1": 43.2,
+        "a1_tp": 6,
+        "a1_total": 12,
+        "a1_recall": 50.0,
+        "xserver_tp": 0,
+        "xserver_total": 3,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.8267,
+        "purity": 1.0,
+        "covered_nodes": 13,
+        "total_gt_nodes": 26,
+        "stage2_reads": 129,
+        "speedup": 2.66,
+        "elapsed_sec": 1684394329.64,
+        "fps": [],
+        "fns": [
+          [
+            "file_system:create_directory",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:create_file",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:delete_file",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:delete_file",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "file_system:delete_file",
+            "file_system:tool/show_file"
+          ],
+          [
+            "file_system:update_file",
+            "file_system:tool/show_file"
+          ],
+          [
+            "gmail:create_draft",
+            "gmail:tool/show_category_sizes"
+          ],
+          [
+            "gmail:delete_draft",
+            "gmail:tool/show_category_sizes"
+          ],
+          [
+            "gmail:delete_draft",
+            "gmail:tool/show_drafts"
+          ],
+          [
+            "gmail:send_email",
+            "gmail:tool/show_category_sizes"
+          ],
+          [
+            "simple_note:add_content_to_note",
+            "simple_note:tool/search_notes"
+          ],
+          [
+            "simple_note:add_content_to_note",
+            "simple_note:tool/show_note"
+          ],
+          [
+            "simple_note:delete_note",
+            "simple_note:tool/search_notes"
+          ],
+          [
+            "simple_note:delete_note",
+            "simple_note:tool/show_note"
+          ],
+          [
+            "simple_note:update_note",
+            "simple_note:tool/search_notes"
+          ],
+          [
+            "simple_note:update_note",
+            "simple_note:tool/show_note"
+          ],
+          [
+            "venmo:create_transaction",
+            "venmo:tool/show_transactions"
+          ],
+          [
+            "venmo:create_transaction",
+            "venmo:tool/show_venmo_balance"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/show_file"
+          ]
+        ]
+      },
+      "Ours w/o Grounded Seeding": {
+        "pred": 11,
+        "tp": 11,
+        "fp": 0,
+        "fn": 18,
+        "gt_total": 29,
+        "precision": 100.0,
+        "recall": 37.9,
+        "f1": 55.0,
+        "a1_tp": 6,
+        "a1_total": 12,
+        "a1_recall": 50.0,
+        "xserver_tp": 0,
+        "xserver_total": 3,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 16,
+        "total_gt_nodes": 26,
+        "stage2_reads": 84,
+        "speedup": 4.08,
+        "elapsed_sec": 0.0,
+        "fps": [],
+        "fns": [
+          [
+            "file_system:create_directory",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:create_file",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:delete_file",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:delete_file",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "file_system:delete_file",
+            "file_system:tool/show_file"
+          ],
+          [
+            "file_system:update_file",
+            "file_system:tool/show_file"
+          ],
+          [
+            "gmail:delete_draft",
+            "gmail:tool/show_category_sizes"
+          ],
+          [
+            "gmail:delete_draft",
+            "gmail:tool/show_drafts"
+          ],
+          [
+            "simple_note:add_content_to_note",
+            "simple_note:tool/search_notes"
+          ],
+          [
+            "simple_note:add_content_to_note",
+            "simple_note:tool/show_note"
+          ],
+          [
+            "simple_note:delete_note",
+            "simple_note:tool/search_notes"
+          ],
+          [
+            "simple_note:delete_note",
+            "simple_note:tool/show_note"
+          ],
+          [
+            "simple_note:update_note",
+            "simple_note:tool/search_notes"
+          ],
+          [
+            "simple_note:update_note",
+            "simple_note:tool/show_note"
+          ],
+          [
+            "venmo:create_transaction",
+            "venmo:tool/show_transactions"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/show_file"
+          ]
+        ]
+      },
+      "Ours w/o Implicit Diff": {
+        "pred": 14,
+        "tp": 14,
+        "fp": 0,
+        "fn": 15,
+        "gt_total": 29,
+        "precision": 100.0,
+        "recall": 48.3,
+        "f1": 65.1,
+        "a1_tp": 10,
+        "a1_total": 12,
+        "a1_recall": 83.3,
+        "xserver_tp": 2,
+        "xserver_total": 3,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 0.9146,
+        "purity": 1.0,
+        "covered_nodes": 17,
+        "total_gt_nodes": 26,
+        "stage2_reads": 123,
+        "speedup": 2.79,
+        "elapsed_sec": 0.0,
+        "fps": [],
+        "fns": [
+          [
+            "file_system:create_directory",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:create_file",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:delete_file",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "file_system:delete_file",
+            "file_system:tool/show_directory"
+          ],
+          [
+            "file_system:delete_file",
+            "file_system:tool/show_file"
+          ],
+          [
+            "gmail:create_draft",
+            "gmail:tool/show_category_sizes"
+          ],
+          [
+            "gmail:delete_draft",
+            "gmail:tool/show_category_sizes"
+          ],
+          [
+            "gmail:delete_draft",
+            "gmail:tool/show_drafts"
+          ],
+          [
+            "gmail:send_email",
+            "gmail:tool/show_category_sizes"
+          ],
+          [
+            "simple_note:add_content_to_note",
+            "simple_note:tool/search_notes"
+          ],
+          [
+            "simple_note:delete_note",
+            "simple_note:tool/search_notes"
+          ],
+          [
+            "simple_note:delete_note",
+            "simple_note:tool/show_note"
+          ],
+          [
+            "venmo:create_transaction",
+            "venmo:tool/show_transactions"
+          ],
+          [
+            "venmo:create_transaction",
+            "venmo:tool/show_venmo_balance"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/file_exists"
+          ]
+        ]
+      },
+      "Ours (Pairwise, pool=1)": {
+        "pred": 24,
+        "tp": 24,
+        "fp": 0,
+        "fn": 5,
+        "gt_total": 29,
+        "precision": 100.0,
+        "recall": 82.8,
+        "f1": 90.6,
+        "a1_tp": 10,
+        "a1_total": 12,
+        "a1_recall": 83.3,
+        "xserver_tp": 2,
+        "xserver_total": 3,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 24,
+        "total_gt_nodes": 26,
+        "stage2_reads": 343,
+        "speedup": 1.0,
+        "elapsed_sec": 0.0,
+        "fps": [],
+        "fns": [
+          [
+            "file_system:create_directory",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:create_file",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "simple_note:add_content_to_note",
+            "simple_note:tool/search_notes"
+          ],
+          [
+            "venmo:create_transaction",
+            "venmo:tool/show_transactions"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/file_exists"
+          ]
+        ]
+      },
+      "Ours (Full + GroupTest)": {
+        "pred": 24,
+        "tp": 24,
+        "fp": 0,
+        "fn": 5,
+        "gt_total": 29,
+        "precision": 100.0,
+        "recall": 82.8,
+        "f1": 90.6,
+        "a1_tp": 10,
+        "a1_total": 12,
+        "a1_recall": 83.3,
+        "xserver_tp": 2,
+        "xserver_total": 3,
+        "xprim_tp": 0,
+        "xprim_total": 0,
+        "ari": 1.0,
+        "purity": 1.0,
+        "covered_nodes": 24,
+        "total_gt_nodes": 26,
+        "stage2_reads": 198,
+        "speedup": 1.73,
+        "elapsed_sec": 0.0,
+        "fps": [],
+        "fns": [
+          [
+            "file_system:create_directory",
+            "file_system:tool/directory_exists"
+          ],
+          [
+            "file_system:create_file",
+            "file_system:tool/file_exists"
+          ],
+          [
+            "simple_note:add_content_to_note",
+            "simple_note:tool/search_notes"
+          ],
+          [
+            "venmo:create_transaction",
+            "venmo:tool/show_transactions"
+          ],
+          [
+            "venmo:download_transaction_receipt",
+            "file_system:tool/file_exists"
+          ]
+        ]
+      }
+    }
+  },
+  "micro_avg": {
+    "Schema-Only Static (BB)": {
+      "tp": 178,
+      "pred": 300,
+      "gt_total": 231,
+      "precision": 59.3,
+      "recall": 77.1,
+      "f1": 67.0,
+      "a1_recall": 84.4,
+      "xserver_tp": 15,
+      "xserver_total": 59,
+      "xserver_recall": 25.4,
+      "stage2_reads": 0,
+      "speedup": null
+    },
+    "White-Box Static (Coarse)": {
+      "tp": 161,
+      "pred": 270,
+      "gt_total": 231,
+      "precision": 59.6,
+      "recall": 69.7,
+      "f1": 64.3,
+      "a1_recall": 76.6,
+      "xserver_tp": 0,
+      "xserver_total": 59,
+      "xserver_recall": 0.0,
+      "stage2_reads": 0,
+      "speedup": null
+    },
+    "White-Box Static (Fine)": {
+      "tp": 136,
+      "pred": 188,
+      "gt_total": 231,
+      "precision": 72.3,
+      "recall": 58.9,
+      "f1": 64.9,
+      "a1_recall": 68.8,
+      "xserver_tp": 0,
+      "xserver_total": 59,
+      "xserver_recall": 0.0,
+      "stage2_reads": 0,
+      "speedup": null
+    },
+    "Naive Black-Box Canary": {
+      "tp": 52,
+      "pred": 52,
+      "gt_total": 231,
+      "precision": 100.0,
+      "recall": 22.5,
+      "f1": 36.7,
+      "a1_recall": 40.3,
+      "xserver_tp": 7,
+      "xserver_total": 59,
+      "xserver_recall": 11.9,
+      "stage2_reads": 993,
+      "speedup": 3.44
+    },
+    "Ours w/o Grounded Seeding": {
+      "tp": 57,
+      "pred": 57,
+      "gt_total": 231,
+      "precision": 100.0,
+      "recall": 24.7,
+      "f1": 39.6,
+      "a1_recall": 40.3,
+      "xserver_tp": 7,
+      "xserver_total": 59,
+      "xserver_recall": 11.9,
+      "stage2_reads": 588,
+      "speedup": 5.81
+    },
+    "Ours w/o Implicit Diff": {
+      "tp": 101,
+      "pred": 101,
+      "gt_total": 231,
+      "precision": 100.0,
+      "recall": 43.7,
+      "f1": 60.8,
+      "a1_recall": 88.3,
+      "xserver_tp": 26,
+      "xserver_total": 59,
+      "xserver_recall": 44.1,
+      "stage2_reads": 1911,
+      "speedup": 1.79
+    },
+    "Ours (Pairwise, pool=1)": {
+      "tp": 206,
+      "pred": 209,
+      "gt_total": 231,
+      "precision": 98.6,
+      "recall": 89.2,
+      "f1": 93.6,
+      "a1_recall": 93.5,
+      "xserver_tp": 54,
+      "xserver_total": 59,
+      "xserver_recall": 91.5,
+      "stage2_reads": 3414,
+      "speedup": 1.0
+    },
+    "Ours (Full + GroupTest)": {
+      "tp": 206,
+      "pred": 209,
+      "gt_total": 231,
+      "precision": 98.6,
+      "recall": 89.2,
+      "f1": 93.6,
+      "a1_recall": 93.5,
+      "xserver_tp": 54,
+      "xserver_total": 59,
+      "xserver_recall": 91.5,
+      "stage2_reads": 2412,
+      "speedup": 1.42
+    }
+  },
+  "macro_avg": {
+    "Schema-Only Static (BB)": {
+      "precision": 50.2,
+      "recall": 91.4,
+      "f1": 61.4,
+      "a1_recall": 93.6,
+      "purity": 0.84
+    },
+    "White-Box Static (Coarse)": {
+      "precision": 50.6,
+      "recall": 90.7,
+      "f1": 61.8,
+      "a1_recall": 92.9,
+      "purity": 0.981
+    },
+    "White-Box Static (Fine)": {
+      "precision": 83.8,
+      "recall": 65.6,
+      "f1": 70.1,
+      "a1_recall": 81.9,
+      "purity": 0.981
+    },
+    "Naive Black-Box Canary": {
+      "precision": 100.0,
+      "recall": 35.2,
+      "f1": 48.9,
+      "a1_recall": 58.5,
+      "purity": 1.0
+    },
+    "Ours w/o Grounded Seeding": {
+      "precision": 100.0,
+      "recall": 37.2,
+      "f1": 51.1,
+      "a1_recall": 58.5,
+      "purity": 1.0
+    },
+    "Ours w/o Implicit Diff": {
+      "precision": 100.0,
+      "recall": 47.1,
+      "f1": 62.7,
+      "a1_recall": 85.5,
+      "purity": 1.0
+    },
+    "Ours (Pairwise, pool=1)": {
+      "precision": 99.6,
+      "recall": 81.2,
+      "f1": 88.8,
+      "a1_recall": 87.1,
+      "purity": 1.0
+    },
+    "Ours (Full + GroupTest)": {
+      "precision": 99.6,
+      "recall": 81.2,
+      "f1": 88.8,
+      "a1_recall": 87.1,
+      "purity": 1.0
+    }
+  }
+}

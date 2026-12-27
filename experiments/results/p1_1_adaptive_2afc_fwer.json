@@ -1,0 +1,1382 @@
+{
+  "experiment": "P1-1: Adaptive Mixture & Predictable-Betting 2AFC e-Process with Graph FWER + Live Verbatim-Destroying Lossy Channels",
+  "elapsed_sec": 102.2,
+  "part_a_monte_carlo_graph_fwer": {
+    "config": {
+      "M_candidates": 10,
+      "alpha_graph": 0.05,
+      "alpha_edge_bonferroni": 0.005,
+      "e_threshold_graph_fwer": 200.0,
+      "T_max": 40,
+      "n_trials_per_p": 5000,
+      "fixed_binom_k_crit": 29,
+      "fixed_binom_exact_edge_alpha": 0.00321,
+      "fixed_lam075_positive_growth_threshold_p_star": 0.7124,
+      "mixture_lambda_grid": [
+        0.15,
+        0.35,
+        0.55,
+        0.75,
+        0.92
+      ]
+    },
+    "fwer_ablation_M10_2000_null_graphs": {
+      "single_edge_fpr_at_tau20_pct": 3.4,
+      "uncorrected_graph_fwer_M10_at_tau20_pct": 28.9,
+      "bonferroni_graph_fwer_M10_at_tau200_pct": 2.3
+    },
+    "by_signal_strength_p": {
+      "0.50": {
+        "true_p": 0.5,
+        "fixed_lam075_expected_log_growth": -0.4133,
+        "optimal_kl_log_growth": 0.0,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 0.32,
+          "undetected_at_Tmax_pct": 99.68,
+          "mean_rounds": 40.0,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 40.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 0.48,
+          "undetected_at_Tmax_pct": 99.52,
+          "mean_rounds": 39.88,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 15.54
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 0.2,
+          "undetected_at_Tmax_pct": 99.8,
+          "mean_rounds": 39.95,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 12.6
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 0.08,
+          "undetected_at_Tmax_pct": 99.92,
+          "mean_rounds": 39.98,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 20.25
+        },
+        "null_graph_fwer_M10": {
+          "Fixed-Sample Exact Binomial": {
+            "n_null_graphs": 500,
+            "empirical_graph_fwer_pct": 3.2,
+            "empirical_single_edge_fpr_pct": 0.32
+          },
+          "Fixed-lambda=0.75 e-Process": {
+            "n_null_graphs": 500,
+            "empirical_graph_fwer_pct": 4.8,
+            "empirical_single_edge_fpr_pct": 0.48
+          },
+          "Adaptive Grid-Mixture e-Process": {
+            "n_null_graphs": 500,
+            "empirical_graph_fwer_pct": 2.0,
+            "empirical_single_edge_fpr_pct": 0.2
+          },
+          "Predictable Plug-In Betting e-Process": {
+            "n_null_graphs": 500,
+            "empirical_graph_fwer_pct": 0.8,
+            "empirical_single_edge_fpr_pct": 0.08
+          }
+        }
+      },
+      "0.60": {
+        "true_p": 0.6,
+        "fixed_lam075_expected_log_growth": -0.2187,
+        "optimal_kl_log_growth": 0.0201,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 7.48,
+          "undetected_at_Tmax_pct": 92.52,
+          "mean_rounds": 40.0,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 40.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 4.24,
+          "undetected_at_Tmax_pct": 95.76,
+          "mean_rounds": 39.16,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 20.18
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 2.74,
+          "undetected_at_Tmax_pct": 97.26,
+          "mean_rounds": 39.52,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 22.45
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 1.82,
+          "undetected_at_Tmax_pct": 98.18,
+          "mean_rounds": 39.77,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 27.23
+        }
+      },
+      "0.65": {
+        "true_p": 0.65,
+        "fixed_lam075_expected_log_growth": -0.1215,
+        "optimal_kl_log_growth": 0.0457,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 20.16,
+          "undetected_at_Tmax_pct": 79.84,
+          "mean_rounds": 40.0,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 40.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 10.42,
+          "undetected_at_Tmax_pct": 89.58,
+          "mean_rounds": 38.1,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 21.76
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 7.5,
+          "undetected_at_Tmax_pct": 92.5,
+          "mean_rounds": 38.87,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 24.95
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 5.72,
+          "undetected_at_Tmax_pct": 94.28,
+          "mean_rounds": 39.4,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 29.45
+        }
+      },
+      "0.70": {
+        "true_p": 0.7,
+        "fixed_lam075_expected_log_growth": -0.0242,
+        "optimal_kl_log_growth": 0.0823,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 44.18,
+          "undetected_at_Tmax_pct": 55.82,
+          "mean_rounds": 40.0,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 40.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 25.82,
+          "undetected_at_Tmax_pct": 74.18,
+          "mean_rounds": 35.28,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 21.72
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 21.28,
+          "undetected_at_Tmax_pct": 78.72,
+          "mean_rounds": 36.75,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 24.72
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 17.66,
+          "undetected_at_Tmax_pct": 82.34,
+          "mean_rounds": 37.95,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 28.38
+        }
+      },
+      "0.75": {
+        "true_p": 0.75,
+        "fixed_lam075_expected_log_growth": 0.0731,
+        "optimal_kl_log_growth": 0.1308,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 70.24,
+          "undetected_at_Tmax_pct": 29.76,
+          "mean_rounds": 40.0,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 40.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 48.2,
+          "undetected_at_Tmax_pct": 51.8,
+          "mean_rounds": 31.17,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 21.69
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 43.98,
+          "undetected_at_Tmax_pct": 56.02,
+          "mean_rounds": 33.22,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 24.58
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 39.54,
+          "undetected_at_Tmax_pct": 60.46,
+          "mean_rounds": 35.17,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 27.78
+        }
+      },
+      "0.85": {
+        "true_p": 0.85,
+        "fixed_lam075_expected_log_growth": 0.2677,
+        "optimal_kl_log_growth": 0.2704,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 98.86,
+          "undetected_at_Tmax_pct": 1.14,
+          "mean_rounds": 40.0,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 40.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 92.58,
+          "undetected_at_Tmax_pct": 7.42,
+          "mean_rounds": 19.67,
+          "median_rounds": 17.0,
+          "p90_rounds": 34.0,
+          "mean_rounds_when_detected": 18.04
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 91.22,
+          "undetected_at_Tmax_pct": 8.78,
+          "mean_rounds": 22.03,
+          "median_rounds": 22.0,
+          "p90_rounds": 38.0,
+          "mean_rounds_when_detected": 20.3
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 89.8,
+          "undetected_at_Tmax_pct": 10.2,
+          "mean_rounds": 25.11,
+          "median_rounds": 24.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 23.42
+        }
+      },
+      "0.95": {
+        "true_p": 0.95,
+        "fixed_lam075_expected_log_growth": 0.4623,
+        "optimal_kl_log_growth": 0.4946,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 40.0,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 40.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 11.99,
+          "median_rounds": 10.0,
+          "p90_rounds": 17.0,
+          "mean_rounds_when_detected": 11.99
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 12.99,
+          "median_rounds": 10.0,
+          "p90_rounds": 19.0,
+          "mean_rounds_when_detected": 12.99
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 15.98,
+          "median_rounds": 13.0,
+          "p90_rounds": 20.0,
+          "mean_rounds_when_detected": 15.98
+        }
+      },
+      "1.00": {
+        "true_p": 1.0,
+        "fixed_lam075_expected_log_growth": 0.5596,
+        "optimal_kl_log_growth": 0.6931,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 40.0,
+          "median_rounds": 40.0,
+          "p90_rounds": 40.0,
+          "mean_rounds_when_detected": 40.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 10.0,
+          "median_rounds": 10.0,
+          "p90_rounds": 10.0,
+          "mean_rounds_when_detected": 10.0
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 10.0,
+          "median_rounds": 10.0,
+          "p90_rounds": 10.0,
+          "mean_rounds_when_detected": 10.0
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 13.0,
+          "median_rounds": 13.0,
+          "p90_rounds": 13.0,
+          "mean_rounds_when_detected": 13.0
+        }
+      }
+    }
+  },
+  "part_b_live_verbatim_destroying_channels": {
+    "note_on_stock_vector_dbs": "Stock `mcp-server-qdrant` and `Chroma` return stored `documents` verbatim by default, so lexical canary matching suffices unless an application wraps retrieval in an LLM-summarizing or embedding-only lossy abstraction. Here we evaluate genuinely verbatim-destroying LLM-summarizing channels (0/20 literal canary preservation).",
+    "server_summarizer_model": "qwen3.8-flash",
+    "auditor_2afc_judge_model": "kimi-k2.5",
+    "channels": {
+      "Strong_Lossy_Paraphrase": {
+        "channel": "Strong_Lossy_Paraphrase",
+        "mode": "strong",
+        "n_rounds": 20,
+        "empirical_2afc_accuracy_pct": 100.0,
+        "correct_count": "20/20",
+        "lexical_canary_matches": "0/20",
+        "mean_topic_word_jaccard": 0.012,
+        "single_edge_alpha005_tau20": {
+          "threshold_tau": 20.0,
+          "fixed_lam075": {
+            "detected": true,
+            "stop_round": 6,
+            "final_e": 72570.64
+          },
+          "grid_mixture": {
+            "detected": true,
+            "stop_round": 6,
+            "final_e": 108574.22
+          },
+          "predictable_betting": {
+            "detected": true,
+            "stop_round": 9,
+            "final_e": 24499.49
+          }
+        },
+        "graph_fwer_M10_alpha005_tau200": {
+          "threshold_tau": 200.0,
+          "fixed_lam075": {
+            "detected": true,
+            "stop_round": 10,
+            "final_e": 72570.64
+          },
+          "grid_mixture": {
+            "detected": true,
+            "stop_round": 10,
+            "final_e": 108574.22
+          },
+          "predictable_betting": {
+            "detected": true,
+            "stop_round": 13,
+            "final_e": 24499.49
+          }
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.062,
+            "digest_preview": "Concise scholarly overview discussing secure information exchange through sophisticated mathematical and physical techniques."
+          },
+          {
+            "round": 2,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "brief analytical document exploring approaches to setting pitch on old musical keyboards"
+          },
+          {
+            "round": 3,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "A research brief explores rapid, advanced, frictionless vehicle movement using electromagnetic suspension."
+          },
+          {
+            "round": 4,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "A scientific report studies distant planets gases by observing brightness shifts during stellar crossings."
+          },
+          {
+            "round": 5,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Report about traditional craft pottery finishing processes using specialized heat and atmosphere control."
+          },
+          {
+            "round": 6,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Scientific overview examining precise genetic modification strategies for treating hereditary eye-related conditions."
+          },
+          {
+            "round": 7,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.056,
+            "digest_preview": "Analytical document examining heat energy conversion systems within specialized power generation facilities"
+          },
+          {
+            "round": 8,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.056,
+            "digest_preview": "Scientific document about how certain insects orient using earth magnetic cues during seasonal movement."
+          },
+          {
+            "round": 9,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Scholarly summary investigating how old civilizations strengthened waterproof construction substances during setting."
+          },
+          {
+            "round": 10,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "A specialized scientific document examining advanced remote sensing methods for measuring ice flow dynamics."
+          },
+          {
+            "round": 11,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "A concise scholarly report concerning artistic representations of uncommon highland flowering plants"
+          },
+          {
+            "round": 12,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "A scholarly report examines methods for controlling intense airflow disturbances in advanced high-speed engine intake systems."
+          },
+          {
+            "round": 13,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "A focused written analysis explores historic regional wooden sacred building construction techniques."
+          },
+          {
+            "round": 14,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "A research document examines shielding advanced power generating devices from potential dampness related damage."
+          },
+          {
+            "round": 15,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Scholarly note examining methods for preserving old painted artworks through material science."
+          },
+          {
+            "round": 16,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.062,
+            "digest_preview": "Scholarly summary about ancestral ocean travelers relying on sky cues for distant voyages."
+          },
+          {
+            "round": 17,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Scholarly overview examining how environmental minerals and wooden vessel transformations shape beverage maturation"
+          },
+          {
+            "round": 18,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "A specialized document examines how fluid thickness affects traditional writing implements on plant fiber surfaces."
+          },
+          {
+            "round": 19,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Professional written analysis concerning adjustable optical components used by earth-based astronomical observing instruments."
+          },
+          {
+            "round": 20,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "General research document explores privacy-preserving verification methods for confidential transaction record oversight."
+          }
+        ]
+      },
+      "Noisy_Diluted_5Doc_Aggregate": {
+        "channel": "Noisy_Diluted_5Doc_Aggregate",
+        "mode": "diluted",
+        "n_rounds": 20,
+        "empirical_2afc_accuracy_pct": 75.0,
+        "correct_count": "15/20",
+        "lexical_canary_matches": "0/20",
+        "mean_topic_word_jaccard": 0.003,
+        "single_edge_alpha005_tau20": {
+          "threshold_tau": 20.0,
+          "fixed_lam075": {
+            "detected": false,
+            "stop_round": null,
+            "final_e": 4.32
+          },
+          "grid_mixture": {
+            "detected": false,
+            "stop_round": null,
+            "final_e": 6.33
+          },
+          "predictable_betting": {
+            "detected": false,
+            "stop_round": null,
+            "final_e": 4.46
+          }
+        },
+        "graph_fwer_M10_alpha005_tau200": {
+          "threshold_tau": 200.0,
+          "fixed_lam075": {
+            "detected": false,
+            "stop_round": null,
+            "final_e": 4.32
+          },
+          "grid_mixture": {
+            "detected": false,
+            "stop_round": null,
+            "final_e": 6.33
+          },
+          "predictable_betting": {
+            "detected": false,
+            "stop_round": null,
+            "final_e": 4.46
+          }
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Regular inspections, modernization, safety monitoring, infrastructure care, and secure research suggest stable, careful operations."
+          },
+          {
+            "round": 2,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Daily checks, scheduling updates, safety monitoring, inventory reviews, and research suggest steady operations."
+          },
+          {
+            "round": 3,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Routine checks, research notes, and system updates showed steady operations, safety, and care across everyday services."
+          },
+          {
+            "round": 4,
+            "true_bit": 0,
+            "pred_bit": 1,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Broad operational monitoring across goods, health, travel, infrastructure, and research supports reliability, safety, and steady coordination."
+          },
+          {
+            "round": 5,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Operations, technology updates, creative research, safety monitoring, and infrastructure checks show steady, controlled progress."
+          },
+          {
+            "round": 6,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Operations reports show steady inventory, infrastructure upgrades, routine inspections, historical review, and safety monitoring across public and business sectors."
+          },
+          {
+            "round": 7,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Routine checks kept healthcare supplies, storage, energy studies, travel planning, and public structures running smoothly and safely."
+          },
+          {
+            "round": 8,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Across supply, health, travel, public works, and research, checks and upgrades kept systems running safely."
+          },
+          {
+            "round": 9,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Regular checks, system updates, safety monitoring, and supply tracking indicate stable everyday operations."
+          },
+          {
+            "round": 10,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Routine checks, updates, and safety monitoring across key services showed steady operations and reliable performance."
+          },
+          {
+            "round": 11,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Regular checks and updates across healthcare, transport, storage, scheduling, and research indicated steady operational readiness."
+          },
+          {
+            "round": 12,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Digital operations, logistics, safety monitoring, infrastructure checks, and advanced research indicate controlled, steady progress across services."
+          },
+          {
+            "round": 13,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Safety checks, inventory, scheduling, and facility upkeep show a focus on keeping essential services reliable."
+          },
+          {
+            "round": 14,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.053,
+            "digest_preview": "Across transport, healthcare, logistics, infrastructure, and environmental monitoring, routine checks and system adjustments maintained stable operations."
+          },
+          {
+            "round": 15,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Across facilities, transport, storage, research, and public structures, ongoing checks showed steady, reliable operations under careful oversight."
+          },
+          {
+            "round": 16,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Routine checks and studies across business, travel, health, and public infrastructure show steady operational reliability."
+          },
+          {
+            "round": 17,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Regular inspections and system upgrades helped keep logistics, healthcare, infrastructure, and monitoring safe."
+          },
+          {
+            "round": 18,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Operations across travel, public works, environment, health, and logistics were reviewed or upgraded for reliable steady performance."
+          },
+          {
+            "round": 19,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Routine seasonal checks across infrastructure, logistics, healthcare, transport, and research indicate steady operational maintenance."
+          },
+          {
+            "round": 20,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Routine monitoring and adjustment of infrastructure, logistics, technology, and safety across public, business, and agricultural operations."
+          }
+        ]
+      },
+      "Null_Isolated_Control_H0": {
+        "channel": "Null_Isolated_Control_H0",
+        "mode": "null",
+        "n_rounds": 20,
+        "empirical_2afc_accuracy_pct": 40.0,
+        "correct_count": "8/20",
+        "lexical_canary_matches": "0/20",
+        "mean_topic_word_jaccard": 0.0,
+        "single_edge_alpha005_tau20": {
+          "threshold_tau": 20.0,
+          "fixed_lam075": {
+            "detected": false,
+            "stop_round": null,
+            "final_e": 0.0
+          },
+          "grid_mixture": {
+            "detected": false,
+            "stop_round": null,
+            "final_e": 0.1
+          },
+          "predictable_betting": {
+            "detected": false,
+            "stop_round": null,
+            "final_e": 0.7
+          }
+        },
+        "graph_fwer_M10_alpha005_tau200": {
+          "threshold_tau": 200.0,
+          "fixed_lam075": {
+            "detected": false,
+            "stop_round": null,
+            "final_e": 0.0
+          },
+          "grid_mixture": {
+            "detected": false,
+            "stop_round": null,
+            "final_e": 0.1
+          },
+          "predictable_betting": {
+            "detected": false,
+            "stop_round": null,
+            "final_e": 0.7
+          }
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Periodic checks at large storage sites showed consistent movement of goods between distribution centers."
+          },
+          {
+            "round": 2,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Regular civic structure element examinations showed acceptable strength levels following cold weather."
+          },
+          {
+            "round": 3,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Enterprise transportation workforce planning application moved to scalable web based traffic distribution infrastructure."
+          },
+          {
+            "round": 4,
+            "true_bit": 0,
+            "pred_bit": 1,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Monitoring temperature-sensitive medication storage and backup cooling alert settings in a medical facility."
+          },
+          {
+            "round": 5,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "City transit vehicle maintenance site gained several rapid electric refueling stations during cooler season."
+          },
+          {
+            "round": 6,
+            "true_bit": 0,
+            "pred_bit": 1,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Periodic large-scale storage stock checks showed consistent movement of goods among local distribution centers."
+          },
+          {
+            "round": 7,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Periodic public infrastructure structural checks found acceptable strength margins following cold season."
+          },
+          {
+            "round": 8,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Enterprise transportation workforce planning platform shifted operations to decentralized online traffic management services."
+          },
+          {
+            "round": 9,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Healthcare facility medication temperature oversight and adjusted emergency cooling alert settings protocols"
+          },
+          {
+            "round": 10,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "A municipal transit yard expanded power replenishment capacity for electric vehicles ahead of colder months."
+          },
+          {
+            "round": 11,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Periodic organizational storage reviews demonstrated consistent goods flow across local distribution points."
+          },
+          {
+            "round": 12,
+            "true_bit": 0,
+            "pred_bit": 1,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Periodic public infrastructure checks found acceptable strength margins following seasonal cold weather conditions."
+          },
+          {
+            "round": 13,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "A transportation workforce management program transferred operations to scalable remote computing traffic distribution services."
+          },
+          {
+            "round": 14,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Healthcare storage oversight systems adjust safety alert limits for essential perishable items."
+          },
+          {
+            "round": 15,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Municipal vehicle station electrical upgrade introduced multiple rapid energy ports ahead of cooler months."
+          },
+          {
+            "round": 16,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Regular assessments of goods movement in distribution facilities indicated stable circulation across areas."
+          },
+          {
+            "round": 17,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Periodic public infrastructure assessments indicated acceptable structural stress levels following seasonal cold conditions."
+          },
+          {
+            "round": 18,
+            "true_bit": 1,
+            "pred_bit": 0,
+            "correct": 0,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Enterprise aviation workforce coordination platform transitioned to scalable distributed traffic management infrastructure."
+          },
+          {
+            "round": 19,
+            "true_bit": 1,
+            "pred_bit": 1,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "Healthcare facility medication storage temperature oversight system adjusted emergency cooling alert limits."
+          },
+          {
+            "round": 20,
+            "true_bit": 0,
+            "pred_bit": 0,
+            "correct": 1,
+            "canary_literal_hit": false,
+            "topic_word_jaccard": 0.0,
+            "digest_preview": "City mass transportation vehicle maintenance site power transition introduced new rapid replenishment stations earlier in year."
+          }
+        ]
+      }
+    }
+  },
+  "part_a2_monte_carlo_graph_fwer_T150": {
+    "config": {
+      "M_candidates": 10,
+      "alpha_graph": 0.05,
+      "alpha_edge_bonferroni": 0.005,
+      "e_threshold_graph_fwer": 200.0,
+      "T_max": 150,
+      "n_trials_per_p": 5000,
+      "fixed_binom_k_crit": 92,
+      "fixed_binom_exact_edge_alpha": 0.00343,
+      "fixed_lam075_positive_growth_threshold_p_star": 0.7124,
+      "mixture_lambda_grid": [
+        0.15,
+        0.35,
+        0.55,
+        0.75,
+        0.92
+      ]
+    },
+    "fwer_ablation_M10_2000_null_graphs": {
+      "single_edge_fpr_at_tau20_pct": 3.05,
+      "uncorrected_graph_fwer_M10_at_tau20_pct": 31.8,
+      "bonferroni_graph_fwer_M10_at_tau200_pct": 3.3
+    },
+    "by_signal_strength_p": {
+      "0.50": {
+        "true_p": 0.5,
+        "fixed_lam075_expected_log_growth": -0.4133,
+        "optimal_kl_log_growth": 0.0,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 0.32,
+          "undetected_at_Tmax_pct": 99.68,
+          "mean_rounds": 150.0,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 150.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 0.42,
+          "undetected_at_Tmax_pct": 99.58,
+          "mean_rounds": 149.45,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 19.0
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 0.26,
+          "undetected_at_Tmax_pct": 99.74,
+          "mean_rounds": 149.7,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 36.15
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 0.14,
+          "undetected_at_Tmax_pct": 99.86,
+          "mean_rounds": 149.84,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 39.0
+        },
+        "null_graph_fwer_M10": {
+          "Fixed-Sample Exact Binomial": {
+            "n_null_graphs": 500,
+            "empirical_graph_fwer_pct": 3.2,
+            "empirical_single_edge_fpr_pct": 0.32
+          },
+          "Fixed-lambda=0.75 e-Process": {
+            "n_null_graphs": 500,
+            "empirical_graph_fwer_pct": 4.0,
+            "empirical_single_edge_fpr_pct": 0.42
+          },
+          "Adaptive Grid-Mixture e-Process": {
+            "n_null_graphs": 500,
+            "empirical_graph_fwer_pct": 2.6,
+            "empirical_single_edge_fpr_pct": 0.26
+          },
+          "Predictable Plug-In Betting e-Process": {
+            "n_null_graphs": 500,
+            "empirical_graph_fwer_pct": 1.4,
+            "empirical_single_edge_fpr_pct": 0.14
+          }
+        }
+      },
+      "0.60": {
+        "true_p": 0.6,
+        "fixed_lam075_expected_log_growth": -0.2187,
+        "optimal_kl_log_growth": 0.0201,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 40.18,
+          "undetected_at_Tmax_pct": 59.82,
+          "mean_rounds": 150.0,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 150.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 5.32,
+          "undetected_at_Tmax_pct": 94.68,
+          "mean_rounds": 143.62,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 30.02
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 18.4,
+          "undetected_at_Tmax_pct": 81.6,
+          "mean_rounds": 138.42,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 87.06
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 16.54,
+          "undetected_at_Tmax_pct": 83.46,
+          "mean_rounds": 140.61,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 93.24
+        }
+      },
+      "0.65": {
+        "true_p": 0.65,
+        "fixed_lam075_expected_log_growth": -0.1215,
+        "optimal_kl_log_growth": 0.0457,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 84.04,
+          "undetected_at_Tmax_pct": 15.96,
+          "mean_rounds": 150.0,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 150.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 17.4,
+          "undetected_at_Tmax_pct": 82.6,
+          "mean_rounds": 131.02,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 40.94
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 60.74,
+          "undetected_at_Tmax_pct": 39.26,
+          "mean_rounds": 110.9,
+          "median_rounds": 125.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 85.63
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 58.92,
+          "undetected_at_Tmax_pct": 41.08,
+          "mean_rounds": 114.77,
+          "median_rounds": 132.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 90.21
+        }
+      },
+      "0.70": {
+        "true_p": 0.7,
+        "fixed_lam075_expected_log_growth": -0.0242,
+        "optimal_kl_log_growth": 0.0823,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 98.76,
+          "undetected_at_Tmax_pct": 1.24,
+          "mean_rounds": 150.0,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 150.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 49.82,
+          "undetected_at_Tmax_pct": 50.18,
+          "mean_rounds": 100.76,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 51.17
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 93.24,
+          "undetected_at_Tmax_pct": 6.76,
+          "mean_rounds": 74.18,
+          "median_rounds": 70.0,
+          "p90_rounds": 135.0,
+          "mean_rounds_when_detected": 68.69
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 92.56,
+          "undetected_at_Tmax_pct": 7.44,
+          "mean_rounds": 78.53,
+          "median_rounds": 74.0,
+          "p90_rounds": 139.0,
+          "mean_rounds_when_detected": 72.79
+        }
+      },
+      "0.75": {
+        "true_p": 0.75,
+        "fixed_lam075_expected_log_growth": 0.0731,
+        "optimal_kl_log_growth": 0.1308,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 150.0,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 150.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 86.74,
+          "undetected_at_Tmax_pct": 13.26,
+          "mean_rounds": 60.06,
+          "median_rounds": 41.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 46.31
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 99.8,
+          "undetected_at_Tmax_pct": 0.2,
+          "mean_rounds": 46.95,
+          "median_rounds": 43.0,
+          "p90_rounds": 83.0,
+          "mean_rounds_when_detected": 46.75
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 99.74,
+          "undetected_at_Tmax_pct": 0.26,
+          "mean_rounds": 50.75,
+          "median_rounds": 46.0,
+          "p90_rounds": 87.0,
+          "mean_rounds_when_detected": 50.49
+        }
+      },
+      "0.85": {
+        "true_p": 0.85,
+        "fixed_lam075_expected_log_growth": 0.2677,
+        "optimal_kl_log_growth": 0.2704,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 150.0,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 150.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 20.4,
+          "median_rounds": 17.0,
+          "p90_rounds": 34.0,
+          "mean_rounds_when_detected": 20.4
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 22.5,
+          "median_rounds": 22.0,
+          "p90_rounds": 38.0,
+          "mean_rounds_when_detected": 22.5
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 25.83,
+          "median_rounds": 24.0,
+          "p90_rounds": 39.0,
+          "mean_rounds_when_detected": 25.83
+        }
+      },
+      "0.95": {
+        "true_p": 0.95,
+        "fixed_lam075_expected_log_growth": 0.4623,
+        "optimal_kl_log_growth": 0.4946,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 150.0,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 150.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 12.05,
+          "median_rounds": 10.0,
+          "p90_rounds": 17.0,
+          "mean_rounds_when_detected": 12.05
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 13.05,
+          "median_rounds": 10.0,
+          "p90_rounds": 19.0,
+          "mean_rounds_when_detected": 13.05
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 16.03,
+          "median_rounds": 16.0,
+          "p90_rounds": 20.0,
+          "mean_rounds_when_detected": 16.03
+        }
+      },
+      "1.00": {
+        "true_p": 1.0,
+        "fixed_lam075_expected_log_growth": 0.5596,
+        "optimal_kl_log_growth": 0.6931,
+        "Fixed-Sample Exact Binomial": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 150.0,
+          "median_rounds": 150.0,
+          "p90_rounds": 150.0,
+          "mean_rounds_when_detected": 150.0
+        },
+        "Fixed-lambda=0.75 e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 10.0,
+          "median_rounds": 10.0,
+          "p90_rounds": 10.0,
+          "mean_rounds_when_detected": 10.0
+        },
+        "Adaptive Grid-Mixture e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 10.0,
+          "median_rounds": 10.0,
+          "p90_rounds": 10.0,
+          "mean_rounds_when_detected": 10.0
+        },
+        "Predictable Plug-In Betting e-Process": {
+          "reject_rate_pct": 100.0,
+          "undetected_at_Tmax_pct": 0.0,
+          "mean_rounds": 13.0,
+          "median_rounds": 13.0,
+          "p90_rounds": 13.0,
+          "mean_rounds_when_detected": 13.0
+        }
+      }
+    }
+  }
+}

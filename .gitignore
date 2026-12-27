@@ -1,0 +1,28 @@
+# Python environments & caches
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Node dependencies
+node_modules/
+npm-debug.log*
+
+# Secrets & environment files (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+
+# Temporary sandboxes, databases & logs
+sandbox*/
+/tmp/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.jsonl
+.DS_Store

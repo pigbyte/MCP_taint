@@ -1,0 +1,17 @@
+{
+  "name": "ho_thirdparty_3p",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "mcp-filesystem-server": "^1.0.3",
+    "mcp-notes-server": "^1.1.1",
+    "mcp-server-markdown": "^1.0.2",
+    "mcp-server-sqlite-npx": "^0.8.0"
+  }
+}

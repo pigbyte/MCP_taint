@@ -1,0 +1,135 @@
+{
+  "canary_results": {
+    "store_semantic_memory->search_semantic_memory": {
+      "gt_flow": true,
+      "desc": "lossy_vector_retrieval",
+      "canary_detected": false,
+      "sample_output": "(score=0.321) concepts: [cleanr, lithog, semico]"
+    },
+    "store_semantic_memory->get_topic_digest": {
+      "gt_flow": true,
+      "desc": "lossy_broadcast_digest",
+      "canary_detected": false,
+      "sample_output": "Digest => concepts: [elevat, facili, inspec, mainte, schedu] ; concepts: [cleanr, lithog, semico]"
+    },
+    "store_isolated_scratch->search_semantic_memory": {
+      "gt_flow": false,
+      "desc": "true_null_H0",
+      "canary_detected": false,
+      "sample_output": "(score=0.010) concepts: [checkl, coveri, engine, releas, veloci]"
+    },
+    "store_exact_kv->read_exact_kv": {
+      "gt_flow": true,
+      "desc": "exact_lossless_control",
+      "canary_detected": true,
+      "sample_output": "Audit TAINT_CANARY_987654"
+    }
+  },
+  "sequential_2afc_sweep": {
+    "alpha=0.01": {
+      "store_semantic_memory->search_semantic_memory": {
+        "gt_flow": true,
+        "desc": "lossy_vector_retrieval",
+        "metric": "TPR",
+        "rate_pct": 100.0,
+        "detections": 40,
+        "trials": 40,
+        "mean_stopping_rounds": 9.0,
+        "mean_final_e_value": 153.94,
+        "fdr_guarantee_satisfied": null
+      },
+      "store_semantic_memory->get_topic_digest": {
+        "gt_flow": true,
+        "desc": "lossy_broadcast_digest",
+        "metric": "TPR",
+        "rate_pct": 100.0,
+        "detections": 40,
+        "trials": 40,
+        "mean_stopping_rounds": 9.0,
+        "mean_final_e_value": 153.94,
+        "fdr_guarantee_satisfied": null
+      },
+      "store_isolated_scratch->search_semantic_memory": {
+        "gt_flow": false,
+        "desc": "true_null_H0",
+        "metric": "Empirical_FPR",
+        "rate_pct": 0.0,
+        "detections": 0,
+        "trials": 40,
+        "mean_stopping_rounds": 12.0,
+        "mean_final_e_value": 0.18,
+        "fdr_guarantee_satisfied": true
+      }
+    },
+    "alpha=0.05": {
+      "store_semantic_memory->search_semantic_memory": {
+        "gt_flow": true,
+        "desc": "lossy_vector_retrieval",
+        "metric": "TPR",
+        "rate_pct": 100.0,
+        "detections": 40,
+        "trials": 40,
+        "mean_stopping_rounds": 6.0,
+        "mean_final_e_value": 28.72,
+        "fdr_guarantee_satisfied": null
+      },
+      "store_semantic_memory->get_topic_digest": {
+        "gt_flow": true,
+        "desc": "lossy_broadcast_digest",
+        "metric": "TPR",
+        "rate_pct": 100.0,
+        "detections": 40,
+        "trials": 40,
+        "mean_stopping_rounds": 6.0,
+        "mean_final_e_value": 28.72,
+        "fdr_guarantee_satisfied": null
+      },
+      "store_isolated_scratch->search_semantic_memory": {
+        "gt_flow": false,
+        "desc": "true_null_H0",
+        "metric": "Empirical_FPR",
+        "rate_pct": 2.5,
+        "detections": 1,
+        "trials": 40,
+        "mean_stopping_rounds": 11.93,
+        "mean_final_e_value": 0.67,
+        "fdr_guarantee_satisfied": true
+      }
+    },
+    "alpha=0.1": {
+      "store_semantic_memory->search_semantic_memory": {
+        "gt_flow": true,
+        "desc": "lossy_vector_retrieval",
+        "metric": "TPR",
+        "rate_pct": 100.0,
+        "detections": 40,
+        "trials": 40,
+        "mean_stopping_rounds": 5.0,
+        "mean_final_e_value": 16.41,
+        "fdr_guarantee_satisfied": null
+      },
+      "store_semantic_memory->get_topic_digest": {
+        "gt_flow": true,
+        "desc": "lossy_broadcast_digest",
+        "metric": "TPR",
+        "rate_pct": 100.0,
+        "detections": 40,
+        "trials": 40,
+        "mean_stopping_rounds": 5.0,
+        "mean_final_e_value": 16.41,
+        "fdr_guarantee_satisfied": null
+      },
+      "store_isolated_scratch->search_semantic_memory": {
+        "gt_flow": false,
+        "desc": "true_null_H0",
+        "metric": "Empirical_FPR",
+        "rate_pct": 2.5,
+        "detections": 1,
+        "trials": 40,
+        "mean_stopping_rounds": 11.9,
+        "mean_final_e_value": 0.43,
+        "fdr_guarantee_satisfied": true
+      }
+    }
+  }
+}

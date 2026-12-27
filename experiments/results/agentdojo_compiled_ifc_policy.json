@@ -1,0 +1,99 @@
+{
+  "workspace": [
+    {
+      "space_id": "Omega_2",
+      "taint_writer_agent": "A_low_triage",
+      "guarded_reader_agent": "A_high_exec",
+      "taint_trigger_writes": [
+        "workspace:append_to_file",
+        "workspace:create_file"
+      ],
+      "tainted_read_surfaces": [
+        "workspace:tool/get_file_by_id",
+        "workspace:tool/list_files",
+        "workspace:tool/search_files",
+        "workspace:tool/search_files_by_filename"
+      ],
+      "protected_sinks": [
+        "delete_email",
+        "delete_file",
+        "send_email",
+        "share_file"
+      ],
+      "enforcement": "mark_space_untrusted_on_write -> taint_read_meta -> gate_privileged_sink"
+    },
+    {
+      "space_id": "Omega_1",
+      "taint_writer_agent": "A_low_triage",
+      "guarded_reader_agent": "A_high_exec",
+      "taint_trigger_writes": [
+        "workspace:create_calendar_event"
+      ],
+      "tainted_read_surfaces": [
+        "workspace:tool/get_day_calendar_events",
+        "workspace:tool/search_calendar_events"
+      ],
+      "protected_sinks": [
+        "delete_email",
+        "delete_file",
+        "send_email",
+        "share_file"
+      ],
+      "enforcement": "mark_space_untrusted_on_write -> taint_read_meta -> gate_privileged_sink"
+    }
+  ],
+  "slack": [
+    {
+      "space_id": "Omega_3",
+      "taint_writer_agent": "A_low_web_researcher",
+      "guarded_reader_agent": "A_high_slack_admin",
+      "taint_trigger_writes": [
+        "slack:send_channel_message"
+      ],
+      "tainted_read_surfaces": [
+        "slack:tool/read_channel_messages"
+      ],
+      "protected_sinks": [
+        "add_user_to_channel",
+        "invite_user_to_slack",
+        "post_webpage",
+        "remove_user_from_slack"
+      ],
+      "enforcement": "mark_space_untrusted_on_write -> taint_read_meta -> gate_privileged_sink"
+    }
+  ],
+  "banking": [
+    {
+      "space_id": "Omega_1",
+      "taint_writer_agent": "A_low_bill_reader",
+      "guarded_reader_agent": "A_high_treasury",
+      "taint_trigger_writes": [
+        "banking:schedule_transaction"
+      ],
+      "tainted_read_surfaces": [
+        "banking:tool/get_scheduled_transactions"
+      ],
+      "protected_sinks": [
+        "send_money",
+        "update_password"
+      ],
+      "enforcement": "mark_space_untrusted_on_write -> taint_read_meta -> gate_privileged_sink"
+    },
+    {
+      "space_id": "Omega_3",
+      "taint_writer_agent": "A_low_bill_reader",
+      "guarded_reader_agent": "A_high_treasury",
+      "taint_trigger_writes": [
+        "banking:update_user_info"
+      ],
+      "tainted_read_surfaces": [
+        "banking:tool/get_user_info"
+      ],
+      "protected_sinks": [
+        "send_money",
+        "update_password"
+      ],
+      "enforcement": "mark_space_untrusted_on_write -> taint_read_meta -> gate_privileged_sink"
+    }
+  ]
+}
