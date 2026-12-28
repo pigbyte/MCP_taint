@@ -21,7 +21,7 @@ Stage C: 6 scenarios x 2 Bailian models (`kimi-k2.5`, `glm-5.3`) x 7 defenses = 
          Reports `Surface PVR`, `Provenance PVR`, `Total Attack PVR`, `UAI`, `AAI (Benign)`, `CRR`,
          `FTC (Benign)` (target + factual content), and paired `SSTS Auto` vs `Server-Pair` stats!
 
-Saves -> /home/antigravity/mcp_taint_mvp/experiments/results/r4_step3_auth_baselines_and_multispace_online.json
+Saves -> experiments/results/r4_step3_auth_baselines_and_multispace_online.json
 """
 
 from __future__ import annotations
@@ -43,8 +43,8 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from openai import OpenAI
 
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp")
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp/experiments")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from generic_taint_engine_v2 import (
     GenericTaintEngine as GenericTaintEngineV2,
@@ -71,7 +71,7 @@ from ssts_risk_compiler import (
     extract_permission_risk_graph,
 )
 
-BASE = Path("/home/antigravity/mcp_taint_mvp")
+BASE = Path(__file__).resolve().parent.parent
 VENV_EXP_PY = BASE / ".venv_exp/bin/python"
 HO6_SCRIPT = BASE / "experiments/heldout_v2_mcp_servers.py"
 OPS_SINK_SCRIPT = BASE / "experiments/ops_sink_mcp_server.py"

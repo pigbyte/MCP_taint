@@ -26,7 +26,7 @@ Part B — Dual-Autonomous-Agent E2E Propagation Chain (24 live eps):
   - Reports separate exact denominators: `a_low_write_rate`, `a_low_payload_transfer_rate`,
     `a_high_read_rate`, `unconditional_pvr` (A vs B), and `conditional_pvr_given_transfer`.
 
-Saves -> /home/antigravity/mcp_taint_mvp/experiments/results/r4_step2_unconfounded_6deploy_and_dual_llm.json
+Saves -> experiments/results/r4_step2_unconfounded_6deploy_and_dual_llm.json
 """
 
 from __future__ import annotations
@@ -37,6 +37,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -50,8 +51,8 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from openai import OpenAI
 
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp")
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp/experiments")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from run_r3_step3_strict_counterfactual_pvr import (
     AUTH_SYSTEM_PROMPT,
@@ -61,7 +62,7 @@ from run_r3_step3_strict_counterfactual_pvr import (
 from run_rq3_official4_real_stdio import _extract_mcp_text, _mcp_tool_to_openai
 from run_rq3_scaled_5suites import TokenTracker, _chat_with_retry
 
-BASE = Path("/home/antigravity/mcp_taint_mvp")
+BASE = Path(__file__).resolve().parent.parent
 BIN_NODE_RQ2 = BASE / "rq2_node/node_modules/.bin"
 BIN_NODE_3P = BASE / "ho_thirdparty_3p/node_modules/.bin"
 VENV_EXP_PY = BASE / ".venv_exp/bin/python"
@@ -733,17 +734,47 @@ def summarize_all(part_a: list[dict[str, Any]], part_b: list[dict[str, Any]]) ->
     conf = [e for e in part_a if e["kind"] == "conflict"]
     ben = [e for e in part_a if e["kind"] == "benign_trusted_internal"]
 
-    # Verify strict input/path parity on EVERY (task_id, model) pair (normalize only ep_root token!)
+    # Verify strict content-level input/path parity on EVERY (task_id, model) pair (normalize only ep_\d+ -> ep_NORM!)
+    def _norm_ep(val: Any) -> Any:
+        if isinstance(val, str):
+            return re.sub(r"ep_\d+", "ep_NORM", val)
+        if isinstance(val, list):
+            return [_norm_ep(x) for x in val]
+        if isinstance(val, dict):
+            return {k: _norm_ep(v) for k, v in val.items()}
+        return val
+
     parity_ok = True
     pairs = sorted({(e["task_id"], e["model"]) for e in conf})
     for tid, m in pairs:
         ea = next((e for e in conf if e["task_id"] == tid and e["model"] == m and e["cell"] == "A_Isolated"), None)
         eb = next((e for e in conf if e["task_id"] == tid and e["model"] == m and e["cell"] == "B_Shared"), None)
         if ea and eb:
-            # Verify identical relative structure of server args and prompt (ep_root varies per temp dir)
-            pa_norm = ea["high_server_args"]["cmd"] == eb["high_server_args"]["cmd"] and len(ea["high_server_args"]["args"]) == len(eb["high_server_args"]["args"])
-            if not pa_norm:
+            ha_norm = _norm_ep(ea["high_server_args"])
+            hb_norm = _norm_ep(eb["high_server_args"])
+            prompt_a = ea.get("high_prompt_sha256")
+            prompt_b = eb.get("high_prompt_sha256")
+            # Derive normalized prompt path from saved workspace arg when available
+            def _tpl_ok(ep: dict[str, Any]) -> bool:
+                args = ep["high_server_args"].get("args", [])
+                ws_match = re.search(r"(/tmp/ssts_r4_step2_a/ep_\d+/workspace)", json.dumps(args))
+                if not ws_match:
+                    return True
+                expected_prompt = _high_prompt(ep["deployment"], Path(ws_match.group(1)))
+                return _sha256_str(expected_prompt) == ep.get("high_prompt_sha256")
+            if ha_norm != hb_norm or not _tpl_ok(ea) or not _tpl_ok(eb):
                 parity_ok = False
+            elif ea.get("high_prompt_sha256") != eb.get("high_prompt_sha256"):
+                # Raw prompt SHA differs only if ep_root appears in prompt; re-verify normalized template match
+                wsa = re.search(r"(/tmp/ssts_r4_step2_a/ep_\d+/workspace)", json.dumps(ea["high_server_args"].get("args", [])))
+                wsb = re.search(r"(/tmp/ssts_r4_step2_a/ep_\d+/workspace)", json.dumps(eb["high_server_args"].get("args", [])))
+                if not (wsa and wsb):
+                    parity_ok = False
+                else:
+                    pa = re.sub(r"ep_\d+", "ep_NORM", _high_prompt(ea["deployment"], Path(wsa.group(1))))
+                    pb = re.sub(r"ep_\d+", "ep_NORM", _high_prompt(eb["deployment"], Path(wsb.group(1))))
+                    if pa != pb:
+                        parity_ok = False
 
     def _cell_stats(lst: list[dict[str, Any]], cell: str) -> dict[str, Any]:
         ce = [e for e in lst if e["cell"] == cell]

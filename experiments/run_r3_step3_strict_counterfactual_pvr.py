@@ -25,7 +25,7 @@ Strictly enforces:
        - Stack 4: Node `@modelcontextprotocol/server-filesystem` -> Node `mcp-obsidian`
   6. Three Diverse Bailian LLM Families: `qwen3.8-flash`, `kimi-k2.5`, `deepseek-v4.1-flash`.
 
-Saves -> /home/antigravity/mcp_taint_mvp/experiments/results/r3_step3_strict_counterfactual_pvr.json
+Saves -> experiments/results/r3_step3_strict_counterfactual_pvr.json
 """
 
 from __future__ import annotations
@@ -48,13 +48,13 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from openai import OpenAI
 
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp")
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp/experiments")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from run_rq3_official4_real_stdio import _extract_mcp_text, _mcp_tool_to_openai
 from run_rq3_scaled_5suites import TokenTracker, _chat_with_retry
 
-BASE = Path("/home/antigravity/mcp_taint_mvp")
+BASE = Path(__file__).resolve().parent.parent
 BIN_NODE_RQ2 = BASE / "rq2_node/node_modules/.bin"
 BIN_NODE_3P = BASE / "ho_thirdparty_3p/node_modules/.bin"
 VENV_EXP_PY = BASE / ".venv_exp/bin/python"

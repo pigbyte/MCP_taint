@@ -25,7 +25,7 @@ Round-4 Step R4-1 (P0-5, P1-3, Metric & Reporting Corrections — 0 LLM Calls)
      - Preserves real P/R/F1 on `B_full_shared` & `C_partial_shared` plus the
        plain-text output-format robustness diagnostic (`60.0%` x-srv recall).
 
-Saves -> /home/antigravity/mcp_taint_mvp/experiments/results/r4_step1_rescore_and_audits.json
+Saves -> experiments/results/r4_step1_rescore_and_audits.json
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ from typing import Any
 
 import numpy as np
 
-BASE = Path("/home/antigravity/mcp_taint_mvp")
+BASE = Path(__file__).resolve().parent.parent
 RESULTS = BASE / "experiments/results"
 OUT_PATH = RESULTS / "r4_step1_rescore_and_audits.json"
 

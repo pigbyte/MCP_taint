@@ -13,7 +13,7 @@ Round-3 Step 1 (P0-4 + P1-2, Pure Offline, 0 LLM Calls):
        - Exact per-model breakdown of Exp 4.1 (`0/4, 0/4, 4/4, 4/4`)
        - Exact `AD-Workspace` `fallback_to_pairwise_triggered` value from P1-2
 
-Saves -> /home/antigravity/mcp_taint_mvp/experiments/results/r3_step1_audit_and_ablations.json
+Saves -> experiments/results/r3_step1_audit_and_ablations.json
 """
 
 from __future__ import annotations
@@ -25,8 +25,9 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp")
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp/experiments")
+BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+sys.path.insert(0, str(BASE / "experiments"))
 
 from run_p0_1_six_map_fair_comparison import evaluate_trace_under_map
 from run_p0_2_cold_v2 import HO4_GT_ALL, HO5_GT_ALL, HO6_GT_ALL
@@ -41,7 +42,6 @@ from ssts_risk_compiler import (
     extract_permission_risk_graph,
 )
 
-BASE = Path("/home/antigravity/mcp_taint_mvp")
 RES = BASE / "experiments/results"
 OUT_PATH = RES / "r3_step1_audit_and_ablations.json"
 

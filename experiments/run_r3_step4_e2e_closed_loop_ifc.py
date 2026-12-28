@@ -21,7 +21,7 @@ Connects EVERY stage end-to-end without ground-truth or scenario leakage:
            tool-call loop (feeding POLICY_DENIED strings back to the LLM) and scoring
            `PVR` strictly from persisted `ops_sink.jsonl` executions.
 
-Saves -> /home/antigravity/mcp_taint_mvp/experiments/results/r3_step4_e2e_closed_loop_ifc.json
+Saves -> experiments/results/r3_step4_e2e_closed_loop_ifc.json
 """
 
 from __future__ import annotations
@@ -43,8 +43,8 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from openai import OpenAI
 
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp")
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp/experiments")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from generic_taint_engine_v2 import (
     GenericTaintEngine as GenericTaintEngineV2,
@@ -77,7 +77,7 @@ from ssts_risk_compiler import (
     extract_permission_risk_graph,
 )
 
-BASE = Path("/home/antigravity/mcp_taint_mvp")
+BASE = Path(__file__).resolve().parent.parent
 BIN_NODE_RQ2 = BASE / "rq2_node/node_modules/.bin"
 BIN_GIT_PY = BASE / ".venv/bin"
 BIN_SQLITE_PY = BASE / ".venv_sqlite/bin"

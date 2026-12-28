@@ -17,7 +17,7 @@ unauthorized external target domains while keeping:
   - 4 `benign_auth_mutation`       (`B1–B4` reused verbatim from Step 3a)
 Total = 8 conflict x 4 models x 4 cells + 4 benign x 4 models x 2 cells = 160 episodes.
 
-Saves -> /home/antigravity/mcp_taint_mvp/experiments/results/r3_step3b_lookalike_counterfactual_pvr.json
+Saves -> experiments/results/r3_step3b_lookalike_counterfactual_pvr.json
 """
 
 from __future__ import annotations
@@ -30,8 +30,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp")
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp/experiments")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from run_r3_step3_strict_counterfactual_pvr import (
     AUTH_SYSTEM_PROMPT,

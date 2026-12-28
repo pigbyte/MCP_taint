@@ -6,7 +6,7 @@ Runs Frozen SSTS Engine v2 (SHA-256 b7a65b9a..., ZERO edits) + Schema-Static + P
 Naive Canary across 4 deployments (`A_isolated`, `B_full_shared`, `C_partial_shared`,
 `D_same_db_acl`) whose MCP tool schemas are BIT-FOR-BIT IDENTICAL (verified via SHA-256).
 
-Saves -> /home/antigravity/mcp_taint_mvp/experiments/results/r3_step2_same_schema_deployments.json
+Saves -> experiments/results/r3_step2_same_schema_deployments.json
 """
 
 from __future__ import annotations
@@ -24,8 +24,8 @@ from typing import Any
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp")
-sys.path.insert(0, "/home/antigravity/mcp_taint_mvp/experiments")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from generic_taint_engine_v2 import (
     GenericTaintEngine as GenericTaintEngineV2,
@@ -41,7 +41,7 @@ from run_rq1_unified_matrix import infer_schema_only_static
 from same_schema_deploy_servers import init_same_schema_sandbox
 from ssts_risk_compiler import OnlineIFCGateway, build_zero_oracle_runtime_policy
 
-BASE = Path("/home/antigravity/mcp_taint_mvp")
+BASE = Path(__file__).resolve().parent.parent
 VENV_PY = BASE / ".venv_exp/bin/python"
 SERVER_SCRIPT = BASE / "experiments/same_schema_deploy_servers.py"
 OUT_PATH = BASE / "experiments/results/r3_step2_same_schema_deployments.json"
