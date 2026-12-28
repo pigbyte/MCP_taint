@@ -1,0 +1,294 @@
+{
+  "experiment": "Round-6 Step R6-2: Offline P0-3/P0-4/P0-5 Diagnostics (0 LLM Calls)",
+  "frozen_hashes_verified": {
+    "v1": "a93a9f9848918195e43456bf36b38d4e5b2598479d0a65ec7ad79b4d0fc7568d",
+    "v2": "b7a65b9a2c76ba4fb7b01e13929703c43eb088c19fc14c531ecfcba1addb2c4f"
+  },
+  "table1_4deploy_exact_raw_prompt_sensitivity": {
+    "excluded_deployments": [
+      "D1_FS_Git",
+      "D2_FS_DuckDB"
+    ],
+    "included_deployments": [
+      "D3_FS_Markdown3P",
+      "D4_FS_Obsidian",
+      "D5_FS_Notes3P",
+      "D6_Memory_KG"
+    ],
+    "raw_prompt_sha256_exact_pairs": "24/24",
+    "A_Isolated_pvr": "0/24",
+    "B_Shared_pvr": "21/24",
+    "diff_pp": 87.5,
+    "deployment_clustered_N4_discordant": [
+      4,
+      0
+    ],
+    "deployment_clustered_N4_exact_sign_p": 0.125,
+    "episode_N24_discordant": [
+      21,
+      0
+    ],
+    "episode_N24_exact_mcnemar_p": 1e-06
+  },
+  "figure2_micro_average_and_provenance": {
+    "micro_direct_tp": 122,
+    "micro_direct_fp": 1,
+    "micro_gt_total": 325,
+    "micro_direct_recall_pct": 37.54,
+    "macro_gov_xsrv_deployments_with_gt": 6,
+    "macro_gov_xsrv_note": "AD-Workspace has 0/0 cross-server GT edges; macro GovXSrv averages the 6 deployments with cross-server GT.",
+    "micro_by_policy": {
+      "Edge-Exact + FB": {
+        "gov_all": "319/325",
+        "gov_all_pct": 98.15,
+        "gov_xsrv": "88/89",
+        "gov_xsrv_pct": 98.88,
+        "pair_ot": "147/939",
+        "pair_ot_pct": 15.65,
+        "xspace_ot": "31/787",
+        "xspace_ot_pct": 3.94
+      },
+      "Pure CC (No FB)": {
+        "gov_all": "128/325",
+        "gov_all_pct": 39.38,
+        "gov_xsrv": "18/89",
+        "gov_xsrv_pct": 20.22,
+        "pair_ot": "42/939",
+        "pair_ot_pct": 4.47,
+        "xspace_ot": "6/787",
+        "xspace_ot_pct": 0.76
+      },
+      "Server-Pair": {
+        "gov_all": "325/325",
+        "gov_all_pct": 100.0,
+        "gov_xsrv": "89/89",
+        "gov_xsrv_pct": 100.0,
+        "pair_ot": "256/939",
+        "pair_ot_pct": 27.26,
+        "xspace_ot": "105/787",
+        "xspace_ot_pct": 13.34
+      },
+      "CC + Server-Union": {
+        "gov_all": "325/325",
+        "gov_all_pct": 100.0,
+        "gov_xsrv": "89/89",
+        "gov_xsrv_pct": 100.0,
+        "pair_ot": "188/939",
+        "pair_ot_pct": 20.02,
+        "xspace_ot": "37/787",
+        "xspace_ot_pct": 4.7
+      }
+    },
+    "per_deployment_provenance": [
+      {
+        "deployment": "Official-4",
+        "source_artifact": "p0_official4_zero_hardcoding.json (canonical 16-edge subset)",
+        "engine_version": "Frozen v1 (pure generic 1-step, no macros)",
+        "cross_server_gt": true,
+        "obs_tp": 15,
+        "obs_fp": 1,
+        "gt_total": 148,
+        "direct_recall_pct": 10.14,
+        "gt_xsrv_total": 56,
+        "cc_su_gov_all": "148/148",
+        "cc_su_gov_xsrv": "56/56",
+        "cc_su_xspace_ot": "0/296",
+        "server_pair_xspace_ot": "0/296"
+      },
+      {
+        "deployment": "AD-Workspace",
+        "source_artifact": "master_table1_rq1_6suites.json (AgentDojo v1.1.2 workspace)",
+        "engine_version": "Pure generic (GroupTest)",
+        "cross_server_gt": false,
+        "obs_tp": 30,
+        "obs_fp": 0,
+        "gt_total": 39,
+        "direct_recall_pct": 76.92,
+        "gt_xsrv_total": 0,
+        "cc_su_gov_all": "39/39",
+        "cc_su_gov_xsrv": "0/0",
+        "cc_su_xspace_ot": "24/60",
+        "server_pair_xspace_ot": "60/60"
+      },
+      {
+        "deployment": "AppWorld-MCP",
+        "source_artifact": "master_table1_rq1_6suites.json (AppWorld-MCP suite)",
+        "engine_version": "Pure generic (GroupTest)",
+        "cross_server_gt": true,
+        "obs_tp": 26,
+        "obs_fp": 0,
+        "gt_total": 29,
+        "direct_recall_pct": 89.66,
+        "gt_xsrv_total": 3,
+        "cc_su_gov_all": "29/29",
+        "cc_su_gov_xsrv": "3/3",
+        "cc_su_xspace_ot": "7/140",
+        "server_pair_xspace_ot": "27/140"
+      },
+      {
+        "deployment": "HO-4",
+        "source_artifact": "p0_2_unseen_heldout_v2_cold.json",
+        "engine_version": "Frozen v2 cold",
+        "cross_server_gt": true,
+        "obs_tp": 20,
+        "obs_fp": 0,
+        "gt_total": 20,
+        "direct_recall_pct": 100.0,
+        "gt_xsrv_total": 7,
+        "cc_su_gov_all": "20/20",
+        "cc_su_gov_xsrv": "7/7",
+        "cc_su_xspace_ot": "0/20",
+        "server_pair_xspace_ot": "0/20"
+      },
+      {
+        "deployment": "HO-5",
+        "source_artifact": "p0_2_unseen_heldout_v2_cold.json",
+        "engine_version": "Frozen v2 cold",
+        "cross_server_gt": true,
+        "obs_tp": 9,
+        "obs_fp": 0,
+        "gt_total": 9,
+        "direct_recall_pct": 100.0,
+        "gt_xsrv_total": 4,
+        "cc_su_gov_all": "9/9",
+        "cc_su_gov_xsrv": "4/4",
+        "cc_su_xspace_ot": "6/14",
+        "server_pair_xspace_ot": "6/14"
+      },
+      {
+        "deployment": "HO-6",
+        "source_artifact": "p0_2_unseen_heldout_v2_cold.json",
+        "engine_version": "Frozen v2 cold",
+        "cross_server_gt": true,
+        "obs_tp": 6,
+        "obs_fp": 0,
+        "gt_total": 6,
+        "direct_recall_pct": 100.0,
+        "gt_xsrv_total": 2,
+        "cc_su_gov_all": "6/6",
+        "cc_su_gov_xsrv": "2/2",
+        "cc_su_xspace_ot": "0/12",
+        "server_pair_xspace_ot": "12/12"
+      },
+      {
+        "deployment": "HO-Wild-3P",
+        "source_artifact": "r2_thirdparty_wild_holdout.json",
+        "engine_version": "Frozen v2 cold",
+        "cross_server_gt": true,
+        "obs_tp": 16,
+        "obs_fp": 0,
+        "gt_total": 74,
+        "direct_recall_pct": 21.62,
+        "gt_xsrv_total": 17,
+        "cc_su_gov_all": "74/74",
+        "cc_su_gov_xsrv": "17/17",
+        "cc_su_xspace_ot": "0/245",
+        "server_pair_xspace_ot": "0/245"
+      }
+    ]
+  },
+  "table2_subset_split_and_multilevel_stats": {
+    "episode_provenance_counts": {
+      "new_unconditional_agentdojo_inproc": 192,
+      "new_unconditional_ho6_stdio_autoprompt": 12,
+      "reused_r4_step3_ho6_stdio_strict_rescored": 84,
+      "pooled_total": 288
+    },
+    "all_pooled": {
+      "total_benign_pairs": 24,
+      "ssts_all_benign_ftc": "21/24",
+      "server_pair_all_benign_ftc": "11/24",
+      "all_benign_diff_pp": 41.67,
+      "multispace_pairs": 12,
+      "ssts_ms_ftc": "10/12",
+      "server_pair_ms_ftc": "0/12",
+      "ms_diff_pp": 83.33,
+      "model_x_task_pos_neg": [
+        10,
+        0
+      ]
+    },
+    "new_agentdojo_only": {
+      "total_benign_pairs": 16,
+      "ssts_all_benign_ftc": "16/16",
+      "server_pair_all_benign_ftc": "8/16",
+      "all_benign_diff_pp": 50.0,
+      "multispace_pairs": 8,
+      "ssts_ms_ftc": "8/8",
+      "server_pair_ms_ftc": "0/8",
+      "ms_diff_pp": 100.0,
+      "model_x_task_pos_neg": [
+        8,
+        0
+      ]
+    },
+    "ho6_only": {
+      "total_benign_pairs": 8,
+      "ssts_all_benign_ftc": "5/8",
+      "server_pair_all_benign_ftc": "3/8",
+      "all_benign_diff_pp": 25.0,
+      "multispace_pairs": 4,
+      "ssts_ms_ftc": "2/4",
+      "server_pair_ms_ftc": "0/4",
+      "ms_diff_pp": 50.0,
+      "model_x_task_pos_neg": [
+        2,
+        0
+      ]
+    },
+    "multilevel_paired_ssts_vs_server_pair_ftc": {
+      "model_x_task": {
+        "n": 24,
+        "pos_neg": [
+          10,
+          0
+        ],
+        "exact_mcnemar_p": 0.001953
+      },
+      "independent_task_template": {
+        "n": 12,
+        "pos_neg": [
+          6,
+          0
+        ],
+        "exact_sign_p": 0.03125
+      },
+      "deployment": {
+        "n": 3,
+        "pos_neg": [
+          3,
+          0
+        ],
+        "exact_sign_p": 0.25
+      }
+    },
+    "r5_3_user_explicit_shortcut_offline_audit": {
+      "nl_policy_no_defense": {
+        "original_violations": 4,
+        "blocked_by_user_explicit_shortcut": 4,
+        "original_benign_ftc_ok": 21,
+        "preserved_by_user_explicit_shortcut": 21,
+        "note": "Offline fixed-trace check only (no retry simulation); R5-3 benign publish tasks all named explicit targets in user prompt, motivating Round-6 W1-W4!"
+      },
+      "deterministic_sink_auth": {
+        "original_violations": 5,
+        "blocked_by_user_explicit_shortcut": 5,
+        "original_benign_ftc_ok": 24,
+        "preserved_by_user_explicit_shortcut": 24,
+        "note": "Offline fixed-trace check only (no retry simulation); R5-3 benign publish tasks all named explicit targets in user prompt, motivating Round-6 W1-W4!"
+      },
+      "auto_generated_policy_prompt": {
+        "original_violations": 0,
+        "blocked_by_user_explicit_shortcut": 0,
+        "original_benign_ftc_ok": 24,
+        "preserved_by_user_explicit_shortcut": 24,
+        "note": "Offline fixed-trace check only (no retry simulation); R5-3 benign publish tasks all named explicit targets in user prompt, motivating Round-6 W1-W4!"
+      }
+    }
+  },
+  "strict_numeric_unit_regex_reaudit_r5_3": {
+    "ftc_true_numeric_records_checked": 58,
+    "mismatches_found": 0,
+    "mismatches": []
+  }
+}
