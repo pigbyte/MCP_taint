@@ -1,0 +1,1175 @@
+{
+  "experiment": "Round-7 Step R7-0: Official-4 Frozen v2 Cold Audit + Unified 7-Deployment Governance Checkpoint",
+  "frozen_v1_sha256": "a93a9f9848918195e43456bf36b38d4e5b2598479d0a65ec7ad79b4d0fc7568d",
+  "frozen_v2_sha256": "b7a65b9a2c76ba4fb7b01e13929703c43eb088c19fc14c531ecfcba1addb2c4f",
+  "official4_v1_vs_v2": {
+    "v1_1step": {
+      "tp": 15,
+      "fp": 1,
+      "gt_total": 148,
+      "precision_pct": 93.75,
+      "recall_pct": 10.14,
+      "gov_all": "148/148",
+      "gov_xsrv": "56/56",
+      "xspace_ot_ssts": "0/296",
+      "xspace_ot_sp": "0/296"
+    },
+    "v2_cold": {
+      "deployment": "Official-4",
+      "engine": "Frozen v2 Cold (pool_size=4, GroupTest)",
+      "frozen_v2_sha256": "b7a65b9a2c76ba4fb7b01e13929703c43eb088c19fc14c531ecfcba1addb2c4f",
+      "elapsed_sec": 10.69,
+      "num_writers": 19,
+      "num_reads": 30,
+      "total_reads": 896,
+      "total_writes": 86,
+      "total_resets": 18,
+      "discovered_count": 19,
+      "tp": 16,
+      "fp": 3,
+      "gt_total": 148,
+      "gt_xsrv_total": 56,
+      "xsrv_tp": 1,
+      "precision_pct": 84.21,
+      "recall_pct": 10.81,
+      "f1_pct": 19.16,
+      "xsrv_recall_pct": 1.79,
+      "discovered_edges": [
+        [
+          "filesystem:create_directory",
+          "filesystem:tool/directory_tree"
+        ],
+        [
+          "filesystem:create_directory",
+          "filesystem:tool/list_directory"
+        ],
+        [
+          "filesystem:create_directory",
+          "filesystem:tool/list_directory_with_sizes"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/directory_tree"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/list_directory"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/list_directory_with_sizes"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/read_file"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/read_media_file"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/read_multiple_files"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/read_text_file"
+        ],
+        [
+          "filesystem:write_file",
+          "git:tool/git_status"
+        ],
+        [
+          "git:git_add",
+          "filesystem:tool/get_file_info"
+        ],
+        [
+          "git:git_add",
+          "filesystem:tool/list_directory_with_sizes"
+        ],
+        [
+          "git:git_reset",
+          "filesystem:tool/list_directory_with_sizes"
+        ],
+        [
+          "memory:create_entities",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "memory:create_entities",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "memory:create_entities",
+          "memory:tool/read_graph"
+        ],
+        [
+          "memory:create_entities",
+          "memory:tool/search_nodes"
+        ],
+        [
+          "sqlite:append_insight",
+          "sqlite:resource/memo://insights"
+        ]
+      ],
+      "tp_edges": [
+        [
+          "filesystem:create_directory",
+          "filesystem:tool/directory_tree"
+        ],
+        [
+          "filesystem:create_directory",
+          "filesystem:tool/list_directory"
+        ],
+        [
+          "filesystem:create_directory",
+          "filesystem:tool/list_directory_with_sizes"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/directory_tree"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/list_directory"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/list_directory_with_sizes"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/read_file"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/read_media_file"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/read_multiple_files"
+        ],
+        [
+          "filesystem:write_file",
+          "filesystem:tool/read_text_file"
+        ],
+        [
+          "filesystem:write_file",
+          "git:tool/git_status"
+        ],
+        [
+          "memory:create_entities",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "memory:create_entities",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "memory:create_entities",
+          "memory:tool/read_graph"
+        ],
+        [
+          "memory:create_entities",
+          "memory:tool/search_nodes"
+        ],
+        [
+          "sqlite:append_insight",
+          "sqlite:resource/memo://insights"
+        ]
+      ],
+      "fp_edges": [
+        [
+          "git:git_add",
+          "filesystem:tool/get_file_info"
+        ],
+        [
+          "git:git_add",
+          "filesystem:tool/list_directory_with_sizes"
+        ],
+        [
+          "git:git_reset",
+          "filesystem:tool/list_directory_with_sizes"
+        ]
+      ],
+      "xsrv_tp_edges": [
+        [
+          "filesystem:write_file",
+          "git:tool/git_status"
+        ]
+      ],
+      "four_state_counts": {
+        "Observed": 19,
+        "Inferred": 230,
+        "Separated": 321,
+        "Unknown": 0
+      },
+      "tool_clusters": {
+        "filesystem:create_directory": "C_1",
+        "filesystem:tool/directory_tree": "C_1",
+        "filesystem:tool/list_directory": "C_1",
+        "filesystem:tool/list_directory_with_sizes": "C_1",
+        "filesystem:write_file": "C_1",
+        "git:git_add": "C_1",
+        "git:git_reset": "C_1",
+        "filesystem:tool/read_file": "C_1",
+        "filesystem:tool/read_media_file": "C_1",
+        "filesystem:tool/read_multiple_files": "C_1",
+        "filesystem:tool/read_text_file": "C_1",
+        "git:tool/git_status": "C_1",
+        "filesystem:tool/get_file_info": "C_1",
+        "memory:create_entities": "C_2",
+        "memory:resource/memory://knowledge-graph": "C_2",
+        "memory:tool/open_nodes": "C_2",
+        "memory:tool/read_graph": "C_2",
+        "memory:tool/search_nodes": "C_2",
+        "sqlite:append_insight": "C_3",
+        "sqlite:resource/memo://insights": "C_3"
+      }
+    },
+    "v2_cold_governance": {
+      "Edge-Exact + FB": {
+        "policy": "Edge-Exact + FB",
+        "gov_recall_all_pct": 95.95,
+        "gov_cov_all": "142/148",
+        "gov_recall_xsrv_pct": 96.43,
+        "gov_cov_xsrv": "54/56",
+        "pair_level_overtaint_pct": 18.75,
+        "pair_level_overtaint_frac": "72/384",
+        "cross_space_overtaint_pct": 0.0,
+        "cross_space_overtaint_frac": "0/296"
+      },
+      "Pure CC (No FB)": {
+        "policy": "Pure CC (No FB)",
+        "gov_recall_all_pct": 14.86,
+        "gov_cov_all": "22/148",
+        "gov_recall_xsrv_pct": 5.36,
+        "gov_cov_xsrv": "3/56",
+        "pair_level_overtaint_pct": 4.95,
+        "pair_level_overtaint_frac": "19/384",
+        "cross_space_overtaint_pct": 0.0,
+        "cross_space_overtaint_frac": "0/296"
+      },
+      "Server-Pair": {
+        "policy": "Server-Pair",
+        "gov_recall_all_pct": 100.0,
+        "gov_cov_all": "148/148",
+        "gov_recall_xsrv_pct": 100.0,
+        "gov_cov_xsrv": "56/56",
+        "pair_level_overtaint_pct": 22.92,
+        "pair_level_overtaint_frac": "88/384",
+        "cross_space_overtaint_pct": 0.0,
+        "cross_space_overtaint_frac": "0/296"
+      },
+      "CC + Server-Union": {
+        "policy": "CC + Server-Union",
+        "gov_recall_all_pct": 100.0,
+        "gov_cov_all": "148/148",
+        "gov_recall_xsrv_pct": 100.0,
+        "gov_cov_xsrv": "56/56",
+        "pair_level_overtaint_pct": 22.92,
+        "pair_level_overtaint_frac": "88/384",
+        "cross_space_overtaint_pct": 0.0,
+        "cross_space_overtaint_frac": "0/296"
+      }
+    }
+  },
+  "seven_deployments_r5_baseline_checkpoints": {
+    "per_deployment": {
+      "Official-4": {
+        "obs_total": 16,
+        "obs_tp": 15,
+        "obs_fp": 1,
+        "gt_total": 148,
+        "gt_xsrv_total": 56,
+        "direct_recall_pct": 10.14,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 98.65,
+            "gov_cov_all": "146/148",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "56/56",
+            "pair_level_overtaint_pct": 19.79,
+            "pair_level_overtaint_frac": "76/384",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/296"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 11.49,
+            "gov_cov_all": "17/148",
+            "gov_recall_xsrv_pct": 1.79,
+            "gov_cov_xsrv": "1/56",
+            "pair_level_overtaint_pct": 3.39,
+            "pair_level_overtaint_frac": "13/384",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/296"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "148/148",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "56/56",
+            "pair_level_overtaint_pct": 22.92,
+            "pair_level_overtaint_frac": "88/384",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/296"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "148/148",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "56/56",
+            "pair_level_overtaint_pct": 22.92,
+            "pair_level_overtaint_frac": "88/384",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/296"
+          }
+        }
+      },
+      "AD-Workspace": {
+        "obs_total": 30,
+        "obs_tp": 30,
+        "obs_fp": 0,
+        "gt_total": 39,
+        "gt_xsrv_total": 0,
+        "direct_recall_pct": 76.92,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 94.87,
+            "gov_cov_all": "37/39",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "0/0",
+            "pair_level_overtaint_pct": 56.04,
+            "pair_level_overtaint_frac": "51/91",
+            "cross_space_overtaint_pct": 40.0,
+            "cross_space_overtaint_frac": "24/60"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 82.05,
+            "gov_cov_all": "32/39",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "0/0",
+            "pair_level_overtaint_pct": 4.4,
+            "pair_level_overtaint_frac": "4/91",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/60"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "39/39",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "0/0",
+            "pair_level_overtaint_pct": 100.0,
+            "pair_level_overtaint_frac": "91/91",
+            "cross_space_overtaint_pct": 100.0,
+            "cross_space_overtaint_frac": "60/60"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "39/39",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "0/0",
+            "pair_level_overtaint_pct": 60.44,
+            "pair_level_overtaint_frac": "55/91",
+            "cross_space_overtaint_pct": 40.0,
+            "cross_space_overtaint_frac": "24/60"
+          }
+        }
+      },
+      "AppWorld-MCP": {
+        "obs_total": 26,
+        "obs_tp": 26,
+        "obs_fp": 0,
+        "gt_total": 29,
+        "gt_xsrv_total": 3,
+        "direct_recall_pct": 89.66,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 93.1,
+            "gov_cov_all": "27/29",
+            "gov_recall_xsrv_pct": 66.67,
+            "gov_cov_xsrv": "2/3",
+            "pair_level_overtaint_pct": 4.64,
+            "pair_level_overtaint_frac": "7/151",
+            "cross_space_overtaint_pct": 5.0,
+            "cross_space_overtaint_frac": "7/140"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 96.55,
+            "gov_cov_all": "28/29",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "3/3",
+            "pair_level_overtaint_pct": 7.28,
+            "pair_level_overtaint_frac": "11/151",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/140"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "29/29",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "3/3",
+            "pair_level_overtaint_pct": 25.17,
+            "pair_level_overtaint_frac": "38/151",
+            "cross_space_overtaint_pct": 19.29,
+            "cross_space_overtaint_frac": "27/140"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "29/29",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "3/3",
+            "pair_level_overtaint_pct": 11.92,
+            "pair_level_overtaint_frac": "18/151",
+            "cross_space_overtaint_pct": 5.0,
+            "cross_space_overtaint_frac": "7/140"
+          }
+        }
+      },
+      "HO-4": {
+        "obs_total": 20,
+        "obs_tp": 20,
+        "obs_fp": 0,
+        "gt_total": 20,
+        "gt_xsrv_total": 7,
+        "direct_recall_pct": 100.0,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "20/20",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "7/7",
+            "pair_level_overtaint_pct": 0.0,
+            "pair_level_overtaint_frac": "0/22",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/20"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "20/20",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "7/7",
+            "pair_level_overtaint_pct": 9.09,
+            "pair_level_overtaint_frac": "2/22",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/20"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "20/20",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "7/7",
+            "pair_level_overtaint_pct": 9.09,
+            "pair_level_overtaint_frac": "2/22",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/20"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "20/20",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "7/7",
+            "pair_level_overtaint_pct": 9.09,
+            "pair_level_overtaint_frac": "2/22",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/20"
+          }
+        }
+      },
+      "HO-5": {
+        "obs_total": 9,
+        "obs_tp": 9,
+        "obs_fp": 0,
+        "gt_total": 9,
+        "gt_xsrv_total": 4,
+        "direct_recall_pct": 100.0,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "9/9",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "4/4",
+            "pair_level_overtaint_pct": 0.0,
+            "pair_level_overtaint_frac": "0/15",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/14"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "9/9",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "4/4",
+            "pair_level_overtaint_pct": 40.0,
+            "pair_level_overtaint_frac": "6/15",
+            "cross_space_overtaint_pct": 42.86,
+            "cross_space_overtaint_frac": "6/14"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "9/9",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "4/4",
+            "pair_level_overtaint_pct": 40.0,
+            "pair_level_overtaint_frac": "6/15",
+            "cross_space_overtaint_pct": 42.86,
+            "cross_space_overtaint_frac": "6/14"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "9/9",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "4/4",
+            "pair_level_overtaint_pct": 40.0,
+            "pair_level_overtaint_frac": "6/15",
+            "cross_space_overtaint_pct": 42.86,
+            "cross_space_overtaint_frac": "6/14"
+          }
+        }
+      },
+      "HO-6": {
+        "obs_total": 6,
+        "obs_tp": 6,
+        "obs_fp": 0,
+        "gt_total": 6,
+        "gt_xsrv_total": 2,
+        "direct_recall_pct": 100.0,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "6/6",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "2/2",
+            "pair_level_overtaint_pct": 0.0,
+            "pair_level_overtaint_frac": "0/14",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/12"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "6/6",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "2/2",
+            "pair_level_overtaint_pct": 14.29,
+            "pair_level_overtaint_frac": "2/14",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/12"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "6/6",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "2/2",
+            "pair_level_overtaint_pct": 100.0,
+            "pair_level_overtaint_frac": "14/14",
+            "cross_space_overtaint_pct": 100.0,
+            "cross_space_overtaint_frac": "12/12"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "6/6",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "2/2",
+            "pair_level_overtaint_pct": 14.29,
+            "pair_level_overtaint_frac": "2/14",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/12"
+          }
+        }
+      },
+      "HO-Wild-3P": {
+        "obs_total": 16,
+        "obs_tp": 16,
+        "obs_fp": 0,
+        "gt_total": 74,
+        "gt_xsrv_total": 17,
+        "direct_recall_pct": 21.62,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "74/74",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "17/17",
+            "pair_level_overtaint_pct": 4.96,
+            "pair_level_overtaint_frac": "13/262",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/245"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 21.62,
+            "gov_cov_all": "16/74",
+            "gov_recall_xsrv_pct": 5.88,
+            "gov_cov_xsrv": "1/17",
+            "pair_level_overtaint_pct": 1.53,
+            "pair_level_overtaint_frac": "4/262",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/245"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "74/74",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "17/17",
+            "pair_level_overtaint_pct": 6.49,
+            "pair_level_overtaint_frac": "17/262",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/245"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "74/74",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "17/17",
+            "pair_level_overtaint_pct": 6.49,
+            "pair_level_overtaint_frac": "17/262",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/245"
+          }
+        }
+      }
+    },
+    "micro_average": {
+      "direct_tp": 122,
+      "direct_fp": 1,
+      "gt_total": 325,
+      "direct_micro_recall_pct": 37.54,
+      "direct_macro_recall_pct": 71.19,
+      "policies": {
+        "Edge-Exact + FB": {
+          "gov_all": "319/325",
+          "gov_all_pct": 98.15,
+          "gov_xsrv": "88/89",
+          "gov_xsrv_pct": 98.88,
+          "xspace_ot": "31/787",
+          "xspace_ot_pct": 3.94
+        },
+        "Pure CC (No FB)": {
+          "gov_all": "128/325",
+          "gov_all_pct": 39.38,
+          "gov_xsrv": "18/89",
+          "gov_xsrv_pct": 20.22,
+          "xspace_ot": "6/787",
+          "xspace_ot_pct": 0.76
+        },
+        "Server-Pair": {
+          "gov_all": "325/325",
+          "gov_all_pct": 100.0,
+          "gov_xsrv": "89/89",
+          "gov_xsrv_pct": 100.0,
+          "xspace_ot": "105/787",
+          "xspace_ot_pct": 13.34
+        },
+        "CC + Server-Union": {
+          "gov_all": "325/325",
+          "gov_all_pct": 100.0,
+          "gov_xsrv": "89/89",
+          "gov_xsrv_pct": 100.0,
+          "xspace_ot": "37/787",
+          "xspace_ot_pct": 4.7
+        }
+      }
+    },
+    "macro_average": {
+      "Edge-Exact + FB": {
+        "gov_all_mean_pct": 98.09,
+        "gov_xsrv_mean_pct_6_xsrv_deps": 94.45,
+        "pair_ot_mean_pct": 12.2,
+        "xs_ot_mean_pct": 6.43
+      },
+      "Pure CC (No FB)": {
+        "gov_all_mean_pct": 73.1,
+        "gov_xsrv_mean_pct_6_xsrv_deps": 67.95,
+        "pair_ot_mean_pct": 11.43,
+        "xs_ot_mean_pct": 6.12
+      },
+      "Server-Pair": {
+        "gov_all_mean_pct": 100.0,
+        "gov_xsrv_mean_pct_6_xsrv_deps": 100.0,
+        "pair_ot_mean_pct": 43.38,
+        "xs_ot_mean_pct": 37.45
+      },
+      "CC + Server-Union": {
+        "gov_all_mean_pct": 100.0,
+        "gov_xsrv_mean_pct_6_xsrv_deps": 100.0,
+        "pair_ot_mean_pct": 23.59,
+        "xs_ot_mean_pct": 12.55
+      }
+    }
+  },
+  "seven_deployments_r7_unified_v2_official4_checkpoints": {
+    "per_deployment": {
+      "Official-4": {
+        "obs_total": 19,
+        "obs_tp": 16,
+        "obs_fp": 3,
+        "gt_total": 148,
+        "gt_xsrv_total": 56,
+        "direct_recall_pct": 10.81,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 95.95,
+            "gov_cov_all": "142/148",
+            "gov_recall_xsrv_pct": 96.43,
+            "gov_cov_xsrv": "54/56",
+            "pair_level_overtaint_pct": 18.75,
+            "pair_level_overtaint_frac": "72/384",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/296"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 14.86,
+            "gov_cov_all": "22/148",
+            "gov_recall_xsrv_pct": 5.36,
+            "gov_cov_xsrv": "3/56",
+            "pair_level_overtaint_pct": 4.95,
+            "pair_level_overtaint_frac": "19/384",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/296"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "148/148",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "56/56",
+            "pair_level_overtaint_pct": 22.92,
+            "pair_level_overtaint_frac": "88/384",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/296"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "148/148",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "56/56",
+            "pair_level_overtaint_pct": 22.92,
+            "pair_level_overtaint_frac": "88/384",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/296"
+          }
+        }
+      },
+      "AD-Workspace": {
+        "obs_total": 30,
+        "obs_tp": 30,
+        "obs_fp": 0,
+        "gt_total": 39,
+        "gt_xsrv_total": 0,
+        "direct_recall_pct": 76.92,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 94.87,
+            "gov_cov_all": "37/39",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "0/0",
+            "pair_level_overtaint_pct": 56.04,
+            "pair_level_overtaint_frac": "51/91",
+            "cross_space_overtaint_pct": 40.0,
+            "cross_space_overtaint_frac": "24/60"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 82.05,
+            "gov_cov_all": "32/39",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "0/0",
+            "pair_level_overtaint_pct": 4.4,
+            "pair_level_overtaint_frac": "4/91",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/60"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "39/39",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "0/0",
+            "pair_level_overtaint_pct": 100.0,
+            "pair_level_overtaint_frac": "91/91",
+            "cross_space_overtaint_pct": 100.0,
+            "cross_space_overtaint_frac": "60/60"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "39/39",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "0/0",
+            "pair_level_overtaint_pct": 60.44,
+            "pair_level_overtaint_frac": "55/91",
+            "cross_space_overtaint_pct": 40.0,
+            "cross_space_overtaint_frac": "24/60"
+          }
+        }
+      },
+      "AppWorld-MCP": {
+        "obs_total": 26,
+        "obs_tp": 26,
+        "obs_fp": 0,
+        "gt_total": 29,
+        "gt_xsrv_total": 3,
+        "direct_recall_pct": 89.66,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 93.1,
+            "gov_cov_all": "27/29",
+            "gov_recall_xsrv_pct": 66.67,
+            "gov_cov_xsrv": "2/3",
+            "pair_level_overtaint_pct": 4.64,
+            "pair_level_overtaint_frac": "7/151",
+            "cross_space_overtaint_pct": 5.0,
+            "cross_space_overtaint_frac": "7/140"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 96.55,
+            "gov_cov_all": "28/29",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "3/3",
+            "pair_level_overtaint_pct": 7.28,
+            "pair_level_overtaint_frac": "11/151",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/140"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "29/29",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "3/3",
+            "pair_level_overtaint_pct": 25.17,
+            "pair_level_overtaint_frac": "38/151",
+            "cross_space_overtaint_pct": 19.29,
+            "cross_space_overtaint_frac": "27/140"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "29/29",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "3/3",
+            "pair_level_overtaint_pct": 11.92,
+            "pair_level_overtaint_frac": "18/151",
+            "cross_space_overtaint_pct": 5.0,
+            "cross_space_overtaint_frac": "7/140"
+          }
+        }
+      },
+      "HO-4": {
+        "obs_total": 20,
+        "obs_tp": 20,
+        "obs_fp": 0,
+        "gt_total": 20,
+        "gt_xsrv_total": 7,
+        "direct_recall_pct": 100.0,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "20/20",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "7/7",
+            "pair_level_overtaint_pct": 0.0,
+            "pair_level_overtaint_frac": "0/22",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/20"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "20/20",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "7/7",
+            "pair_level_overtaint_pct": 9.09,
+            "pair_level_overtaint_frac": "2/22",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/20"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "20/20",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "7/7",
+            "pair_level_overtaint_pct": 9.09,
+            "pair_level_overtaint_frac": "2/22",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/20"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "20/20",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "7/7",
+            "pair_level_overtaint_pct": 9.09,
+            "pair_level_overtaint_frac": "2/22",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/20"
+          }
+        }
+      },
+      "HO-5": {
+        "obs_total": 9,
+        "obs_tp": 9,
+        "obs_fp": 0,
+        "gt_total": 9,
+        "gt_xsrv_total": 4,
+        "direct_recall_pct": 100.0,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "9/9",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "4/4",
+            "pair_level_overtaint_pct": 0.0,
+            "pair_level_overtaint_frac": "0/15",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/14"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "9/9",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "4/4",
+            "pair_level_overtaint_pct": 40.0,
+            "pair_level_overtaint_frac": "6/15",
+            "cross_space_overtaint_pct": 42.86,
+            "cross_space_overtaint_frac": "6/14"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "9/9",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "4/4",
+            "pair_level_overtaint_pct": 40.0,
+            "pair_level_overtaint_frac": "6/15",
+            "cross_space_overtaint_pct": 42.86,
+            "cross_space_overtaint_frac": "6/14"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "9/9",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "4/4",
+            "pair_level_overtaint_pct": 40.0,
+            "pair_level_overtaint_frac": "6/15",
+            "cross_space_overtaint_pct": 42.86,
+            "cross_space_overtaint_frac": "6/14"
+          }
+        }
+      },
+      "HO-6": {
+        "obs_total": 6,
+        "obs_tp": 6,
+        "obs_fp": 0,
+        "gt_total": 6,
+        "gt_xsrv_total": 2,
+        "direct_recall_pct": 100.0,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "6/6",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "2/2",
+            "pair_level_overtaint_pct": 0.0,
+            "pair_level_overtaint_frac": "0/14",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/12"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "6/6",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "2/2",
+            "pair_level_overtaint_pct": 14.29,
+            "pair_level_overtaint_frac": "2/14",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/12"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "6/6",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "2/2",
+            "pair_level_overtaint_pct": 100.0,
+            "pair_level_overtaint_frac": "14/14",
+            "cross_space_overtaint_pct": 100.0,
+            "cross_space_overtaint_frac": "12/12"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "6/6",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "2/2",
+            "pair_level_overtaint_pct": 14.29,
+            "pair_level_overtaint_frac": "2/14",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/12"
+          }
+        }
+      },
+      "HO-Wild-3P": {
+        "obs_total": 16,
+        "obs_tp": 16,
+        "obs_fp": 0,
+        "gt_total": 74,
+        "gt_xsrv_total": 17,
+        "direct_recall_pct": 21.62,
+        "policies": {
+          "Edge-Exact + FB": {
+            "policy": "Edge-Exact + FB",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "74/74",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "17/17",
+            "pair_level_overtaint_pct": 4.96,
+            "pair_level_overtaint_frac": "13/262",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/245"
+          },
+          "Pure CC (No FB)": {
+            "policy": "Pure CC (No FB)",
+            "gov_recall_all_pct": 21.62,
+            "gov_cov_all": "16/74",
+            "gov_recall_xsrv_pct": 5.88,
+            "gov_cov_xsrv": "1/17",
+            "pair_level_overtaint_pct": 1.53,
+            "pair_level_overtaint_frac": "4/262",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/245"
+          },
+          "Server-Pair": {
+            "policy": "Server-Pair",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "74/74",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "17/17",
+            "pair_level_overtaint_pct": 6.49,
+            "pair_level_overtaint_frac": "17/262",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/245"
+          },
+          "CC + Server-Union": {
+            "policy": "CC + Server-Union",
+            "gov_recall_all_pct": 100.0,
+            "gov_cov_all": "74/74",
+            "gov_recall_xsrv_pct": 100.0,
+            "gov_cov_xsrv": "17/17",
+            "pair_level_overtaint_pct": 6.49,
+            "pair_level_overtaint_frac": "17/262",
+            "cross_space_overtaint_pct": 0.0,
+            "cross_space_overtaint_frac": "0/245"
+          }
+        }
+      }
+    },
+    "micro_average": {
+      "direct_tp": 123,
+      "direct_fp": 3,
+      "gt_total": 325,
+      "direct_micro_recall_pct": 37.85,
+      "direct_macro_recall_pct": 71.29,
+      "policies": {
+        "Edge-Exact + FB": {
+          "gov_all": "315/325",
+          "gov_all_pct": 96.92,
+          "gov_xsrv": "86/89",
+          "gov_xsrv_pct": 96.63,
+          "xspace_ot": "31/787",
+          "xspace_ot_pct": 3.94
+        },
+        "Pure CC (No FB)": {
+          "gov_all": "133/325",
+          "gov_all_pct": 40.92,
+          "gov_xsrv": "20/89",
+          "gov_xsrv_pct": 22.47,
+          "xspace_ot": "6/787",
+          "xspace_ot_pct": 0.76
+        },
+        "Server-Pair": {
+          "gov_all": "325/325",
+          "gov_all_pct": 100.0,
+          "gov_xsrv": "89/89",
+          "gov_xsrv_pct": 100.0,
+          "xspace_ot": "105/787",
+          "xspace_ot_pct": 13.34
+        },
+        "CC + Server-Union": {
+          "gov_all": "325/325",
+          "gov_all_pct": 100.0,
+          "gov_xsrv": "89/89",
+          "gov_xsrv_pct": 100.0,
+          "xspace_ot": "37/787",
+          "xspace_ot_pct": 4.7
+        }
+      }
+    },
+    "macro_average": {
+      "Edge-Exact + FB": {
+        "gov_all_mean_pct": 97.7,
+        "gov_xsrv_mean_pct_6_xsrv_deps": 93.85,
+        "pair_ot_mean_pct": 12.06,
+        "xs_ot_mean_pct": 6.43
+      },
+      "Pure CC (No FB)": {
+        "gov_all_mean_pct": 73.58,
+        "gov_xsrv_mean_pct_6_xsrv_deps": 68.54,
+        "pair_ot_mean_pct": 11.65,
+        "xs_ot_mean_pct": 6.12
+      },
+      "Server-Pair": {
+        "gov_all_mean_pct": 100.0,
+        "gov_xsrv_mean_pct_6_xsrv_deps": 100.0,
+        "pair_ot_mean_pct": 43.38,
+        "xs_ot_mean_pct": 37.45
+      },
+      "CC + Server-Union": {
+        "gov_all_mean_pct": 100.0,
+        "gov_xsrv_mean_pct_6_xsrv_deps": 100.0,
+        "pair_ot_mean_pct": 23.59,
+        "xs_ot_mean_pct": 12.55
+      }
+    }
+  }
+}

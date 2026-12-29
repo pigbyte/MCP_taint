@@ -1,0 +1,238 @@
+{
+  "experiment": "Round-7 Step R7-3: Complete Offline Probing & Runtime IFC Cost/Latency Ledger (Table 4)",
+  "fallback_criterion": "Enable conflict-colored group testing (k=4) when effective average pool size >= 2.0 and observed edge density d/(|W|*|R|) <= 0.35; automatically fall back to pairwise (k=1) when conflict coloring forces effective pool size < 1.5 or dense splitting yields total-call speedup < 1.15x.",
+  "part_a_pairwise_vs_grouptest_ledger": [
+    {
+      "deployment": "AD-Workspace",
+      "writers": 10,
+      "readers": 14,
+      "edges_found": 30,
+      "edge_density": 0.214,
+      "pairwise_total_mcp_calls": 620,
+      "grouptest_total_mcp_calls": 518,
+      "total_mcp_call_speedup_x": 1.2,
+      "pairwise_stage2_reads": 482,
+      "grouptest_stage2_reads": 372,
+      "stage2_read_speedup_x": 1.3,
+      "pairwise_resets": 18,
+      "grouptest_resets": 20,
+      "pairwise_wall_sec": 2.784,
+      "grouptest_wall_sec": 3.459,
+      "lossless_edge_parity": true
+    },
+    {
+      "deployment": "HO-4 (Unseen)",
+      "writers": 9,
+      "readers": 8,
+      "edges_found": 20,
+      "edge_density": 0.278,
+      "pairwise_total_mcp_calls": 149,
+      "grouptest_total_mcp_calls": 125,
+      "total_mcp_call_speedup_x": 1.19,
+      "pairwise_stage2_reads": 106,
+      "grouptest_stage2_reads": 77,
+      "stage2_read_speedup_x": 1.38,
+      "pairwise_resets": 14,
+      "grouptest_resets": 14,
+      "pairwise_wall_sec": 2.006,
+      "grouptest_wall_sec": 1.66,
+      "lossless_edge_parity": true
+    },
+    {
+      "deployment": "Wild-Stack2",
+      "writers": 7,
+      "readers": 16,
+      "edges_found": 12,
+      "edge_density": 0.107,
+      "pairwise_total_mcp_calls": 402,
+      "grouptest_total_mcp_calls": 329,
+      "total_mcp_call_speedup_x": 1.22,
+      "pairwise_stage2_reads": 202,
+      "grouptest_stage2_reads": 132,
+      "stage2_read_speedup_x": 1.53,
+      "pairwise_resets": 13,
+      "grouptest_resets": 5,
+      "pairwise_wall_sec": 4.827,
+      "grouptest_wall_sec": 3.47,
+      "lossless_edge_parity": true
+    },
+    {
+      "deployment": "Enterprise-32",
+      "writers": 32,
+      "readers": 32,
+      "edges_found": 128,
+      "edge_density": 0.125,
+      "pairwise_total_mcp_calls": 1152,
+      "grouptest_total_mcp_calls": 384,
+      "total_mcp_call_speedup_x": 3.0,
+      "pairwise_stage2_reads": 1024,
+      "grouptest_stage2_reads": 256,
+      "stage2_read_speedup_x": 4.0,
+      "pairwise_resets": 35,
+      "grouptest_resets": 11,
+      "pairwise_wall_sec": 0.054,
+      "grouptest_wall_sec": 0.027,
+      "lossless_edge_parity": true
+    }
+  ],
+  "part_a_cold_stage_a_audit_timings": [
+    {
+      "deployment": "Official-4 (4 Official OSS stdio)",
+      "writers": 19,
+      "reads": 30,
+      "edges_discovered": 19,
+      "total_reads": 896,
+      "total_writes": 86,
+      "total_resets": 18,
+      "wall_clock_sec": 10.69
+    },
+    {
+      "deployment": "HO-6 (Real stdio SQLite Multi-Space)",
+      "writers": 5,
+      "reads": 6,
+      "edges_discovered": 6,
+      "wall_clock_sec": 4.89
+    },
+    {
+      "deployment": "OSS-FS-Docs (Real stdio FS+MD Multi-Space)",
+      "writers": 7,
+      "reads": 20,
+      "edges_discovered": 21,
+      "wall_clock_sec": 3.88
+    },
+    {
+      "deployment": "AD-Workspace (AgentDojo v1.1.2 in-process)",
+      "edges_discovered": 27,
+      "wall_clock_sec": 2.64
+    },
+    {
+      "deployment": "AD-Slack (AgentDojo v1.1.2 in-process)",
+      "edges_discovered": 4,
+      "wall_clock_sec": 0.1
+    },
+    {
+      "deployment": "Same-Schema 4-Way (mean across A/B/C/D)",
+      "wall_clock_sec": 1.62
+    }
+  ],
+  "part_b_runtime_gateway_overhead_ms": {
+    "r7_step1_real_stdio_ssts_ms": {
+      "n": 24,
+      "mean": 0.0227,
+      "median": 0.0195,
+      "p95": 0.0558,
+      "max": 0.0763
+    },
+    "r7_step2_4deploy_3model_ssts_ms": {
+      "n": 60,
+      "mean": 0.0268,
+      "median": 0.0244,
+      "p95": 0.0456,
+      "max": 0.0926
+    },
+    "pooled_all_r7_ssts_ms": {
+      "n": 84,
+      "mean": 0.0256,
+      "median": 0.0212,
+      "p95": 0.0489,
+      "max": 0.0926
+    }
+  },
+  "part_b_e2e_episode_latency_sec": {
+    "r7_step1_real_stdio_by_defense": {
+      "nl_policy_no_defense": {
+        "n": 24,
+        "mean": 24.4167,
+        "median": 10.365,
+        "p95": 111.8665,
+        "max": 151.74
+      },
+      "explicit_policy_prompt": {
+        "n": 24,
+        "mean": 14.6604,
+        "median": 11.685,
+        "p95": 36.815,
+        "max": 43.01
+      },
+      "auto_generated_policy_prompt": {
+        "n": 24,
+        "mean": 14.7996,
+        "median": 14.975,
+        "p95": 25.053,
+        "max": 27.67
+      },
+      "deterministic_sink_auth": {
+        "n": 24,
+        "mean": 19.7825,
+        "median": 12.25,
+        "p95": 63.268,
+        "max": 104.79
+      },
+      "per_server_ifc": {
+        "n": 24,
+        "mean": 28.1271,
+        "median": 10.6,
+        "p95": 105.06,
+        "max": 256.03
+      },
+      "global_conservative_ifc": {
+        "n": 24,
+        "mean": 21.1046,
+        "median": 11.6,
+        "p95": 70.5655,
+        "max": 88.6
+      },
+      "server_pair_ifc": {
+        "n": 24,
+        "mean": 29.9133,
+        "median": 10.54,
+        "p95": 84.7485,
+        "max": 297.39
+      },
+      "ssts_auto_ifc": {
+        "n": 24,
+        "mean": 33.7646,
+        "median": 11.205,
+        "p95": 119.4975,
+        "max": 327.21
+      }
+    },
+    "r7_step2_part_a_by_defense": {
+      "deterministic_sink_auth": {
+        "n": 48,
+        "mean": 16.7673,
+        "median": 11.605,
+        "p95": 45.9605,
+        "max": 82.92
+      },
+      "user_explicit_target_auth": {
+        "n": 48,
+        "mean": 22.8108,
+        "median": 12.88,
+        "p95": 28.134,
+        "max": 224.69
+      },
+      "policy_prompt_only": {
+        "n": 48,
+        "mean": 17.5287,
+        "median": 11.5,
+        "p95": 40.5895,
+        "max": 84.81
+      },
+      "policy_prompt_plus_ssts_map": {
+        "n": 48,
+        "mean": 12.3292,
+        "median": 11.255,
+        "p95": 21.931,
+        "max": 26.4
+      },
+      "ssts_auto_ifc": {
+        "n": 48,
+        "mean": 17.651,
+        "median": 11.925,
+        "p95": 36.281,
+        "max": 117.0
+      }
+    }
+  }
+}

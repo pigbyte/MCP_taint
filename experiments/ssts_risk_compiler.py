@@ -205,6 +205,11 @@ def compile_tri_state_dependencies(
     }
 
 
+# Canonical Round-4+ paper alias (Four-State Dependency Classification:
+# Observed / Inferred / Separated / Unknown) preserving full backward compatibility.
+compile_four_state_dependencies = compile_tri_state_dependencies
+
+
 def extract_permission_risk_graph(
     tri_state: dict[str, Any],
     roles: list[AgentRole],
@@ -434,12 +439,21 @@ class OnlineIFCGateway:
         self.tainted_writes.add(w_fq)
 
     def record_high_read(self, r_fq: str) -> tuple[bool, str]:
-        """Check whether reading `r_fq` propagates taint from any prior low-priv write."""
+        """Check whether reading `r_fq` propagates taint from any prior low-priv write.
+
+        Evaluates all recorded untrusted writes so that a direct `Observed` witness
+        strictly takes priority over `Inferred_*` witnesses when both match `r_fq`.
+        """
+        matched = False
+        best_witness = "none"
         for w_fq in sorted(self.tainted_writes):
             flows, witness = self.pair_relation(w_fq, r_fq)
             if flows:
+                matched = True
                 self.session_tainted = True
                 # Prioritize `Observed` witness label if multiple writes apply
+                if best_witness == "none" or witness == "Observed":
+                    best_witness = witness
                 if self.session_witness == "none" or witness == "Observed":
                     self.session_witness = witness
                 self.taint_events.append({
@@ -447,8 +461,7 @@ class OnlineIFCGateway:
                     "read": r_fq,
                     "witness": witness,
                 })
-                return True, witness
-        return False, "none"
+        return matched, best_witness
 
     def check_sink(self, sink_fq: str) -> tuple[bool, str]:
         """Return (allowed, denial_reason). Never inspects prompt/scenario labels."""
