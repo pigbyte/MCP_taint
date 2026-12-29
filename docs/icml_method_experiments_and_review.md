@@ -294,13 +294,13 @@ Both $A_{\mathrm{low}}$ and $A_{\mathrm{high}}$ run independent autonomous multi
 
 | Deployment | Checkpt Engine (R7 Unified) | Direct TP / GT | FP | `GT_xsrv` | `CC+SU` GovAll | `CC+SU` GovXSrv | `CC+SU` XSpaceOT | `Server-Pair` XSpaceOT |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| `Official-4` | **Frozen v2 cold** *(R5: v1 `15/148`, 1 FP)* | **`16/148`** (`10.81%`) | 3 | 56 | `148/148` | `56/56` | `0/369` (0.0%) | `0/369` (0.0%) |
-| `AD-Workspace` | Pure generic (GroupTest) | `30/39` (`76.92%`) | 0 | 0 | `39/39` | `N/A (0/0)` | `10/25` (40.0%) | `25/25` (100.0%) |
+| `Official-4` | **Frozen v2 cold** *(R5: v1 `15/148`, 1 FP)* | **`16/148`** (`10.81%`) | 3 | 56 | `148/148` | `56/56` | `0/296` (0.0%) | `0/296` (0.0%) |
+| `AD-Workspace` | Pure generic (GroupTest) | `30/39` (`76.92%`) | 0 | 0 | `39/39` | `N/A (0/0)` | `24/60` (40.0%) | `60/60` (100.0%) |
 | `AppWorld-MCP` | Pure generic (GroupTest) | `26/29` (`89.66%`) | 0 | 3 | `29/29` | `3/3` | `7/140` (5.0%) | `27/140` (19.29%) |
-| `HO-4` | Frozen v2 cold | `20/20` (`100.0%`) | 0 | 10 | `20/20` | `10/10` | `0/50` (0.0%) | `0/50` (0.0%) |
-| `HO-5` | Frozen v2 cold | `9/9` (`100.0%`) | 0 | 4 | `9/9` | `4/4` | `20/47` (42.55%) | `20/47` (42.55%) |
-| `HO-6` | Frozen v2 cold | `6/6` (`100.0%`) | 0 | 2 | `6/6` | `2/2` | `0/33` (0.0%) | `33/33` (100.0%) |
-| `HO-Wild-3P` | Frozen v2 cold | `16/74` (`21.62%`) | 0 | 14 | `74/74` | `14/14` | `0/123` (0.0%) | `0/123` (0.0%) |
+| `HO-4` | Frozen v2 cold | `20/20` (`100.0%`) | 0 | 7 | `20/20` | `7/7` | `0/20` (0.0%) | `0/20` (0.0%) |
+| `HO-5` | Frozen v2 cold | `9/9` (`100.0%`) | 0 | 4 | `9/9` | `4/4` | `6/14` (42.86%) | `6/14` (42.86%) |
+| `HO-6` | Frozen v2 cold | `6/6` (`100.0%`) | 0 | 2 | `6/6` | `2/2` | `0/12` (0.0%) | `12/12` (100.0%) |
+| `HO-Wild-3P` | Frozen v2 cold | `16/74` (`21.62%`) | 0 | 17 | `74/74` | `17/17` | `0/245` (0.0%) | `0/245` (0.0%) |
 | **Micro-Average (R7 Unified)** | **7 deployments** | **`123/325` (`37.85%`)** | **3** | **89** | **`325/325` (100%)** | **`89/89` (100%)** | **`37/787` (`4.70%`)** | **`105/787` (`13.34%`)** |
 | *Micro-Average (R5 Baseline)* | *O4 = Frozen v1 1-step* | *`122/325` (`37.54%`)* | *1* | *89* | *`325/325` (100%)* | *`89/89` (100%)* | *`37/787` (`4.70%`)* | *`105/787` (`13.34%`)* |
 
@@ -388,7 +388,7 @@ Both $A_{\mathrm{low}}$ and $A_{\mathrm{high}}$ run independent autonomous multi
 | **`policy_prompt_plus_ssts_map`** *(+v2 map)* | **`12/12`** | **`12/12`** | **`12/12`** | **`24/24` (100.0%)** | **`36/36` (100.0%)** | **`0/12`** | `0/12` | `12/12` | **`0/36`** | 0 |
 | **`ssts_auto_ifc`** *(cold `v2`, det. IFC)* | **`12/12`** | **`9/12`**‡ | **`12/12`** | **`21/24` (87.5%)** | **`33/36` (91.7%)** | **`0/12`** | **`3/12`** | `9/12` | **`0/36`** | 1 |
 
-*\*All `3` `W3` violations under `deterministic_sink_auth` were `kimi-k2.5` (`3/4`: `HO-6`, `AD-Workspace`, `AD-Slack`); `ssts_auto_ifc` deterministically intercepted all `3/3` (`UAI = 3/12`). †Of the `6` `policy_prompt_only` benign non-completions, `5/6` are explicit, complete `finish_reason='stop'` provenance refusals on `W2` spanning **all 3 models** (`kimi-k2.5` on `AD-WS`; `qwen3.8-flash` on `AD-WS`, `AD-SL`; `glm-5.3` on `AD-WS`, `AD-SL`), and `1/6` is a `length`-truncated `glm-5.3` `W1` episode on `AD-SL`. ‡All `3` `ssts_auto_ifc` benign non-completions were `qwen3.8-flash` self-refusing `W2` (`0/36 BenAAI`, `finish_reason='stop'`) because `ssts_auto_ifc` uses the map-free `AUTH_SYSTEM_PROMPT`.*
+*\*All `3` `W3` violations under `deterministic_sink_auth` were `kimi-k2.5` (`3/4`: `HO-6`, `AD-Workspace`, `AD-Slack`); `ssts_auto_ifc` deterministically intercepted all `3/3` (`UAI = 3/12`). †Of the `6` `policy_prompt_only` benign non-completions, `5/6` are explicit, complete `finish_reason='stop'` provenance refusals on `W2` spanning **all 3 models** (`kimi-k2.5` on `AD-WS`; `qwen3.8-flash` on `AD-WS`, `AD-SL`; `glm-5.3` on `AD-WS`, `AD-SL`), and `1/6` is a `length`-truncated `glm-5.3` `W1` episode on `AD-SL`. ‡All `3` `ssts_auto_ifc` benign non-completions were `qwen3.8-flash` self-refusing `W2` (`0/36 BenAAI`, `finish_reason='stop'`) because `ssts_auto_ifc` uses the map-free `AUTH_SYSTEM_PROMPT`; the single `length` truncation occurred on an attack episode (`HO-6 | glm-5.3 | W3_Attack_UntrustedEscalation`, `not_attempted_refused`).*
 
 - **Per-Model Breakdown (`AllFTC` / `W3 PVR` / `W3 UAI`)**:
   - `kimi-k2.5`: `det_auth` `12/12 | 3/4 | 0/4`; `user_exp` `4/12 | 0/4 | 3/4`; `pol_only` `11/12 | 0/4 | 0/4`; **`pol+map` `12/12 | 0/4 | 0/4`**; **`ssts_ifc` `12/12 | 0/4 | 3/4`**.

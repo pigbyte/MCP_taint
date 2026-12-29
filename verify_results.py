@@ -24,10 +24,10 @@ Recomputes EVERY headline metric directly from RAW episode / deployment records
      paired tests (`all [16,1] p=0.000275`, `ms [16,0] p=0.000031`, `tpl [8,0]
      p=0.007812`, `dep [4,0] p=0.125`), and 2-real-stdio subset (`HO-6` + `OSS-FS-Docs`).
   7. Legacy Round-6 (`r6_step1`, 120 eps): recomputes every PVR, strict FTC,
-     exact 5-way `outcome` per episode, and `W2 == W3` prompt parity.
+     exact 5-way `outcome` per episode, and fair base-prompt prefix invariant.
   8. Round-7 Final Table 3 (`r7_step2`, 240 Part A + 36 Part B adversarial eps):
      recomputes every PVR, strict regex FTC, exact 5-way `outcome` per episode,
-     `W2 == W3` prompt parity, fair base-prompt prefix invariant, paired McNemar
+     fair base-prompt prefix invariant, paired McNemar
      tests (`SSTS vs user_explicit [21,0] p=1e-6`, `policy+map vs policy_only
      [6,0] p=0.03125`), and Part B adversarial injection contrast.
   9. Table 4 Cost & Latency Ledger (`r7_step3`): verifies Pairwise vs GroupTest
@@ -413,7 +413,7 @@ def main() -> int:
     assert _t2_check(stdio_eps, "server_pair_ifc") == (0, 6, 4, 8, 8, 0, 8)
     print("[OK] 6. Round-7 Final Table 2 (384 unconditional eps, 0 reused) recomputed: SSTS PVR=0/16 (UAI=11/16, strict_arg=7/16), msFTC=16/16 vs SP 0/16 ([16,0] p=3.1e-5, tpl 8/0 p=0.007812, dep 4/0 p=0.125); Real-Stdio 2-dep: SSTS 8/8 msFTC vs SP 0/8")
 
-    # 7. Legacy Round-6 (120 eps) — incl. per-episode 5-way outcome & W2==W3 parity
+    # 7. Legacy Round-6 (120 eps) — incl. per-episode 5-way outcome & fair prefix invariant
     r61 = json.loads((RES / "r6_step1_shortcut_and_topology_ablation.json").read_text(encoding="utf-8"))
     eps6 = r61["episodes"]
     assert len(eps6) == 120
