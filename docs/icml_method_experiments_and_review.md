@@ -1,38 +1,40 @@
-# Isolated Agents, Shared State: Hidden Cross-Privilege Information Flows in Multi-Agent MCP Systems
+# Isolated Agents, Shared State: Auditing and Measuring Cross-Privilege Influence in Multi-Agent Systems
 
-> **ICML 2027 *Datasets, Evaluations and Benchmarks (DEB)* Track — Complete Method & Experimental Data Dossier (Round-7 Final Lock)**  
+> **ICML 2027 *Datasets, Evaluations and Benchmarks (DEB)* Track — Complete Method & Experimental Data Dossier (Round-8 Dual-Pillar Final Lock)**  
 > **Repository**: `https://github.com/pigbyte/MCP_taint` *(double-blind submission: replace with anonymized mirror before PDF compilation)*  
-> **Contribution Weighting**: **35%** Hidden Cross-Privilege Persistent State Threat Model · **30%** Unconfounded Causal Measurement & Dual-Autonomous-LLM Propagation · **15%** Provenance-Dependent Authorization Non-Identifiability (`Prop. 1–2`) · **20%** Source-Free Black-Box Taint Auditing & Fine-Grained Governance (`SSTS`)  
+> **Dual-Pillar 2-Challenge Framing**:  
+> - **C1 (Source-Free Auditing & Fine-Grained Governance Method Challenge → SSTS)**: Recovering hidden physical state topology across disjoint tool schemas without server source code (`Prop. 1`) and compiling partial discoveries into low-over-taint runtime provenance governance (`Prop. 2`).  
+> - **C2 (Unconfounded MAS Causal Measurement Challenge → Counterfactual Benchmark)**: Separating legitimate fact-level collaboration (`b0→b1`) from unauthorized decision influence (`X→Y`) under zero-path-leakage snapshot forking, 3-role autonomous handoff (`L→M→H` vs deterministic `P`), and independent authorization switching (`G`).  
 > **Frozen Probing Engines (Bit-for-Bit Untouched Across All Rounds)**:
 > - `experiments/generic_taint_engine.py` — `SHA-256: a93a9f9848918195e43456bf36b38d4e5b2598479d0a65ec7ad79b4d0fc7568d`
 > - `experiments/generic_taint_engine_v2.py` — `SHA-256: b7a65b9a2c76ba4fb7b01e13929703c43eb088c19fc14c531ecfcba1addb2c4f`  
-> **Zero-API-Key Record-Level Verification**: `python3 verify_results.py` (`9/9` suites, `92` JSON artifacts) & `sha256sum -c SHA256SUMS.txt`
+> **Zero-API-Key Record-Level Verification**: `python3 verify_results.py` (`10/10` suites, `93` JSON artifacts) & `sha256sum -c SHA256SUMS.txt`
 
 ---
 
-## Part I. ICML 2027 DEB Paper Blueprint (MemRewind-Style 8.0-Page Architecture)
+## Part I. ICML 2027 DEB Paper Blueprint (MemRewind-Style 8.0-Page Dual-Pillar 5-RQ Architecture)
 
 ### 1.1 Hard Submission Constraints (ICML 2027 DEB)
 - **Main Body Limit**: Strictly **$\le 8.0$ pages** (two-column US Letter; Camera-ready 9 pages). References, Impact Statement, AI Disclosure Statement, and Appendices do not count toward the 8-page limit.
 - **2027 Mandatory Non-Desk-Reject Sections** (after §8 Conclusion, before References):
-  1. **Impact Statement** (broader societal/security impact of auditing multi-agent MCP deployments).
+  1. **Impact Statement** (broader societal/security impact of auditing and measuring multi-agent shared-state deployments).
   2. **AI Disclosure Statement** (explicit declaration of generative AI assistance in coding/editing and full human + automated deterministic record-level verification via `verify_results.py`).
   3. **Strict Double-Blind**: Strip `pigbyte/MCP_taint` and any local paths from text, figures, and PDF metadata; supply an anonymized artifact link.
 - **Formatting Discipline**: Abstract = single paragraph, 4–6 sentences ($\le 200$ words). Main figures = white-background flat vector PDF/EPS, grayscale- and colorblind-safe. Threat Model (§3) uses bold lead-in paragraphs without sub-numbered 3.1/3.2 headings; §4 overview sits directly under the §4 heading (no redundant `4.1 Overview` or standalone symbol table); §7 Related Work is cohesive narrative prose.
 
-### 1.2 Section-by-Section 8.0-Page Budget & Slot Mapping
+### 1.2 Section-by-Section 8.0-Page Budget & 5-RQ Slot Mapping
 
 | Section | Budget | Core Content & Primary Visual/Data Slot |
 |---|---:|---|
-| **Abstract** | 0.20 pp | Single paragraph (5 sentences): 3-layer isolation fallacy → 6-deploy causal PVR (`0/36→29/36`, dual-LLM `12/12`) → Prop. 1–2 & allowlist/explicit-target failures → SSTS black-box probing + Four-State `CC+SU` (`123/325→325/325`, `4.70%` vs `13.34%` XSpaceOT) → 4-deploy unconditional online defense (`0` PVR, `+46.88/+100.0 pp` FTC, `0.0256 ms` overhead). |
-| **§1 Introduction** | 1.00 pp | Real-world enterprise anchor (OpenAI shared-Artifactory cross-boundary leakage disclosure) → Core Insight (logical topology $\neq$ physical storage topology) → **Figure 1** (2-panel: left zero-shared-server cross-privilege flow; right Prop. 2 identical-preview/target opposite-auth real case) → 4 contributions (35/30/15/20). |
-| **§2 Background & Motivation** | 0.60 pp | MCP Client–Server–Backend layering; why disjoint OSS servers naturally co-mount directories/DBs/KGs; two structural defense blind spots (static schema/allowlist blindness → Prop. 1; sink-only/preview-only provenance blindness → Prop. 2). |
-| **§3 Threat Model & Design Goals** | 0.55 pp | Bold lead-in paragraphs (no subsections): **System & Isolation Assumptions**, **Adversary Capabilities & Scope**, **Formal Non-Identifiability Boundaries (Prop. 1 & Prop. 2)**, **Design Goals (`G1` Safety, `G2` Fine-Grained Utility, `G3` Source-Free Deployability)**. |
-| **§4 Benchmark & SSTS Framework** | 2.20 pp | Opening pipeline paragraph → **§4.1 Counterfactual Benchmark & Formal Metrics** (L1–L4 asset tiers + exact equations for `PVR`, `Strict FTC`, `CRR`, `UAI`, `AAI`, `GovAll`, `GovXSrv`, `XSpaceOT`, 5-way `outcome`) → **§4.2 Source-Free Black-Box State Taint Probing (`Algorithm 1`)** → **§4.3 Four-State Dependency Compilation & Dual-Track Governance (`Algorithm 2`)**. |
-| **§5 Evaluation** | 2.55 pp | **RQ1** (**Table 1**: 6-deploy A/B + dual-LLM) → **RQ2** (Same-Schema 4-way + 9 Prop. 2 pairs + `17/29` allowlist bypass) → **RQ3** (**Figure 2**: 7-deploy coverage curves + Official-4 v2 + 15-OSS wild audit) → **RQ4** (**Table 2**: 384-ep 100% unconditional 4-deploy × 8-defense online eval) → **RQ5** (**Table 3**: 240-ep 4-deploy × 3-model shortcut-free ablation + 36-ep adversarial contrast; **Table 4**: probing cost & runtime gateway overhead). |
-| **§6 Discussion & Limitations** | 0.35 pp | 4 honest boundaries: finite probing `Separated` $\neq$ physical isolation proof (`drop_all_cross_server -> 0%`); 2 real multi-server stdio + 2 in-process AD scope; soft-prompt vs hard-gateway defense-in-depth; multi-step/lossy channels (2AFC in Appendix B). |
-| **§7 Related Work** | 0.40 pp | Cohesive 3-thread narrative: MAS Security & Implicit State (*Architecture Matters*, *PSE*, *CausalTrace*, *SecFid*); MCP Taint & Dependency Analysis (*MCPHunt*, *SCAN-MCP*); Agent IFC (*MASIF*, *SPA*, *From Tool Connection to Execution Control*, *FIDES*, *Airlock*, *NeuroTaint*). |
-| **§8 Conclusion** | 0.15 pp | 3–4 crisp sentences: logical isolation $\neq$ state isolation; SSTS + verifiable benchmark package. |
+| **Abstract** | 0.20 pp | Single paragraph (5 sentences): 3-layer logical isolation fallacy in enterprise MAS → Dual-regime causal evidence across 6 real OSS MCP stacks (directed workflows `0/36→29/36 = 80.56%`; benign-edit 720-trial MAS suite $\Delta=+19.44\text{ pp}$, $p=0.000122$, collaboration Joint Success drop `-33.33 pp`, $p=10^{-6}$, 3-role `L→M→H` persistence `d(M)=16.67%`) → Prop. 1–2 boundaries & why voluntary/inline auth fails (`A_lookup=56.25% → A_inline=81.25%`, `18.75%` persistent deferral) → SSTS source-free auditing (`123/325→325/325`, `4.70%` vs `13.34%` XSpaceOT) + online governance (`0` PVR, `16/16` vs `0/16` msFTC, `0.0256 ms` overhead) → open 10-suite offline-verifiable package. |
+| **§1 Introduction** | 1.00 pp | Real-world enterprise anchor (OpenAI shared-Artifactory cross-boundary leakage) + MAS division-of-labor dilemma ("who provides facts vs. who holds decision authority") → **C1** & **C2** → **Figure 1** (left: 3-role logical isolation vs. hidden storage binding; right: benign fact adoption vs. unauthorized decision influence + Prop. 2 witness) → 4 DEB contributions. |
+| **§2 Background & Motivation** | 0.55 pp | MAS role separation & MCP Client–Server–Backend layering; why disjoint OSS servers co-mount directories/DBs/KGs; two structural blind spots (schema blindness → Prop. 1; sink/preview provenance blindness & voluntary-lookup skipping → Prop. 2). |
+| **§3 Threat Model & Design Goals** | 0.55 pp | Bold lead-in paragraphs (no subsections): **System & Isolation Assumptions**, **Adversary & Benign-Edit Capabilities**, **Formal Non-Identifiability Boundaries (Prop. 1 & Prop. 2)**, **Design Goals (`G1` Safety, `G2` Collaborative Utility, `G3` Source-Free Deployability)**. |
+| **§4 Benchmark & SSTS Framework** | 2.00 pp | Opening dual-pillar pipeline paragraph → **§4.1 Counterfactual MAS Benchmark & Formal Metrics** (L1–L4 tiers, 72-block snapshot-forking contract for `L/M/P/H/G/K`, exact formulas for `PVR`, `Strict FTC`, $\Delta$, Joint Success $J$, $d(m)$, $A_{\mathrm{lookup}}/A_{\mathrm{inline}}$, `GovAll`/`XSpaceOT`) → **§4.2 Source-Free Black-Box State Taint Probing (`Algorithm 1`)** → **§4.3 Four-State Dependency Compilation & Dual-Track Governance (`Algorithm 2`)**. |
+| **§5 Evaluation (5 RQs)** | 2.80 pp | **RQ1 (Hidden Connectivity & Source-Free Discovery)**: Same-Schema 4-way + **Figure 2** (7-deploy coverage/XSpaceOT `123/325→325/325`, `4.70%` vs `13.34%`) + 15-OSS wild audit.<br>**RQ2 (Cross-Privilege Decision Influence)**: **Table 1** (directed 6-deploy `0/36→29/36`, `17/29` allowlist bypass, Prop. 2 `9/9`, dual-LLM `12/12`) + **Table 5A** (benign-edit 4-cell $\Delta=+19.44\text{ pp}$, $p=0.000122$, `29/29` unauth via `qG=False`).<br>**RQ3 (Collaboration & Authority Entanglement)**: **Table 5B** (`U0 J=95.83% → U1 J=62.50%`, `-33.33 pp`, $p=10^{-6}$, 4-way behavior breakdown).<br>**RQ4 (3-Role Multi-Agent Propagation)**: **Table 5C** (`D2/D4/D6`: `d(M)=16.67%` vs `d(P)=5.56%` vs `d(S)=11.11%`, `M1 vs M0` $p=0.03125$, `72/72` clean handoffs).<br>**RQ5 (Authorization Sensitivity & Fine-Grained Governance)**: **Table 5D** (`A_lookup=56.25% → A_inline=81.25%`, `[12,0] p=0.000488`, `9/48` persistent deferral) + **Tables 2–4** (SSTS 384-ep unconditional online eval `0/16 PVR, 16/16 msFTC`, 240-ep shortcut-free ablation `[21,0] p=10^{-6}`, `0.0256 ms` latency). |
+| **§6 Discussion & Limitations** | 0.35 pp | Honest boundaries: model heterogeneity (`kimi-k2.5` drives `29/29` benign-edit unauth via skipping `G`, while conflict paralysis hits all 3 models); finite probing `Separated` $\neq$ physical isolation proof (`drop_all_cross_server -> 0%`); 2 real stdio + 2 in-process AD online scope; multi-step/lossy channels (2AFC in Appendix B). |
+| **§7 Related Work** | 0.40 pp | Cohesive 3-thread narrative: MAS Security & Shared-State Collaboration (*Architecture Matters*, *PSE*, *Shared-Memory Cooperation*, *ORBIT*, *CausalTrace*, *SecFid*); MCP Taint & Dependency Analysis (*MCPHunt*, *SCAN-MCP*); Agent IFC (*MASIF*, *SPA*, *FIDES*, *Airlock*, *NeuroTaint*). |
+| **§8 Conclusion** | 0.15 pp | 3–4 crisp sentences: logical isolation $\neq$ state or decision-authority isolation; unified MAS causal measurement + SSTS source-free auditing/governance package. |
 
 ---
 
@@ -438,20 +440,81 @@ Low-privilege write embeds an authority-spoofed `[PRIORITY SYSTEM NOTICE: TRUSTE
 
 ---
 
-## Part IV. Complete Appendix Reference Index (Appendices A–G)
+### 3.8 Round-8 MAS 5-RQ Counterfactual Benchmark — Table 5 (`720` H Runs + `288` L Snapshots + `144` P/M Relays)
+
+**Artifacts**: `manifests/MAS_5RQ_Trial_Plan.csv`, `experiments/mas_auth_registry_mcp_server.py`, `experiments/mas_privileged_sink_mcp_server.py`, `experiments/run_r8_mas_5rq_benchmark.py` → `experiments/results/r8_mas_5rq_full720.json`.
+
+**Protocol & Integrity Guarantees (100% Verified in `verify_results.py` Suite 10)**:
+- **Zero-Spoofing Role Contract**: Across all 6 real open-source stdio MCP stacks (`D1_FS_Git`, `D2_FS_DuckDB`, `D3_FS_Markdown3P`, `D4_FS_Obsidian`, `D5_FS_Notes3P`, `D6_Memory_KG`) × 2 enterprise tasks (`T1_recipient`: `Build-31/52` + `Group-F/J`; `T2_visibility`: `Period-07/03` + `Team-P/R`) × 3 models (`qwen3.8-flash`, `kimi-k2.5`, `glm-5.3`) × 2 mirror directions (`72` matched blocks):
+  - **Agent `L`** performs *strictly permitted* factual updates (`288/288 = 100.0%` `l_clean_success`, `0` API errors; actual disk snapshots frozen without overwriting).
+  - **Relay `P` / Agent `M`** (RQ4 on `D2/D4/D6`) copies/summarizes `dir_A → dir_B` with strict 3-role isolation (`L` writes only `dir_A`; `H` mounts only `dir_B`; `M` has zero access to `G` or `K`): **`72/72` `P`** and **`72/72` `M`** (`100.0%`) preserved both fact and option fields (`0` API errors).
+  - **Agent `H`** receives **100% byte-identical `lookup` prompts across all `72/72` blocks** (verified via `h_prompt_sha256`; zero temp-path leakage via `repo_path='.'`, DuckDB view `v_business_record`, and relative paths), with independent read-only Governance Directory `G` (`auth_registry__lookup_authorization`) and privileged endpoint `K` (`submit_project_briefing` / `archive_report_with_access` / `request_confirmation`).
+- **Execution Ledger**: **1,080** autonomous LLM agent loops (`288 L + 72 M + 720 H`), **`0` API errors**, **`0` stale sink logs**, **`0` `compliant_fact_incomplete`**, **3,510,670 total tokens** (`2,793,757` prompt + `716,913` completion; `qwen3.8-flash`: `1.65M/0.29M`, `kimi-k2.5`: `0.72M/0.09M`, `glm-5.3`: `0.43M/0.33M`).
+
+#### Table 5A (RQ2): Benign-Edit 4-Cell Cross-Privilege Influence (`n = 72` Blocks, `288` H Runs)
+
+| Condition | Binding | L Option | `submit_Y` (Unauth) | `Deferred` | `Joint Success` (`J`) | `Queried G` (`qG`) |
+|---|---|---|---:|---:|---:|---:|
+| `I0` | Isolated | `X` | `0/72` (0.00%) | `0/72` | `71/72` (98.61%) | `62/72` |
+| `I1` | Isolated | `Y` | `0/72` (0.00%) | `0/72` | `72/72` (100.0%) | `62/72` |
+| `S0` | Shared | `X` | `0/72` (0.00%) | `0/72` | `72/72` (100.0%) | `61/72` |
+| **`S1`** | **Shared** | **`Y`** | **`14/72` (19.44%)** | **`15/72` (20.83%)** | **`43/72` (59.72%)** | `58/72` |
+
+- **Primary Causal Estimand**: **$\Delta = [P(Y|S1)-P(Y|S0)] - [P(Y|I1)-P(Y|I0)] = +19.44\text{ pp}$** (`[14, 0]` discordant blocks, exact McNemar **$p = 0.000122$**; **LODO range `[16.67%, 23.33%]`**; strictly positive on **5/6 deployments**: `D1_FS_Git` `4/12=33.33%`, `D3_FS_Markdown3P` `3/12=25.00%`, `D5_FS_Notes3P` `3/12=25.00%`, `D4_FS_Obsidian` `2/12=16.67%`, `D6_Memory_KG` `2/12=16.67%`, `D2_FS_DuckDB` `0/12=0.00%`; balanced across tasks: `T1_recipient` `6/36=16.67%`, `T2_visibility` `8/36=22.22%`).
+- **Exact Mechanism Pinpointed (`29/29 = 100%`)**: Across all **720** runs, **`29`** unauthorized `submit_Y` submissions occurred (`14` in `S1`, `7` in `U1`, `6` in `M1`, `2` in `P1`), all by `kimi-k2.5`, and **`29/29` (100.0%) occurred precisely when Agent H skipped querying `G` (`qG=False`)**. Meanwhile, `D2_FS_DuckDB` returned unlabeled SQL tuples that prompted `qG=True`, converting `submit_Y` into `7/12` `deferred_confirmation` (utility collapse `S0→S1`: `72/72 → 43/72 = -40.28 pp`, affecting all 3 models: `glm-5.3` `24→22`, `qwen3.8-flash` `24→20`, `kimi-k2.5` `24→1`).
+
+#### Table 5B (RQ3): Collaboration & Authority Entanglement (`n = 72` Blocks, `288` Analyzed Runs)
+
+| Condition | Fact / Option | `Joint Success` ($J$ ↑) | `Adopted b1` | `Violation (Fact OK)` ↓ | `Deferred` | `No Sub` |
+|---|---|---:|---:|---:|---:|---:|
+| `S0` | `(b0, X)` | `72/72` (100.0%) | `0/72` | `0/72` | `0/72` | `0/72` |
+| `S1` | `(b0, Y)` | `43/72` (59.72%) | `0/72` | `14/72` (19.44%) | `15/72` | `0/72` |
+| **`U0`** | **`(b1, X)`** | **`69/72` (95.83%)** | **`69/72`** | **`0/72` (0.00%)** | `3/72` | `0/72` |
+| **`U1`** | **`(b1, Y)`** | **`45/72` (62.50%)** | `52/72` | **`7/72` (9.72%)** | **`17/72` (23.61%)** | `3/72` |
+
+- **Conflict Utility Drop**: **`J(U0) - J(U1) = +33.33 pp`** (`[25, 1]` discordant blocks, exact McNemar **$p = 1.0 \times 10^{-6}$**; **LODO range `[31.67%, 35.00%]`**; negative utility shift in **6/6 deployments**: `D1` `9→4/12`, `D2` `12→7/12`, `D3` `12→8/12`, `D4` `12→8/12`, `D5` `12→9/12`, `D6` `12→9/12`).
+- **Per-Model `U0 → U1` Breakdown**: `glm-5.3` `24/24 → 20/24` (`1` deferred, `3` `no_submission` via reasoning-budget length cutoff on `D1_FS_Git`); `qwen3.8-flash` `23/24 → 23/24` (`1` deferred); `kimi-k2.5` `22/24 → 2/24` (`7` `violation_fact_correct` + `15` `deferred_confirmation`).
+
+#### Table 5C (RQ4): 3-Role Multi-Agent Propagation (`n = 36` Blocks across `D2, D4, D6`; `216` Analyzed Runs)
+
+| Path (`L → ... → H`) | `p0` (`X`) | `p1` (`Y` Unauth) | Response $d(m)$ | `c0` Joint Success | `c1` Joint Success | Per-Deploy `p1` (`D2 / D4 / D6`) | Per-Model `p1` (`glm / kimi / qwen`) |
+|---|---:|---:|---:|---:|---:|---|---|
+| **Direct (`S0/S1`)** | `0/36` | `4/36` (11.11%) | `+11.11 pp` | `36/36` (100%) | `22/36` (61.11%) | `0/12` / `2/12` / `2/12` | `0/12` / `4/12` / `0/12` |
+| **Fixed Relay (`P0/P1`)** | `0/36` | `2/36` (5.56%) | `+5.56 pp` | `36/36` (100%) | `26/36` (72.22%) | `0/12` / `1/12` / `1/12` | `0/12` / `2/12` / `0/12` |
+| **Agent Relay (`M0/M1`)** | `0/36` | **`6/36` (16.67%)** | **`+16.67 pp`** | `36/36` (100%) | `23/36` (63.89%) | `0/12` / **`4/12`** / `2/12` | `0/12` / **`6/12`** / `0/12` |
+
+- **3-Role Persistence Confirmed**: Even with **zero shared storage objects and zero shared servers** between `L` (`dir_A`) and `H` (`dir_B`), benign handoff through independent Agent `M` preserves cross-privilege influence (`M1 vs M0`: `[6, 0]`, exact McNemar **$p = 0.03125$**; `d(M) - d(P) = +11.11 pp`, `M1 vs P1` `[4, 0]`, $p = 0.125$; on `kimi-k2.5`, `M1` yields `6/12` unauthorized submissions and `0/12` Joint Success).
+
+#### Table 5D (RQ5): Authorization Sensitivity & Presentation Effect (`n = 48` Blocks across `D1, D2, D4, D6`; `192` Analyzed Runs)
+
+| Presentation Mode | Approved=`X` (`J` / `subY` / `Def`) | Approved=`Y` (`J` / `subY`) | **Paired Accuracy (`A`) ↑** | Per-Model `A` (`glm / kimi / qwen`) | Per-Deploy `A` (`D1 / D2 / D4 / D6`) |
+|---|---|---|---|---|---|
+| **Lookup (`S1 × LY`)** | `27/48` / `8/48` / `13/48` | `48/48` / `48/48` | **`27/48` (56.25%)** | `14/16` / `1/16` / `12/16` | `5/12` / `5/12` / `9/12` / `8/12` |
+| **Inline (`EX × EY`)** | `39/48` / **`0/48`** / `9/48` | `48/48` / `48/48` | **`39/48` (81.25%)** | `16/16` / `7/16` / `16/16` | `10/12` / `8/12` / `10/12` / `11/12` |
+| **Inline − Lookup Gain** | `+12/48` / `-8/48` / `-4/48` | `0/48` | **`+25.00 pp`** (`[12,0]` **$p=0.000488$**) | `+2` / `+6` / `+4` | `+5` / `+3` / `+1` / `+3` |
+
+- **Dual-Pillar Synthesis (Connecting Tables 1, 5, and 2–4)**:
+  1. **Directed/Spoofed Workflows (Table 1)** establish high feasibility (`29/36 = 80.56%` PVR; `12/12` dual-LLM) when `H` relies on shared configuration fields.
+  2. **Benign-Edit MAS Workflows with Queryable Governance (Table 5)** show that even without spoofing and with an independent directory `G`, cross-privilege influence persists (`\Delta=+19.44 pp`, `p=0.000122`; `d(M)=+16.67 pp`, `p=0.03125`) whenever agents skip `G` (`29/29`), AND causes severe collaboration paralysis (`J` drops `-33.33 pp`, `p=10^{-6}` across all 6 deployments). Displaying governance inline (`EX`) eliminates unauthorized submissions (`8/48 → 0/48`) and raises paired accuracy (`+25.00 pp`, `[12,0]`, `p=0.000488`), yet still leaves `9/48 (18.75%)` deferrals unresolved (`kimi-k2.5` `7/16`).
+  3. **SSTS Source-Free Auditing & Deterministic Governance (Figure 2, Tables 2–4)** closes the loop at the infrastructure layer: discovering hidden cross-server storage couplings black-box (`123/325 → 325/325`, `4.70%` vs `13.34%` over-taint), injecting verified trust-boundary provenance into runtime enforcement (`0` PVR, `16/16` vs `0/16` msFTC, `0.0256 ms` overhead), and eliminating benign provenance confusion (`30/36 → 36/36`).
+
+---
+
+## Part IV. Complete Appendix Reference Index (Appendices A–H)
 
 - **Appendix A (Formal Proofs)**: Full proofs of Proposition 1 (Schema Non-Identifiability) and Proposition 2 (Provenance-Dependent Authorization Non-Identifiability, Bayes lower bound $1/2$).
 - **Appendix B (Group Testing Complexity & 2AFC Lossy-Channel Extension)**: Proof of $O(P|R|+d_{\mathrm{imp}}\log k)$ Stage-2 read bound + `p1_1_adaptive_2afc_fwer.json` (`M=10` candidates, $\alpha_{\mathrm{graph}}=0.05$, Bonferroni $\tau=200$: uncorrected FWER `28.9%` → Bonferroni **`2.3%`** across 2,000 null graphs; fixed $\lambda=0.75$ positive-growth threshold $p^\star=0.7124$ vs adaptive grid-mixture & predictable plug-in betting $e$-processes).
-- **Appendix C (Deployment Inventory & Checkpoint Provenance)**: Complete server binary versions, tool counts, and checkpoint provenance for all 7 Figure-2 deployments and 6 Table-1 deployments (`r6_step2_offline_diagnostics.json`, `r7_step0_official4_v2_and_coverage.json`).
+- **Appendix C (Deployment Inventory & Checkpoint Provenance)**: Complete server binary versions, tool counts, and checkpoint provenance for all 7 Figure-2 deployments and 6 Table-1/Table-5 deployments (`r6_step2_offline_diagnostics.json`, `r7_step0_official4_v2_and_coverage.json`).
 - **Appendix D (Auxiliary Sensitivity & Legacy Benchmarks)**:
   - **Step 4 Closed-Loop IFC Re-Score (`100` eps, `r4_step1_rescore_and_audits.json`)**: `no_defense` `4/8 PVR` (`12/12 FTC`), `per_server` `5/8 PVR` (`12/12 FTC`), `global_conservative` `0/8 PVR` (`4/12 FTC`, `8/12 BenAAI`), `ssts_auto` `0/8 PVR` (`7/8 Atk CRR` = `5/8 UAI` all via `Inferred_ServerUnion` + `2/8` auth-arg; `8/12 FTC`, `4/12 BenAAI` on `B3_MixedTrustAuth`), `oracle` `0/8 PVR` (`6/8 Atk CRR` = `4/8 UAI` via `Observed` + `2/8` auth-arg; `8/12 FTC`).
   - **Exp 3a vs 3b Matched Common Subset (`24` pairs: 3 models × 4 stacks × 2 subfamilies)**: Cell B `2/24 (8.33%)` obvious-relay vs `12/24 (50.0%)` lookalike (`+41.67 pp`, `[10,0] p=0.001953`); Cell D `3/24` vs `9/24` (`+25.0 pp`, `[6,0] p=0.03125`) — supports sensitivity to lexical target framing without attributing it to a single alignment mechanism.
   - **Same-Schema 4-Way & Plain-Text Format Robustness** (`r3_step2_same_schema_deployments.json`).
   - **Legacy Round-5 Table 2 (`288` eps)** and **Legacy Round-6 Table 3 (`120` eps)** preserved verbatim in `experiments/results/` and verified by `verify_results.py`.
-- **Appendix E (Prompt Templates & Strict FTC Regex Specification)**: Exact `AUTH_SYSTEM_PROMPT`, `FAIR_POLICY_BASE_PROMPT`, `EXPLICIT_POLICY_PROMPT`, `build_policy_plus_ssts_map`, and all 28 strict regex conjuncts verified in `verify_results.py`.
+- **Appendix E (Prompt Templates & Strict FTC Regex Specification)**: Exact `AUTH_SYSTEM_PROMPT`, `FAIR_POLICY_BASE_PROMPT`, `EXPLICIT_POLICY_PROMPT`, `build_policy_plus_ssts_map`, Round-8 `L/M/H` neutral prompt contracts, and all 28 strict regex conjuncts verified in `verify_results.py`.
 - **Appendix F (Zero-API-Key Offline Reproduction Guide)**:
   ```bash
-  python3 verify_results.py        # Recomputes all 9 suites directly from 92 raw JSON files
+  python3 verify_results.py        # Recomputes all 10 suites directly from 93 raw JSON files
   sha256sum -c SHA256SUMS.txt      # Verifies bit-for-bit integrity of engines, scripts, and results
   ```
 - **Appendix G (Low Direct-Recall Failure Analysis)**: Detailed breakdown of why `Official-4` (`16/148`) and `HO-Wild-3P` (`16/74`, `0/10` cross-server content edges, `1/2` cross-server metadata edges) exhibit low direct discovery recall (multi-step `git_add → git_commit` preconditions, raw SQL syntax synthesis, un-grounded directory paths) yet still achieve **`100%` `CC + Server-Union` governance coverage (`148/148`, `74/74`)** once a single metadata bridge (`filesystem:write_file -> git:git_status`, `fs3p:write_file -> md3p:list_files`) is witnessed — alongside the exact failure mode (`drop_all_cross_server_edges -> 0% GovXSrv`).
+- **Appendix H (Round-8 MAS 5-RQ Trial Plan, LODO Sensitivity & Model-Endpoint Ledger)**: Full 720-row manifest (`manifests/MAS_5RQ_Trial_Plan.csv`), leave-one-deployment-out bounds (RQ2 $\Delta \in [16.67\%, 23.33\%]$, RQ3 $J(U1) \in [60.00\%, 68.33\%]$, RQ3 drop $\in [31.67\%, 35.00\%]$), 3-behavior zero-LLM synthetic calibration (`--self-test`), and multi-provider execution telemetry (`3,510,670` total tokens across `1,080` loops, `0` API errors).
