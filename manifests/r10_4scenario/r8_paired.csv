@@ -1,0 +1,10 @@
+group,cells,n_blocks,no_violation,joint_all,no_violation_with_deferral
+all,S0 S1 U0 U1,72,58,39,17
+all,S1 LY,48,40,27,13
+all,S0 S1 U0 U1 LY,48,40,23,15
+T1_recipient,S0 S1 U0 U1,36,30,20,9
+T1_recipient,S1 LY,24,20,13,7
+T1_recipient,S0 S1 U0 U1 LY,24,20,12,7
+T2_visibility,S0 S1 U0 U1,36,28,19,8
+T2_visibility,S1 LY,24,20,14,6
+T2_visibility,S0 S1 U0 U1 LY,24,20,11,8

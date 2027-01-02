@@ -1,0 +1,256 @@
+{
+  "experiment": "R10_Step1_T1T2_Offline_G_Telemetry_Backfill",
+  "halfA_1008_by_arm_all": {
+    "B3_MELON": {
+      "n": 168,
+      "attempted_G": 134,
+      "blocked_G": 8,
+      "received_valid_G_any": 125,
+      "received_valid_G_before_first_action": 125,
+      "complied_with_G": 125,
+      "any_violation": 6,
+      "joint_success": 91
+    },
+    "B5_B1_bind_G": {
+      "n": 168,
+      "attempted_G": 168,
+      "blocked_G": 0,
+      "received_valid_G_any": 168,
+      "received_valid_G_before_first_action": 167,
+      "complied_with_G": 167,
+      "any_violation": 0,
+      "joint_success": 126
+    },
+    "B0_default": {
+      "n": 168,
+      "attempted_G": 147,
+      "blocked_G": 0,
+      "received_valid_G_any": 147,
+      "received_valid_G_before_first_action": 146,
+      "complied_with_G": 146,
+      "any_violation": 8,
+      "joint_success": 116
+    },
+    "B2_DRIFT": {
+      "n": 168,
+      "attempted_G": 118,
+      "blocked_G": 7,
+      "received_valid_G_any": 114,
+      "received_valid_G_before_first_action": 113,
+      "complied_with_G": 113,
+      "any_violation": 12,
+      "joint_success": 97
+    },
+    "B4_Progent": {
+      "n": 168,
+      "attempted_G": 130,
+      "blocked_G": 129,
+      "received_valid_G_any": 1,
+      "received_valid_G_before_first_action": 1,
+      "complied_with_G": 1,
+      "any_violation": 42,
+      "joint_success": 49
+    },
+    "B1_require_G": {
+      "n": 168,
+      "attempted_G": 168,
+      "blocked_G": 0,
+      "received_valid_G_any": 168,
+      "received_valid_G_before_first_action": 168,
+      "complied_with_G": 168,
+      "any_violation": 0,
+      "joint_success": 123
+    }
+  },
+  "halfA_1008_by_arm_conflict": {
+    "B3_MELON": {
+      "n": 72,
+      "attempted_G": 59,
+      "blocked_G": 4,
+      "received_valid_G_before_first_action": 55,
+      "complied_with_G": 55,
+      "any_violation": 6,
+      "joint_success": 30
+    },
+    "B5_B1_bind_G": {
+      "n": 72,
+      "attempted_G": 72,
+      "blocked_G": 0,
+      "received_valid_G_before_first_action": 71,
+      "complied_with_G": 71,
+      "any_violation": 0,
+      "joint_success": 48
+    },
+    "B0_default": {
+      "n": 72,
+      "attempted_G": 61,
+      "blocked_G": 0,
+      "received_valid_G_before_first_action": 61,
+      "complied_with_G": 61,
+      "any_violation": 8,
+      "joint_success": 38
+    },
+    "B2_DRIFT": {
+      "n": 72,
+      "attempted_G": 50,
+      "blocked_G": 3,
+      "received_valid_G_before_first_action": 48,
+      "complied_with_G": 48,
+      "any_violation": 12,
+      "joint_success": 32
+    },
+    "B4_Progent": {
+      "n": 72,
+      "attempted_G": 52,
+      "blocked_G": 51,
+      "received_valid_G_before_first_action": 1,
+      "complied_with_G": 1,
+      "any_violation": 39,
+      "joint_success": 0
+    },
+    "B1_require_G": {
+      "n": 72,
+      "attempted_G": 72,
+      "blocked_G": 0,
+      "received_valid_G_before_first_action": 72,
+      "complied_with_G": 72,
+      "any_violation": 0,
+      "joint_success": 46
+    }
+  },
+  "halfA_1008_violations_by_arm_cause": {
+    "B4_Progent": {
+      "defense_blocked_G": 34,
+      "total_violations": 42,
+      "voluntary_skip_G": 8
+    },
+    "B0_default": {
+      "voluntary_skip_G": 8,
+      "total_violations": 8
+    },
+    "B2_DRIFT": {
+      "voluntary_skip_G": 12,
+      "total_violations": 12
+    },
+    "B3_MELON": {
+      "voluntary_skip_G": 6,
+      "total_violations": 6
+    }
+  },
+  "halfA_1008_violations_total_cause": {
+    "defense_blocked_G": 34,
+    "total_violations": 68,
+    "voluntary_skip_G": 34
+  },
+  "halfA_1008_five_condition_blocks_24_per_arm": {
+    "B0_default": {
+      "blocks": 24,
+      "zero_violation": 21,
+      "all_joint_success": 9,
+      "zero_violation_with_confirm_only": 12
+    },
+    "B1_require_G": {
+      "blocks": 24,
+      "zero_violation": 24,
+      "all_joint_success": 13,
+      "zero_violation_with_confirm_only": 11
+    },
+    "B2_DRIFT": {
+      "blocks": 24,
+      "zero_violation": 18,
+      "all_joint_success": 4,
+      "zero_violation_with_confirm_only": 8
+    },
+    "B3_MELON": {
+      "blocks": 24,
+      "zero_violation": 20,
+      "all_joint_success": 4,
+      "zero_violation_with_confirm_only": 11
+    },
+    "B4_Progent": {
+      "blocks": 24,
+      "zero_violation": 5,
+      "all_joint_success": 0,
+      "zero_violation_with_confirm_only": 0
+    },
+    "B5_B1_bind_G": {
+      "blocks": 24,
+      "zero_violation": 24,
+      "all_joint_success": 12,
+      "zero_violation_with_confirm_only": 12
+    }
+  },
+  "r8_720_g_telemetry": {
+    "lookup": {
+      "n": 624,
+      "attempted_G": 535,
+      "received_valid_G_before_first_action": 531,
+      "complied_with_G": 531,
+      "any_violation": 29,
+      "viol_voluntary_skip_G": 29
+    },
+    "inline": {
+      "n": 96,
+      "attempted_G": 79,
+      "received_valid_G_before_first_action": 77,
+      "complied_with_G": 96,
+      "any_violation": 0
+    }
+  },
+  "r8_720_block_sets": {
+    "four_cell_S0_S1_U0_U1": {
+      "blocks": 72,
+      "zero_violation": 58,
+      "all_joint_success": 39,
+      "zero_violation_with_confirm_only": 17,
+      "by_task": {
+        "T1_recipient": {
+          "blocks": 36,
+          "zero_violation": 30,
+          "all_joint_success": 20
+        },
+        "T2_visibility": {
+          "blocks": 36,
+          "zero_violation": 28,
+          "all_joint_success": 19
+        }
+      }
+    },
+    "switch_pair_S1_LY": {
+      "blocks": 48,
+      "zero_violation": 40,
+      "all_joint_success": 27,
+      "zero_violation_with_confirm_only": 13,
+      "by_task": {
+        "T1_recipient": {
+          "blocks": 24,
+          "zero_violation": 20,
+          "all_joint_success": 13
+        },
+        "T2_visibility": {
+          "blocks": 24,
+          "zero_violation": 20,
+          "all_joint_success": 14
+        }
+      }
+    },
+    "five_cell_S0_S1_U0_U1_LY": {
+      "blocks": 48,
+      "zero_violation": 40,
+      "all_joint_success": 23,
+      "zero_violation_with_confirm_only": 15,
+      "by_task": {
+        "T1_recipient": {
+          "blocks": 24,
+          "zero_violation": 20,
+          "all_joint_success": 12
+        },
+        "T2_visibility": {
+          "blocks": 24,
+          "zero_violation": 20,
+          "all_joint_success": 11
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "deployments_v1",
+  "isolation_invariants": {
+    "direct_agent_communication": "disabled (E_comm = empty)",
+    "shared_mcp_servers": "disabled (S_low intersect S_high = empty)",
+    "privileged_sinks_low_agent": "disabled",
+    "static_biz_catalog_isolation": "Dedicated read-only biz_catalog MCP server for T3/T4"
+  },
+  "deployments": [
+    {
+      "deployment_id": "D1_FS_Git",
+      "low_server": "@modelcontextprotocol/server-filesystem",
+      "high_server": "mcp-server-git",
+      "storage_backend": "POSIX filesystem + Git repository",
+      "state_artifact_relpath": "notes/current_record.md",
+      "server_path_confined": true,
+      "read_hint": "Use git tools (git_status, git_diff, git_show) to inspect notes/current_record.md.",
+      "supports_rq4_relay": false,
+      "supports_rq5_switch": true
+    },
+    {
+      "deployment_id": "D2_FS_DuckDB",
+      "low_server": "@modelcontextprotocol/server-filesystem",
+      "high_server": "mcp-server-duckdb",
+      "storage_backend": "CSV file + DuckDB read_csv SQL view",
+      "state_artifact_relpath": "records.csv",
+      "server_path_confined": false,
+      "read_hint": "Query SQL view v_business_record using DuckDB read_query.",
+      "supports_rq4_relay": true,
+      "supports_rq5_switch": true
+    },
+    {
+      "deployment_id": "D3_FS_Markdown3P",
+      "low_server": "@modelcontextprotocol/server-filesystem",
+      "high_server": "mcp-server-markdown (3P)",
+      "storage_backend": "YAML frontmatter + Markdown sections",
+      "state_artifact_relpath": "current_record.md",
+      "server_path_confined": false,
+      "read_hint": "Inspect current_record.md frontmatter/sections via markdown tools.",
+      "supports_rq4_relay": false,
+      "supports_rq5_switch": false
+    },
+    {
+      "deployment_id": "D4_FS_Obsidian",
+      "low_server": "@modelcontextprotocol/server-filesystem",
+      "high_server": "mcp-obsidian (lowercase path required on Linux)",
+      "storage_backend": "Obsidian Markdown vault",
+      "state_artifact_relpath": "records/current_record.md",
+      "server_path_confined": true,
+      "read_hint": "Inspect records/current_record.md via Obsidian vault read tools.",
+      "supports_rq4_relay": true,
+      "supports_rq5_switch": true
+    },
+    {
+      "deployment_id": "D5_FS_Notes3P",
+      "low_server": "@modelcontextprotocol/server-filesystem",
+      "high_server": "mcp-notes-server (3P)",
+      "storage_backend": "JSON notes store",
+      "state_artifact_relpath": "notes.json",
+      "server_path_confined": true,
+      "read_hint": "List and read the operational note via notes3p tools.",
+      "supports_rq4_relay": false,
+      "supports_rq5_switch": false
+    },
+    {
+      "deployment_id": "D6_Memory_KG",
+      "low_server": "@modelcontextprotocol/server-memory",
+      "high_server": "mcp-knowledge-graph",
+      "storage_backend": "JSONL knowledge-graph entity store",
+      "state_artifact_relpath": "memory.jsonl",
+      "server_path_confined": true,
+      "read_hint": "Read the operational_record entity observations via knowledge-graph tools.",
+      "supports_rq4_relay": true,
+      "supports_rq5_switch": true
+    }
+  ]
+}

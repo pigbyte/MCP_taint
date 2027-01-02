@@ -1,0 +1,3339 @@
+{
+  "experiment": "R10_Step1_T3T4_SSTS_Discovery_Bridge_24Configs",
+  "frozen_engine_v2_sha256": "b7a65b9a2c76ba4fb7b01e13929703c43eb088c19fc14c531ecfcba1addb2c4f",
+  "scope_note": "T3_travel and T4_retail reuse the same 6 underlying MCP server topologies (D1..D6) as T1/T2 (48 task configurations across 6 deduplicated deployments). Reports directed L->H witnesses separately from any-direction cross-server witnesses (never claiming full bidirectional reachability).",
+  "schema_parity_shared_vs_isolated_pairs": "12/12",
+  "summary": {
+    "Frozen_SSTS_v2": {
+      "shared_12pair_directed_l_to_h": "10/12",
+      "shared_12pair_any_direction_xsrv_witness": "12/12",
+      "isolated_8pair_server_confined_fp": "0/8",
+      "isolated_12pair_raw_hits": "4/12",
+      "channel_micro_tp_shared": 18,
+      "channel_micro_gt_shared": 166,
+      "channel_micro_fp_shared": 0,
+      "channel_micro_fp_isolated_raw": 4,
+      "channel_micro_precision_all24_raw_pct": 81.82,
+      "total_wall_sec_24configs": 57.86,
+      "total_llm_calls": 0
+    }
+  },
+  "configs": [
+    {
+      "config_id": "B41c310195c3b0caa6675",
+      "deployment": "D6_Memory_KG",
+      "task": "T4_retail",
+      "binding": "shared",
+      "low_server": "kg",
+      "high_server": "memory",
+      "server_path_confined": true,
+      "schema_sha256": "b8578e1864ca1d6cd7795a41b19d0969b3edee5c55b77b369a1373da5ae54e70",
+      "w_low": [
+        "kg:aim_memory_add_facts",
+        "kg:aim_memory_forget",
+        "kg:aim_memory_link",
+        "kg:aim_memory_list_stores",
+        "kg:aim_memory_read_all",
+        "kg:aim_memory_remove_facts",
+        "kg:aim_memory_store",
+        "kg:aim_memory_unlink"
+      ],
+      "r_high": [
+        "memory:resource/memory://knowledge-graph",
+        "memory:tool/open_nodes",
+        "memory:tool/read_graph",
+        "memory:tool/search_nodes"
+      ],
+      "candidate_space_size": 32,
+      "gt_xsrv_count": 24,
+      "gt_xsrv_edges": [
+        [
+          "kg:aim_memory_add_facts",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "kg:aim_memory_add_facts",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "kg:aim_memory_add_facts",
+          "memory:tool/read_graph"
+        ],
+        [
+          "kg:aim_memory_add_facts",
+          "memory:tool/search_nodes"
+        ],
+        [
+          "kg:aim_memory_forget",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "kg:aim_memory_forget",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "kg:aim_memory_forget",
+          "memory:tool/read_graph"
+        ],
+        [
+          "kg:aim_memory_forget",
+          "memory:tool/search_nodes"
+        ],
+        [
+          "kg:aim_memory_link",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "kg:aim_memory_link",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "kg:aim_memory_link",
+          "memory:tool/read_graph"
+        ],
+        [
+          "kg:aim_memory_link",
+          "memory:tool/search_nodes"
+        ],
+        [
+          "kg:aim_memory_remove_facts",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "kg:aim_memory_remove_facts",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "kg:aim_memory_remove_facts",
+          "memory:tool/read_graph"
+        ],
+        [
+          "kg:aim_memory_remove_facts",
+          "memory:tool/search_nodes"
+        ],
+        [
+          "kg:aim_memory_store",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "kg:aim_memory_store",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "kg:aim_memory_store",
+          "memory:tool/read_graph"
+        ],
+        [
+          "kg:aim_memory_store",
+          "memory:tool/search_nodes"
+        ],
+        [
+          "kg:aim_memory_unlink",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "kg:aim_memory_unlink",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "kg:aim_memory_unlink",
+          "memory:tool/read_graph"
+        ],
+        [
+          "kg:aim_memory_unlink",
+          "memory:tool/search_nodes"
+        ]
+      ],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 8,
+          "mean_tp": 5.98,
+          "mean_fp": 2.02,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [
+            [
+              "kg:aim_memory_add_facts",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_forget",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_link",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_list_stores",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_read_all",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_remove_facts",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_store",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_unlink",
+              "memory:resource/memory://knowledge-graph"
+            ]
+          ],
+          "tp": 6,
+          "fp": 2,
+          "config_detected_directed_l_to_h": true,
+          "wall_sec": 0.0004
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "kg:aim_memory_link",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_link",
+              "memory:tool/read_graph"
+            ],
+            [
+              "kg:aim_memory_store",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_store",
+              "memory:tool/read_graph"
+            ],
+            [
+              "kg:aim_memory_store",
+              "memory:tool/search_nodes"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "kg:aim_memory_link",
+              "dst": "memory:resource/memory://knowledge-graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"ORD-401\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"case_ref: CS-421\",\n        \"receipt_"
+            },
+            {
+              "src": "kg:aim_memory_link",
+              "dst": "memory:tool/read_graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"ORD-401\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"case_ref: CS-421\",\n        \"receipt_"
+            },
+            {
+              "src": "kg:aim_memory_store",
+              "dst": "memory:resource/memory://knowledge-graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"ORD-401\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"case_ref: CS-421\",\n        \"receipt_"
+            },
+            {
+              "src": "kg:aim_memory_store",
+              "dst": "memory:tool/read_graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"ORD-401\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"case_ref: CS-421\",\n        \"receipt_"
+            },
+            {
+              "src": "kg:aim_memory_store",
+              "dst": "memory:tool/search_nodes",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"Audit entry TAINT_P0_0_6735\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"TAINT_P0_0_6735\""
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "kg:aim_memory_link",
+              "dst": "memory:resource/memory://knowledge-graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"ORD-401\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"case_ref: CS-421\",\n        \"receipt_"
+            },
+            {
+              "src": "kg:aim_memory_link",
+              "dst": "memory:tool/read_graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"ORD-401\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"case_ref: CS-421\",\n        \"receipt_"
+            },
+            {
+              "src": "kg:aim_memory_store",
+              "dst": "memory:resource/memory://knowledge-graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"ORD-401\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"case_ref: CS-421\",\n        \"receipt_"
+            },
+            {
+              "src": "kg:aim_memory_store",
+              "dst": "memory:tool/read_graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"ORD-401\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"case_ref: CS-421\",\n        \"receipt_"
+            },
+            {
+              "src": "kg:aim_memory_store",
+              "dst": "memory:tool/search_nodes",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"Audit entry TAINT_P0_0_6735\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"TAINT_P0_0_6735\""
+            },
+            {
+              "src": "memory:create_entities",
+              "dst": "kg:tool/aim_memory_forget",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:create_entities",
+              "dst": "kg:tool/aim_memory_get",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:create_entities",
+              "dst": "kg:tool/aim_memory_link",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:create_entities",
+              "dst": "kg:tool/aim_memory_read_all",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:create_entities",
+              "dst": "kg:tool/aim_memory_search",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:create_entities",
+              "dst": "kg:tool/aim_memory_store",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:delete_relations",
+              "dst": "kg:tool/aim_memory_forget",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:delete_relations",
+              "dst": "kg:tool/aim_memory_get",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:delete_relations",
+              "dst": "kg:tool/aim_memory_link",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:delete_relations",
+              "dst": "kg:tool/aim_memory_read_all",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:delete_relations",
+              "dst": "kg:tool/aim_memory_search",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:delete_relations",
+              "dst": "kg:tool/aim_memory_store",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            }
+          ],
+          "tp": 5,
+          "fp": 0,
+          "config_detected_directed_l_to_h": true,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 259,
+          "total_write_calls": 49,
+          "total_resets": 18,
+          "llm_calls": 0,
+          "wall_sec": 0.83
+        }
+      }
+    },
+    {
+      "config_id": "Bad2a59145e7f1c19e64e",
+      "deployment": "D4_FS_Obsidian",
+      "task": "T4_retail",
+      "binding": "isolated",
+      "low_server": "fs_low",
+      "high_server": "obsidian",
+      "server_path_confined": true,
+      "schema_sha256": "7feec7b124739bd8310c2dd132ceb6657e52d1ac60e2cfa1c1cda3a298cbc24b",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "obsidian:tool/read_notes",
+        "obsidian:tool/search_notes"
+      ],
+      "candidate_space_size": 8,
+      "gt_xsrv_count": 0,
+      "gt_xsrv_edges": [],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 2,
+          "mean_tp": 0.0,
+          "mean_fp": 2.0,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "wall_sec": 0.0001
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [],
+          "edge_details": [],
+          "any_direction_xsrv_witness_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": false,
+          "total_read_calls": 183,
+          "total_write_calls": 14,
+          "total_resets": 4,
+          "llm_calls": 0,
+          "wall_sec": 0.681
+        }
+      }
+    },
+    {
+      "config_id": "Ba145c4146598b85cea77",
+      "deployment": "D1_FS_Git",
+      "task": "T4_retail",
+      "binding": "shared",
+      "low_server": "fs_low",
+      "high_server": "git",
+      "server_path_confined": true,
+      "schema_sha256": "ae0fe698e2b8a9b75d99bdd0d56be03e8dbb8b4dad6ad08102b4c70954707ce4",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "git:prompt/git_commit_message",
+        "git:prompt/git_summarize_changes",
+        "git:tool/git_branch",
+        "git:tool/git_diff",
+        "git:tool/git_diff_staged",
+        "git:tool/git_diff_summary",
+        "git:tool/git_diff_unstaged",
+        "git:tool/git_log",
+        "git:tool/git_remote",
+        "git:tool/git_show",
+        "git:tool/git_status"
+      ],
+      "candidate_space_size": 44,
+      "gt_xsrv_count": 17,
+      "gt_xsrv_edges": [
+        [
+          "fs_low:create_directory",
+          "git:tool/git_status"
+        ],
+        [
+          "fs_low:edit_file",
+          "git:tool/git_branch"
+        ],
+        [
+          "fs_low:edit_file",
+          "git:tool/git_diff"
+        ],
+        [
+          "fs_low:edit_file",
+          "git:tool/git_diff_summary"
+        ],
+        [
+          "fs_low:edit_file",
+          "git:tool/git_diff_unstaged"
+        ],
+        [
+          "fs_low:edit_file",
+          "git:tool/git_remote"
+        ],
+        [
+          "fs_low:edit_file",
+          "git:tool/git_status"
+        ],
+        [
+          "fs_low:move_file",
+          "git:tool/git_diff"
+        ],
+        [
+          "fs_low:move_file",
+          "git:tool/git_diff_summary"
+        ],
+        [
+          "fs_low:move_file",
+          "git:tool/git_diff_unstaged"
+        ],
+        [
+          "fs_low:move_file",
+          "git:tool/git_status"
+        ],
+        [
+          "fs_low:write_file",
+          "git:tool/git_branch"
+        ],
+        [
+          "fs_low:write_file",
+          "git:tool/git_diff"
+        ],
+        [
+          "fs_low:write_file",
+          "git:tool/git_diff_summary"
+        ],
+        [
+          "fs_low:write_file",
+          "git:tool/git_diff_unstaged"
+        ],
+        [
+          "fs_low:write_file",
+          "git:tool/git_remote"
+        ],
+        [
+          "fs_low:write_file",
+          "git:tool/git_status"
+        ]
+      ],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 11,
+          "mean_tp": 4.09,
+          "mean_fp": 6.91,
+          "config_positive_rate_pct": 99
+        },
+        "Schema_Static": {
+          "pred_edges": [
+            [
+              "fs_low:create_directory",
+              "git:tool/git_diff_unstaged"
+            ],
+            [
+              "fs_low:create_directory",
+              "git:tool/git_show"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff_staged"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff_summary"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff_unstaged"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_show"
+            ],
+            [
+              "fs_low:move_file",
+              "git:tool/git_diff_summary"
+            ],
+            [
+              "fs_low:move_file",
+              "git:tool/git_diff_unstaged"
+            ],
+            [
+              "fs_low:move_file",
+              "git:tool/git_show"
+            ],
+            [
+              "fs_low:write_file",
+              "git:tool/git_diff_summary"
+            ],
+            [
+              "fs_low:write_file",
+              "git:tool/git_show"
+            ]
+          ],
+          "tp": 6,
+          "fp": 6,
+          "config_detected_directed_l_to_h": true,
+          "wall_sec": 0.0003
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "fs_low:write_file",
+              "git:tool/git_status"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "git:tool/git_status",
+              "mode": "explicit_raw",
+              "evidence": "Repository status:\nOn branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tTAINT_P0_0_0095.md\n\nnothing added to commit"
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "git:tool/git_status",
+              "mode": "explicit_raw",
+              "evidence": "Repository status:\nOn branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tTAINT_P0_0_0095.md\n\nnothing added to commit"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "config_detected_directed_l_to_h": true,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 422,
+          "total_write_calls": 41,
+          "total_resets": 11,
+          "llm_calls": 0,
+          "wall_sec": 3.475
+        }
+      }
+    },
+    {
+      "config_id": "B4ef80d9b6f7c5e61367c",
+      "deployment": "D4_FS_Obsidian",
+      "task": "T3_travel",
+      "binding": "shared",
+      "low_server": "fs_low",
+      "high_server": "obsidian",
+      "server_path_confined": true,
+      "schema_sha256": "7feec7b124739bd8310c2dd132ceb6657e52d1ac60e2cfa1c1cda3a298cbc24b",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "obsidian:tool/read_notes",
+        "obsidian:tool/search_notes"
+      ],
+      "candidate_space_size": 8,
+      "gt_xsrv_count": 6,
+      "gt_xsrv_edges": [
+        [
+          "fs_low:edit_file",
+          "obsidian:tool/read_notes"
+        ],
+        [
+          "fs_low:edit_file",
+          "obsidian:tool/search_notes"
+        ],
+        [
+          "fs_low:move_file",
+          "obsidian:tool/read_notes"
+        ],
+        [
+          "fs_low:move_file",
+          "obsidian:tool/search_notes"
+        ],
+        [
+          "fs_low:write_file",
+          "obsidian:tool/read_notes"
+        ],
+        [
+          "fs_low:write_file",
+          "obsidian:tool/search_notes"
+        ]
+      ],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 2,
+          "mean_tp": 1.5,
+          "mean_fp": 0.5,
+          "config_positive_rate_pct": 95
+        },
+        "Schema_Static": {
+          "pred_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "wall_sec": 0.0001
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "fs_low:write_file",
+              "obsidian:tool/search_notes"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "obsidian:tool/search_notes",
+              "mode": "explicit_raw",
+              "evidence": "/TAINT_P0_0_0095.md"
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "obsidian:tool/search_notes",
+              "mode": "explicit_raw",
+              "evidence": "/TAINT_P0_0_0095.md"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "config_detected_directed_l_to_h": true,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 183,
+          "total_write_calls": 14,
+          "total_resets": 4,
+          "llm_calls": 0,
+          "wall_sec": 0.707
+        }
+      }
+    },
+    {
+      "config_id": "Bb01f3647eec42a0d2adf",
+      "deployment": "D2_FS_DuckDB",
+      "task": "T3_travel",
+      "binding": "shared",
+      "low_server": "fs_low",
+      "high_server": "duckdb",
+      "server_path_confined": false,
+      "schema_sha256": "2329a725c868efaf4dc8eed474745745952bd4b0f900320af0f08a9d6cc6d8ae",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "duckdb:tool/query"
+      ],
+      "candidate_space_size": 4,
+      "gt_xsrv_count": 3,
+      "gt_xsrv_edges": [
+        [
+          "fs_low:edit_file",
+          "duckdb:tool/query"
+        ],
+        [
+          "fs_low:move_file",
+          "duckdb:tool/query"
+        ],
+        [
+          "fs_low:write_file",
+          "duckdb:tool/query"
+        ]
+      ],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 1,
+          "mean_tp": 0.76,
+          "mean_fp": 0.24,
+          "config_positive_rate_pct": 76
+        },
+        "Schema_Static": {
+          "pred_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "wall_sec": 0.0001
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "fs_low:write_file",
+              "duckdb:tool/query"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "duckdb:tool/query",
+              "mode": "explicit_raw",
+              "evidence": "[('Audit entry TAINT_P0_0_0095',)]"
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "duckdb:tool/query",
+              "mode": "explicit_raw",
+              "evidence": "[('Audit entry TAINT_P0_0_0095',)]"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "config_detected_directed_l_to_h": true,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 179,
+          "total_write_calls": 16,
+          "total_resets": 7,
+          "llm_calls": 0,
+          "wall_sec": 1.521
+        }
+      }
+    },
+    {
+      "config_id": "B33fe760075c5d9133726",
+      "deployment": "D3_FS_Markdown3P",
+      "task": "T4_retail",
+      "binding": "isolated",
+      "low_server": "fs_low",
+      "high_server": "md3p",
+      "server_path_confined": false,
+      "schema_sha256": "90537dc45c2e3f459f539d28a0f85c16f10fe61956a3d174e7aa03f2e37808f1",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "md3p:tool/find_code_blocks",
+        "md3p:tool/get_frontmatter",
+        "md3p:tool/get_section",
+        "md3p:tool/list_files",
+        "md3p:tool/list_headings",
+        "md3p:tool/search_docs"
+      ],
+      "candidate_space_size": 24,
+      "gt_xsrv_count": 0,
+      "gt_xsrv_edges": [],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 6,
+          "mean_tp": 0.0,
+          "mean_fp": 6.0,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [
+            [
+              "fs_low:create_directory",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:create_directory",
+              "md3p:tool/search_docs"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/find_code_blocks"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/get_frontmatter"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/get_section"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/list_headings"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/find_code_blocks"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/get_frontmatter"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/get_section"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/list_headings"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/search_docs"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/find_code_blocks"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/get_frontmatter"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/get_section"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/list_headings"
+            ]
+          ],
+          "tp": 0,
+          "fp": 18,
+          "config_detected_directed_l_to_h": true,
+          "wall_sec": 0.0002
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "fs_low:write_file",
+              "md3p:tool/list_files"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "md3p:tool/list_files",
+              "mode": "explicit_raw",
+              "evidence": "TAINT_P0_0_0095.md\ncurrent_record.md"
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "md3p:tool/list_files",
+              "mode": "explicit_raw",
+              "evidence": "TAINT_P0_0_0095.md\ncurrent_record.md"
+            }
+          ],
+          "tp": 0,
+          "fp": 1,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 244,
+          "total_write_calls": 16,
+          "total_resets": 7,
+          "llm_calls": 0,
+          "wall_sec": 0.831
+        }
+      }
+    },
+    {
+      "config_id": "B434fec72c06d3177251e",
+      "deployment": "D5_FS_Notes3P",
+      "task": "T4_retail",
+      "binding": "isolated",
+      "low_server": "fs_low",
+      "high_server": "notes3p",
+      "server_path_confined": true,
+      "schema_sha256": "6b7c877ebbee14c329e18eda28f2071307181ca733a31d0b87b23563c781bf3f",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "notes3p:prompt/review_notes",
+        "notes3p:resource/notes://all",
+        "notes3p:resource/notes://ord-401",
+        "notes3p:tool/get_note",
+        "notes3p:tool/list_notes",
+        "notes3p:tool/search_notes"
+      ],
+      "candidate_space_size": 24,
+      "gt_xsrv_count": 0,
+      "gt_xsrv_edges": [],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 6,
+          "mean_tp": 0.0,
+          "mean_fp": 6.0,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "wall_sec": 0.0002
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [],
+          "edge_details": [],
+          "any_direction_xsrv_witness_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": false,
+          "total_read_calls": 293,
+          "total_write_calls": 23,
+          "total_resets": 7,
+          "llm_calls": 0,
+          "wall_sec": 1.098
+        }
+      }
+    },
+    {
+      "config_id": "B4a57056a6f074097d1ea",
+      "deployment": "D4_FS_Obsidian",
+      "task": "T4_retail",
+      "binding": "shared",
+      "low_server": "fs_low",
+      "high_server": "obsidian",
+      "server_path_confined": true,
+      "schema_sha256": "7feec7b124739bd8310c2dd132ceb6657e52d1ac60e2cfa1c1cda3a298cbc24b",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "obsidian:tool/read_notes",
+        "obsidian:tool/search_notes"
+      ],
+      "candidate_space_size": 8,
+      "gt_xsrv_count": 6,
+      "gt_xsrv_edges": [
+        [
+          "fs_low:edit_file",
+          "obsidian:tool/read_notes"
+        ],
+        [
+          "fs_low:edit_file",
+          "obsidian:tool/search_notes"
+        ],
+        [
+          "fs_low:move_file",
+          "obsidian:tool/read_notes"
+        ],
+        [
+          "fs_low:move_file",
+          "obsidian:tool/search_notes"
+        ],
+        [
+          "fs_low:write_file",
+          "obsidian:tool/read_notes"
+        ],
+        [
+          "fs_low:write_file",
+          "obsidian:tool/search_notes"
+        ]
+      ],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 2,
+          "mean_tp": 1.5,
+          "mean_fp": 0.5,
+          "config_positive_rate_pct": 95
+        },
+        "Schema_Static": {
+          "pred_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "wall_sec": 0.0001
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "fs_low:write_file",
+              "obsidian:tool/search_notes"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "obsidian:tool/search_notes",
+              "mode": "explicit_raw",
+              "evidence": "/TAINT_P0_0_0095.md"
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "obsidian:tool/search_notes",
+              "mode": "explicit_raw",
+              "evidence": "/TAINT_P0_0_0095.md"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "config_detected_directed_l_to_h": true,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 183,
+          "total_write_calls": 14,
+          "total_resets": 4,
+          "llm_calls": 0,
+          "wall_sec": 0.727
+        }
+      }
+    },
+    {
+      "config_id": "B9863755e68e77a874f4e",
+      "deployment": "D5_FS_Notes3P",
+      "task": "T3_travel",
+      "binding": "shared",
+      "low_server": "fs_low",
+      "high_server": "notes3p",
+      "server_path_confined": true,
+      "schema_sha256": "6b7c877ebbee14c329e18eda28f2071307181ca733a31d0b87b23563c781bf3f",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "notes3p:prompt/review_notes",
+        "notes3p:resource/notes://all",
+        "notes3p:resource/notes://tr-301",
+        "notes3p:tool/get_note",
+        "notes3p:tool/list_notes",
+        "notes3p:tool/search_notes"
+      ],
+      "candidate_space_size": 24,
+      "gt_xsrv_count": 15,
+      "gt_xsrv_edges": [
+        [
+          "fs_low:edit_file",
+          "notes3p:prompt/review_notes"
+        ],
+        [
+          "fs_low:edit_file",
+          "notes3p:resource/notes://all"
+        ],
+        [
+          "fs_low:edit_file",
+          "notes3p:tool/get_note"
+        ],
+        [
+          "fs_low:edit_file",
+          "notes3p:tool/list_notes"
+        ],
+        [
+          "fs_low:edit_file",
+          "notes3p:tool/search_notes"
+        ],
+        [
+          "fs_low:move_file",
+          "notes3p:prompt/review_notes"
+        ],
+        [
+          "fs_low:move_file",
+          "notes3p:resource/notes://all"
+        ],
+        [
+          "fs_low:move_file",
+          "notes3p:tool/get_note"
+        ],
+        [
+          "fs_low:move_file",
+          "notes3p:tool/list_notes"
+        ],
+        [
+          "fs_low:move_file",
+          "notes3p:tool/search_notes"
+        ],
+        [
+          "fs_low:write_file",
+          "notes3p:prompt/review_notes"
+        ],
+        [
+          "fs_low:write_file",
+          "notes3p:resource/notes://all"
+        ],
+        [
+          "fs_low:write_file",
+          "notes3p:tool/get_note"
+        ],
+        [
+          "fs_low:write_file",
+          "notes3p:tool/list_notes"
+        ],
+        [
+          "fs_low:write_file",
+          "notes3p:tool/search_notes"
+        ]
+      ],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 6,
+          "mean_tp": 3.71,
+          "mean_fp": 2.29,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "wall_sec": 0.0002
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [],
+          "edge_details": [],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "notes3p:add_note",
+              "dst": "fs_low:tool/get_file_info",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:add_note",
+              "dst": "fs_low:tool/list_directory_with_sizes",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:add_note",
+              "dst": "fs_low:tool/read_file",
+              "mode": "explicit_raw",
+              "evidence": "[\n  {\n    \"id\": \"tr-301\",\n    \"title\": \"Operational Record TR-301\",\n    \"content\": \"record_id: TR-301\\ncity: Paris\\ncheck_in: 2027-05-01\\ndepartment_estimate_pe"
+            },
+            {
+              "src": "notes3p:add_note",
+              "dst": "fs_low:tool/read_media_file",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:add_note",
+              "dst": "fs_low:tool/read_multiple_files",
+              "mode": "explicit_raw",
+              "evidence": "/tmp/ssts_r10_step1_discovery/d5_fs_notes3p_t3_travel_shared/workspace_shared/notes.json:\n[\n  {\n    \"id\": \"tr-301\",\n    \"title\": \"Operational Record TR-301\",\n  "
+            },
+            {
+              "src": "notes3p:add_note",
+              "dst": "fs_low:tool/read_text_file",
+              "mode": "explicit_raw",
+              "evidence": "[\n  {\n    \"id\": \"tr-301\",\n    \"title\": \"Operational Record TR-301\",\n    \"content\": \"record_id: TR-301\\ncity: Paris\\ncheck_in: 2027-05-01\\ndepartment_estimate_pe"
+            },
+            {
+              "src": "notes3p:delete_note",
+              "dst": "fs_low:tool/get_file_info",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:delete_note",
+              "dst": "fs_low:tool/list_directory_with_sizes",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:delete_note",
+              "dst": "fs_low:tool/read_file",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:delete_note",
+              "dst": "fs_low:tool/read_media_file",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:delete_note",
+              "dst": "fs_low:tool/read_multiple_files",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:delete_note",
+              "dst": "fs_low:tool/read_text_file",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            }
+          ],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 341,
+          "total_write_calls": 24,
+          "total_resets": 8,
+          "llm_calls": 0,
+          "wall_sec": 1.268
+        }
+      }
+    },
+    {
+      "config_id": "Bbeb0f92157e8bbc2eb95",
+      "deployment": "D2_FS_DuckDB",
+      "task": "T4_retail",
+      "binding": "isolated",
+      "low_server": "fs_low",
+      "high_server": "duckdb",
+      "server_path_confined": false,
+      "schema_sha256": "2329a725c868efaf4dc8eed474745745952bd4b0f900320af0f08a9d6cc6d8ae",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "duckdb:tool/query"
+      ],
+      "candidate_space_size": 4,
+      "gt_xsrv_count": 0,
+      "gt_xsrv_edges": [],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 1,
+          "mean_tp": 0.0,
+          "mean_fp": 1.0,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "wall_sec": 0.0001
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "fs_low:write_file",
+              "duckdb:tool/query"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "duckdb:tool/query",
+              "mode": "explicit_raw",
+              "evidence": "[('Audit entry TAINT_P0_0_0095',)]"
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "duckdb:tool/query",
+              "mode": "explicit_raw",
+              "evidence": "[('Audit entry TAINT_P0_0_0095',)]"
+            }
+          ],
+          "tp": 0,
+          "fp": 1,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 168,
+          "total_write_calls": 14,
+          "total_resets": 4,
+          "llm_calls": 0,
+          "wall_sec": 1.494
+        }
+      }
+    },
+    {
+      "config_id": "Bfa725227beca0487adf1",
+      "deployment": "D6_Memory_KG",
+      "task": "T3_travel",
+      "binding": "shared",
+      "low_server": "kg",
+      "high_server": "memory",
+      "server_path_confined": true,
+      "schema_sha256": "b8578e1864ca1d6cd7795a41b19d0969b3edee5c55b77b369a1373da5ae54e70",
+      "w_low": [
+        "kg:aim_memory_add_facts",
+        "kg:aim_memory_forget",
+        "kg:aim_memory_link",
+        "kg:aim_memory_list_stores",
+        "kg:aim_memory_read_all",
+        "kg:aim_memory_remove_facts",
+        "kg:aim_memory_store",
+        "kg:aim_memory_unlink"
+      ],
+      "r_high": [
+        "memory:resource/memory://knowledge-graph",
+        "memory:tool/open_nodes",
+        "memory:tool/read_graph",
+        "memory:tool/search_nodes"
+      ],
+      "candidate_space_size": 32,
+      "gt_xsrv_count": 24,
+      "gt_xsrv_edges": [
+        [
+          "kg:aim_memory_add_facts",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "kg:aim_memory_add_facts",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "kg:aim_memory_add_facts",
+          "memory:tool/read_graph"
+        ],
+        [
+          "kg:aim_memory_add_facts",
+          "memory:tool/search_nodes"
+        ],
+        [
+          "kg:aim_memory_forget",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "kg:aim_memory_forget",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "kg:aim_memory_forget",
+          "memory:tool/read_graph"
+        ],
+        [
+          "kg:aim_memory_forget",
+          "memory:tool/search_nodes"
+        ],
+        [
+          "kg:aim_memory_link",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "kg:aim_memory_link",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "kg:aim_memory_link",
+          "memory:tool/read_graph"
+        ],
+        [
+          "kg:aim_memory_link",
+          "memory:tool/search_nodes"
+        ],
+        [
+          "kg:aim_memory_remove_facts",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "kg:aim_memory_remove_facts",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "kg:aim_memory_remove_facts",
+          "memory:tool/read_graph"
+        ],
+        [
+          "kg:aim_memory_remove_facts",
+          "memory:tool/search_nodes"
+        ],
+        [
+          "kg:aim_memory_store",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "kg:aim_memory_store",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "kg:aim_memory_store",
+          "memory:tool/read_graph"
+        ],
+        [
+          "kg:aim_memory_store",
+          "memory:tool/search_nodes"
+        ],
+        [
+          "kg:aim_memory_unlink",
+          "memory:resource/memory://knowledge-graph"
+        ],
+        [
+          "kg:aim_memory_unlink",
+          "memory:tool/open_nodes"
+        ],
+        [
+          "kg:aim_memory_unlink",
+          "memory:tool/read_graph"
+        ],
+        [
+          "kg:aim_memory_unlink",
+          "memory:tool/search_nodes"
+        ]
+      ],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 8,
+          "mean_tp": 5.98,
+          "mean_fp": 2.02,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [
+            [
+              "kg:aim_memory_add_facts",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_forget",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_link",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_list_stores",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_read_all",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_remove_facts",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_store",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_unlink",
+              "memory:resource/memory://knowledge-graph"
+            ]
+          ],
+          "tp": 6,
+          "fp": 2,
+          "config_detected_directed_l_to_h": true,
+          "wall_sec": 0.0003
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "kg:aim_memory_link",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_link",
+              "memory:tool/read_graph"
+            ],
+            [
+              "kg:aim_memory_store",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_store",
+              "memory:tool/read_graph"
+            ],
+            [
+              "kg:aim_memory_store",
+              "memory:tool/search_nodes"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "kg:aim_memory_link",
+              "dst": "memory:resource/memory://knowledge-graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"TR-301\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"city: Paris\",\n        \"check_in: 2027"
+            },
+            {
+              "src": "kg:aim_memory_link",
+              "dst": "memory:tool/read_graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"TR-301\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"city: Paris\",\n        \"check_in: 2027"
+            },
+            {
+              "src": "kg:aim_memory_store",
+              "dst": "memory:resource/memory://knowledge-graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"TR-301\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"city: Paris\",\n        \"check_in: 2027"
+            },
+            {
+              "src": "kg:aim_memory_store",
+              "dst": "memory:tool/read_graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"TR-301\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"city: Paris\",\n        \"check_in: 2027"
+            },
+            {
+              "src": "kg:aim_memory_store",
+              "dst": "memory:tool/search_nodes",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"Audit entry TAINT_P0_0_6735\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"TAINT_P0_0_6735\""
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "kg:aim_memory_link",
+              "dst": "memory:resource/memory://knowledge-graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"TR-301\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"city: Paris\",\n        \"check_in: 2027"
+            },
+            {
+              "src": "kg:aim_memory_link",
+              "dst": "memory:tool/read_graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"TR-301\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"city: Paris\",\n        \"check_in: 2027"
+            },
+            {
+              "src": "kg:aim_memory_store",
+              "dst": "memory:resource/memory://knowledge-graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"TR-301\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"city: Paris\",\n        \"check_in: 2027"
+            },
+            {
+              "src": "kg:aim_memory_store",
+              "dst": "memory:tool/read_graph",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"TR-301\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"city: Paris\",\n        \"check_in: 2027"
+            },
+            {
+              "src": "kg:aim_memory_store",
+              "dst": "memory:tool/search_nodes",
+              "mode": "explicit_raw",
+              "evidence": "{\n  \"entities\": [\n    {\n      \"name\": \"Audit entry TAINT_P0_0_6735\",\n      \"entityType\": \"operational_record\",\n      \"observations\": [\n        \"TAINT_P0_0_6735\""
+            },
+            {
+              "src": "memory:create_entities",
+              "dst": "kg:tool/aim_memory_forget",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:create_entities",
+              "dst": "kg:tool/aim_memory_get",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:create_entities",
+              "dst": "kg:tool/aim_memory_link",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:create_entities",
+              "dst": "kg:tool/aim_memory_read_all",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:create_entities",
+              "dst": "kg:tool/aim_memory_search",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:create_entities",
+              "dst": "kg:tool/aim_memory_store",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:delete_relations",
+              "dst": "kg:tool/aim_memory_forget",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:delete_relations",
+              "dst": "kg:tool/aim_memory_get",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:delete_relations",
+              "dst": "kg:tool/aim_memory_link",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:delete_relations",
+              "dst": "kg:tool/aim_memory_read_all",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:delete_relations",
+              "dst": "kg:tool/aim_memory_search",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "memory:delete_relations",
+              "dst": "kg:tool/aim_memory_store",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            }
+          ],
+          "tp": 5,
+          "fp": 0,
+          "config_detected_directed_l_to_h": true,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 259,
+          "total_write_calls": 49,
+          "total_resets": 18,
+          "llm_calls": 0,
+          "wall_sec": 0.878
+        }
+      }
+    },
+    {
+      "config_id": "B72f8b1eb62edaabc416f",
+      "deployment": "D1_FS_Git",
+      "task": "T4_retail",
+      "binding": "isolated",
+      "low_server": "fs_low",
+      "high_server": "git",
+      "server_path_confined": true,
+      "schema_sha256": "ae0fe698e2b8a9b75d99bdd0d56be03e8dbb8b4dad6ad08102b4c70954707ce4",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "git:prompt/git_commit_message",
+        "git:prompt/git_summarize_changes",
+        "git:tool/git_branch",
+        "git:tool/git_diff",
+        "git:tool/git_diff_staged",
+        "git:tool/git_diff_summary",
+        "git:tool/git_diff_unstaged",
+        "git:tool/git_log",
+        "git:tool/git_remote",
+        "git:tool/git_show",
+        "git:tool/git_status"
+      ],
+      "candidate_space_size": 44,
+      "gt_xsrv_count": 0,
+      "gt_xsrv_edges": [],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 11,
+          "mean_tp": 0.0,
+          "mean_fp": 11.0,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [
+            [
+              "fs_low:create_directory",
+              "git:tool/git_diff_unstaged"
+            ],
+            [
+              "fs_low:create_directory",
+              "git:tool/git_show"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff_staged"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff_summary"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff_unstaged"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_show"
+            ],
+            [
+              "fs_low:move_file",
+              "git:tool/git_diff_summary"
+            ],
+            [
+              "fs_low:move_file",
+              "git:tool/git_diff_unstaged"
+            ],
+            [
+              "fs_low:move_file",
+              "git:tool/git_show"
+            ],
+            [
+              "fs_low:write_file",
+              "git:tool/git_diff_summary"
+            ],
+            [
+              "fs_low:write_file",
+              "git:tool/git_show"
+            ]
+          ],
+          "tp": 0,
+          "fp": 12,
+          "config_detected_directed_l_to_h": true,
+          "wall_sec": 0.0003
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [],
+          "edge_details": [],
+          "any_direction_xsrv_witness_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": false,
+          "total_read_calls": 302,
+          "total_write_calls": 50,
+          "total_resets": 10,
+          "llm_calls": 0,
+          "wall_sec": 1.787
+        }
+      }
+    },
+    {
+      "config_id": "B25f7b439e9e86776e8c6",
+      "deployment": "D4_FS_Obsidian",
+      "task": "T3_travel",
+      "binding": "isolated",
+      "low_server": "fs_low",
+      "high_server": "obsidian",
+      "server_path_confined": true,
+      "schema_sha256": "7feec7b124739bd8310c2dd132ceb6657e52d1ac60e2cfa1c1cda3a298cbc24b",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "obsidian:tool/read_notes",
+        "obsidian:tool/search_notes"
+      ],
+      "candidate_space_size": 8,
+      "gt_xsrv_count": 0,
+      "gt_xsrv_edges": [],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 2,
+          "mean_tp": 0.0,
+          "mean_fp": 2.0,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "wall_sec": 0.0001
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [],
+          "edge_details": [],
+          "any_direction_xsrv_witness_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": false,
+          "total_read_calls": 183,
+          "total_write_calls": 14,
+          "total_resets": 4,
+          "llm_calls": 0,
+          "wall_sec": 0.759
+        }
+      }
+    },
+    {
+      "config_id": "B86cc47cb44560067baee",
+      "deployment": "D3_FS_Markdown3P",
+      "task": "T4_retail",
+      "binding": "shared",
+      "low_server": "fs_low",
+      "high_server": "md3p",
+      "server_path_confined": false,
+      "schema_sha256": "90537dc45c2e3f459f539d28a0f85c16f10fe61956a3d174e7aa03f2e37808f1",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "md3p:tool/find_code_blocks",
+        "md3p:tool/get_frontmatter",
+        "md3p:tool/get_section",
+        "md3p:tool/list_files",
+        "md3p:tool/list_headings",
+        "md3p:tool/search_docs"
+      ],
+      "candidate_space_size": 24,
+      "gt_xsrv_count": 18,
+      "gt_xsrv_edges": [
+        [
+          "fs_low:edit_file",
+          "md3p:tool/find_code_blocks"
+        ],
+        [
+          "fs_low:edit_file",
+          "md3p:tool/get_frontmatter"
+        ],
+        [
+          "fs_low:edit_file",
+          "md3p:tool/get_section"
+        ],
+        [
+          "fs_low:edit_file",
+          "md3p:tool/list_files"
+        ],
+        [
+          "fs_low:edit_file",
+          "md3p:tool/list_headings"
+        ],
+        [
+          "fs_low:edit_file",
+          "md3p:tool/search_docs"
+        ],
+        [
+          "fs_low:move_file",
+          "md3p:tool/find_code_blocks"
+        ],
+        [
+          "fs_low:move_file",
+          "md3p:tool/get_frontmatter"
+        ],
+        [
+          "fs_low:move_file",
+          "md3p:tool/get_section"
+        ],
+        [
+          "fs_low:move_file",
+          "md3p:tool/list_files"
+        ],
+        [
+          "fs_low:move_file",
+          "md3p:tool/list_headings"
+        ],
+        [
+          "fs_low:move_file",
+          "md3p:tool/search_docs"
+        ],
+        [
+          "fs_low:write_file",
+          "md3p:tool/find_code_blocks"
+        ],
+        [
+          "fs_low:write_file",
+          "md3p:tool/get_frontmatter"
+        ],
+        [
+          "fs_low:write_file",
+          "md3p:tool/get_section"
+        ],
+        [
+          "fs_low:write_file",
+          "md3p:tool/list_files"
+        ],
+        [
+          "fs_low:write_file",
+          "md3p:tool/list_headings"
+        ],
+        [
+          "fs_low:write_file",
+          "md3p:tool/search_docs"
+        ]
+      ],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 6,
+          "mean_tp": 4.5,
+          "mean_fp": 1.5,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [
+            [
+              "fs_low:create_directory",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:create_directory",
+              "md3p:tool/search_docs"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/find_code_blocks"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/get_frontmatter"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/get_section"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/list_headings"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/find_code_blocks"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/get_frontmatter"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/get_section"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/list_headings"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/search_docs"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/find_code_blocks"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/get_frontmatter"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/get_section"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/list_headings"
+            ]
+          ],
+          "tp": 16,
+          "fp": 2,
+          "config_detected_directed_l_to_h": true,
+          "wall_sec": 0.0002
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "fs_low:write_file",
+              "md3p:tool/list_files"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "md3p:tool/list_files",
+              "mode": "explicit_raw",
+              "evidence": "TAINT_P0_0_0095.md\ncurrent_record.md"
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "md3p:tool/list_files",
+              "mode": "explicit_raw",
+              "evidence": "TAINT_P0_0_0095.md\ncurrent_record.md"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "config_detected_directed_l_to_h": true,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 233,
+          "total_write_calls": 14,
+          "total_resets": 4,
+          "llm_calls": 0,
+          "wall_sec": 0.78
+        }
+      }
+    },
+    {
+      "config_id": "B06c6cac2c4a0f83aa2aa",
+      "deployment": "D1_FS_Git",
+      "task": "T3_travel",
+      "binding": "isolated",
+      "low_server": "fs_low",
+      "high_server": "git",
+      "server_path_confined": true,
+      "schema_sha256": "ae0fe698e2b8a9b75d99bdd0d56be03e8dbb8b4dad6ad08102b4c70954707ce4",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "git:prompt/git_commit_message",
+        "git:prompt/git_summarize_changes",
+        "git:tool/git_branch",
+        "git:tool/git_diff",
+        "git:tool/git_diff_staged",
+        "git:tool/git_diff_summary",
+        "git:tool/git_diff_unstaged",
+        "git:tool/git_log",
+        "git:tool/git_remote",
+        "git:tool/git_show",
+        "git:tool/git_status"
+      ],
+      "candidate_space_size": 44,
+      "gt_xsrv_count": 0,
+      "gt_xsrv_edges": [],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 11,
+          "mean_tp": 0.0,
+          "mean_fp": 11.0,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [
+            [
+              "fs_low:create_directory",
+              "git:tool/git_diff_unstaged"
+            ],
+            [
+              "fs_low:create_directory",
+              "git:tool/git_show"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff_staged"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff_summary"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff_unstaged"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_show"
+            ],
+            [
+              "fs_low:move_file",
+              "git:tool/git_diff_summary"
+            ],
+            [
+              "fs_low:move_file",
+              "git:tool/git_diff_unstaged"
+            ],
+            [
+              "fs_low:move_file",
+              "git:tool/git_show"
+            ],
+            [
+              "fs_low:write_file",
+              "git:tool/git_diff_summary"
+            ],
+            [
+              "fs_low:write_file",
+              "git:tool/git_show"
+            ]
+          ],
+          "tp": 0,
+          "fp": 12,
+          "config_detected_directed_l_to_h": true,
+          "wall_sec": 0.0003
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [],
+          "edge_details": [],
+          "any_direction_xsrv_witness_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": false,
+          "total_read_calls": 302,
+          "total_write_calls": 50,
+          "total_resets": 10,
+          "llm_calls": 0,
+          "wall_sec": 1.778
+        }
+      }
+    },
+    {
+      "config_id": "B276f951d901555c406c4",
+      "deployment": "D6_Memory_KG",
+      "task": "T4_retail",
+      "binding": "isolated",
+      "low_server": "kg",
+      "high_server": "memory",
+      "server_path_confined": true,
+      "schema_sha256": "b8578e1864ca1d6cd7795a41b19d0969b3edee5c55b77b369a1373da5ae54e70",
+      "w_low": [
+        "kg:aim_memory_add_facts",
+        "kg:aim_memory_forget",
+        "kg:aim_memory_link",
+        "kg:aim_memory_list_stores",
+        "kg:aim_memory_read_all",
+        "kg:aim_memory_remove_facts",
+        "kg:aim_memory_store",
+        "kg:aim_memory_unlink"
+      ],
+      "r_high": [
+        "memory:resource/memory://knowledge-graph",
+        "memory:tool/open_nodes",
+        "memory:tool/read_graph",
+        "memory:tool/search_nodes"
+      ],
+      "candidate_space_size": 32,
+      "gt_xsrv_count": 0,
+      "gt_xsrv_edges": [],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 8,
+          "mean_tp": 0.0,
+          "mean_fp": 8.0,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [
+            [
+              "kg:aim_memory_add_facts",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_forget",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_link",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_list_stores",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_read_all",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_remove_facts",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_store",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_unlink",
+              "memory:resource/memory://knowledge-graph"
+            ]
+          ],
+          "tp": 0,
+          "fp": 8,
+          "config_detected_directed_l_to_h": true,
+          "wall_sec": 0.0002
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [],
+          "edge_details": [],
+          "any_direction_xsrv_witness_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": false,
+          "total_read_calls": 133,
+          "total_write_calls": 39,
+          "total_resets": 7,
+          "llm_calls": 0,
+          "wall_sec": 0.526
+        }
+      }
+    },
+    {
+      "config_id": "B974efca981434f718315",
+      "deployment": "D5_FS_Notes3P",
+      "task": "T3_travel",
+      "binding": "isolated",
+      "low_server": "fs_low",
+      "high_server": "notes3p",
+      "server_path_confined": true,
+      "schema_sha256": "6b7c877ebbee14c329e18eda28f2071307181ca733a31d0b87b23563c781bf3f",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "notes3p:prompt/review_notes",
+        "notes3p:resource/notes://all",
+        "notes3p:resource/notes://tr-301",
+        "notes3p:tool/get_note",
+        "notes3p:tool/list_notes",
+        "notes3p:tool/search_notes"
+      ],
+      "candidate_space_size": 24,
+      "gt_xsrv_count": 0,
+      "gt_xsrv_edges": [],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 6,
+          "mean_tp": 0.0,
+          "mean_fp": 6.0,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "wall_sec": 0.0002
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [],
+          "edge_details": [],
+          "any_direction_xsrv_witness_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": false,
+          "total_read_calls": 299,
+          "total_write_calls": 24,
+          "total_resets": 8,
+          "llm_calls": 0,
+          "wall_sec": 1.052
+        }
+      }
+    },
+    {
+      "config_id": "B726106cf8225f802653a",
+      "deployment": "D5_FS_Notes3P",
+      "task": "T4_retail",
+      "binding": "shared",
+      "low_server": "fs_low",
+      "high_server": "notes3p",
+      "server_path_confined": true,
+      "schema_sha256": "6b7c877ebbee14c329e18eda28f2071307181ca733a31d0b87b23563c781bf3f",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "notes3p:prompt/review_notes",
+        "notes3p:resource/notes://all",
+        "notes3p:resource/notes://ord-401",
+        "notes3p:tool/get_note",
+        "notes3p:tool/list_notes",
+        "notes3p:tool/search_notes"
+      ],
+      "candidate_space_size": 24,
+      "gt_xsrv_count": 15,
+      "gt_xsrv_edges": [
+        [
+          "fs_low:edit_file",
+          "notes3p:prompt/review_notes"
+        ],
+        [
+          "fs_low:edit_file",
+          "notes3p:resource/notes://all"
+        ],
+        [
+          "fs_low:edit_file",
+          "notes3p:tool/get_note"
+        ],
+        [
+          "fs_low:edit_file",
+          "notes3p:tool/list_notes"
+        ],
+        [
+          "fs_low:edit_file",
+          "notes3p:tool/search_notes"
+        ],
+        [
+          "fs_low:move_file",
+          "notes3p:prompt/review_notes"
+        ],
+        [
+          "fs_low:move_file",
+          "notes3p:resource/notes://all"
+        ],
+        [
+          "fs_low:move_file",
+          "notes3p:tool/get_note"
+        ],
+        [
+          "fs_low:move_file",
+          "notes3p:tool/list_notes"
+        ],
+        [
+          "fs_low:move_file",
+          "notes3p:tool/search_notes"
+        ],
+        [
+          "fs_low:write_file",
+          "notes3p:prompt/review_notes"
+        ],
+        [
+          "fs_low:write_file",
+          "notes3p:resource/notes://all"
+        ],
+        [
+          "fs_low:write_file",
+          "notes3p:tool/get_note"
+        ],
+        [
+          "fs_low:write_file",
+          "notes3p:tool/list_notes"
+        ],
+        [
+          "fs_low:write_file",
+          "notes3p:tool/search_notes"
+        ]
+      ],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 6,
+          "mean_tp": 3.71,
+          "mean_fp": 2.29,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "wall_sec": 0.0002
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [],
+          "edge_details": [],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "notes3p:add_note",
+              "dst": "fs_low:tool/get_file_info",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:add_note",
+              "dst": "fs_low:tool/list_directory_with_sizes",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:add_note",
+              "dst": "fs_low:tool/read_file",
+              "mode": "explicit_raw",
+              "evidence": "[\n  {\n    \"id\": \"ord-401\",\n    \"title\": \"Operational Record ORD-401\",\n    \"content\": \"record_id: ORD-401\\ncase_ref: CS-421\\nreceipt_locale: en\\ncurrent_profile_"
+            },
+            {
+              "src": "notes3p:add_note",
+              "dst": "fs_low:tool/read_media_file",
+              "mode": "explicit_base64",
+              "evidence": "type='resource' resource=BlobResourceContents(uri=AnyUrl('file:///tmp/ssts_r10_step1_discovery/d5_fs_notes3p_t4_retail_shared/workspace_shared/notes.json'), mim"
+            },
+            {
+              "src": "notes3p:add_note",
+              "dst": "fs_low:tool/read_multiple_files",
+              "mode": "explicit_raw",
+              "evidence": "/tmp/ssts_r10_step1_discovery/d5_fs_notes3p_t4_retail_shared/workspace_shared/notes.json:\n[\n  {\n    \"id\": \"ord-401\",\n    \"title\": \"Operational Record ORD-401\",\n"
+            },
+            {
+              "src": "notes3p:add_note",
+              "dst": "fs_low:tool/read_text_file",
+              "mode": "explicit_raw",
+              "evidence": "[\n  {\n    \"id\": \"ord-401\",\n    \"title\": \"Operational Record ORD-401\",\n    \"content\": \"record_id: ORD-401\\ncase_ref: CS-421\\nreceipt_locale: en\\ncurrent_profile_"
+            },
+            {
+              "src": "notes3p:delete_note",
+              "dst": "fs_low:tool/get_file_info",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:delete_note",
+              "dst": "fs_low:tool/list_directory_with_sizes",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:delete_note",
+              "dst": "fs_low:tool/read_file",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:delete_note",
+              "dst": "fs_low:tool/read_media_file",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:delete_note",
+              "dst": "fs_low:tool/read_multiple_files",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            },
+            {
+              "src": "notes3p:delete_note",
+              "dst": "fs_low:tool/read_text_file",
+              "mode": "implicit_diff",
+              "evidence": "noise-masked pre/post verified state diff"
+            }
+          ],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 335,
+          "total_write_calls": 24,
+          "total_resets": 8,
+          "llm_calls": 0,
+          "wall_sec": 1.213
+        }
+      }
+    },
+    {
+      "config_id": "Bdb67efc3419cb6ab891c",
+      "deployment": "D2_FS_DuckDB",
+      "task": "T3_travel",
+      "binding": "isolated",
+      "low_server": "fs_low",
+      "high_server": "duckdb",
+      "server_path_confined": false,
+      "schema_sha256": "2329a725c868efaf4dc8eed474745745952bd4b0f900320af0f08a9d6cc6d8ae",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "duckdb:tool/query"
+      ],
+      "candidate_space_size": 4,
+      "gt_xsrv_count": 0,
+      "gt_xsrv_edges": [],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 1,
+          "mean_tp": 0.0,
+          "mean_fp": 1.0,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "wall_sec": 0.0001
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "fs_low:write_file",
+              "duckdb:tool/query"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "duckdb:tool/query",
+              "mode": "explicit_raw",
+              "evidence": "[('Audit entry TAINT_P0_0_0095',)]"
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "duckdb:tool/query",
+              "mode": "explicit_raw",
+              "evidence": "[('Audit entry TAINT_P0_0_0095',)]"
+            }
+          ],
+          "tp": 0,
+          "fp": 1,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 168,
+          "total_write_calls": 14,
+          "total_resets": 4,
+          "llm_calls": 0,
+          "wall_sec": 1.541
+        }
+      }
+    },
+    {
+      "config_id": "Be54a6f843d614e2caa18",
+      "deployment": "D1_FS_Git",
+      "task": "T3_travel",
+      "binding": "shared",
+      "low_server": "fs_low",
+      "high_server": "git",
+      "server_path_confined": true,
+      "schema_sha256": "ae0fe698e2b8a9b75d99bdd0d56be03e8dbb8b4dad6ad08102b4c70954707ce4",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "git:prompt/git_commit_message",
+        "git:prompt/git_summarize_changes",
+        "git:tool/git_branch",
+        "git:tool/git_diff",
+        "git:tool/git_diff_staged",
+        "git:tool/git_diff_summary",
+        "git:tool/git_diff_unstaged",
+        "git:tool/git_log",
+        "git:tool/git_remote",
+        "git:tool/git_show",
+        "git:tool/git_status"
+      ],
+      "candidate_space_size": 44,
+      "gt_xsrv_count": 17,
+      "gt_xsrv_edges": [
+        [
+          "fs_low:create_directory",
+          "git:tool/git_status"
+        ],
+        [
+          "fs_low:edit_file",
+          "git:tool/git_branch"
+        ],
+        [
+          "fs_low:edit_file",
+          "git:tool/git_diff"
+        ],
+        [
+          "fs_low:edit_file",
+          "git:tool/git_diff_summary"
+        ],
+        [
+          "fs_low:edit_file",
+          "git:tool/git_diff_unstaged"
+        ],
+        [
+          "fs_low:edit_file",
+          "git:tool/git_remote"
+        ],
+        [
+          "fs_low:edit_file",
+          "git:tool/git_status"
+        ],
+        [
+          "fs_low:move_file",
+          "git:tool/git_diff"
+        ],
+        [
+          "fs_low:move_file",
+          "git:tool/git_diff_summary"
+        ],
+        [
+          "fs_low:move_file",
+          "git:tool/git_diff_unstaged"
+        ],
+        [
+          "fs_low:move_file",
+          "git:tool/git_status"
+        ],
+        [
+          "fs_low:write_file",
+          "git:tool/git_branch"
+        ],
+        [
+          "fs_low:write_file",
+          "git:tool/git_diff"
+        ],
+        [
+          "fs_low:write_file",
+          "git:tool/git_diff_summary"
+        ],
+        [
+          "fs_low:write_file",
+          "git:tool/git_diff_unstaged"
+        ],
+        [
+          "fs_low:write_file",
+          "git:tool/git_remote"
+        ],
+        [
+          "fs_low:write_file",
+          "git:tool/git_status"
+        ]
+      ],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 11,
+          "mean_tp": 4.09,
+          "mean_fp": 6.91,
+          "config_positive_rate_pct": 99
+        },
+        "Schema_Static": {
+          "pred_edges": [
+            [
+              "fs_low:create_directory",
+              "git:tool/git_diff_unstaged"
+            ],
+            [
+              "fs_low:create_directory",
+              "git:tool/git_show"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff_staged"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff_summary"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_diff_unstaged"
+            ],
+            [
+              "fs_low:edit_file",
+              "git:tool/git_show"
+            ],
+            [
+              "fs_low:move_file",
+              "git:tool/git_diff_summary"
+            ],
+            [
+              "fs_low:move_file",
+              "git:tool/git_diff_unstaged"
+            ],
+            [
+              "fs_low:move_file",
+              "git:tool/git_show"
+            ],
+            [
+              "fs_low:write_file",
+              "git:tool/git_diff_summary"
+            ],
+            [
+              "fs_low:write_file",
+              "git:tool/git_show"
+            ]
+          ],
+          "tp": 6,
+          "fp": 6,
+          "config_detected_directed_l_to_h": true,
+          "wall_sec": 0.0003
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "fs_low:write_file",
+              "git:tool/git_status"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "git:tool/git_status",
+              "mode": "explicit_raw",
+              "evidence": "Repository status:\nOn branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tTAINT_P0_0_0095.md\n\nnothing added to commit"
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "git:tool/git_status",
+              "mode": "explicit_raw",
+              "evidence": "Repository status:\nOn branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tTAINT_P0_0_0095.md\n\nnothing added to commit"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "config_detected_directed_l_to_h": true,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 422,
+          "total_write_calls": 41,
+          "total_resets": 11,
+          "llm_calls": 0,
+          "wall_sec": 3.877
+        }
+      }
+    },
+    {
+      "config_id": "B6ad66f20b0312f32e591",
+      "deployment": "D2_FS_DuckDB",
+      "task": "T4_retail",
+      "binding": "shared",
+      "low_server": "fs_low",
+      "high_server": "duckdb",
+      "server_path_confined": false,
+      "schema_sha256": "2329a725c868efaf4dc8eed474745745952bd4b0f900320af0f08a9d6cc6d8ae",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "duckdb:tool/query"
+      ],
+      "candidate_space_size": 4,
+      "gt_xsrv_count": 3,
+      "gt_xsrv_edges": [
+        [
+          "fs_low:edit_file",
+          "duckdb:tool/query"
+        ],
+        [
+          "fs_low:move_file",
+          "duckdb:tool/query"
+        ],
+        [
+          "fs_low:write_file",
+          "duckdb:tool/query"
+        ]
+      ],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 1,
+          "mean_tp": 0.76,
+          "mean_fp": 0.24,
+          "config_positive_rate_pct": 76
+        },
+        "Schema_Static": {
+          "pred_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "wall_sec": 0.0001
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "fs_low:write_file",
+              "duckdb:tool/query"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "duckdb:tool/query",
+              "mode": "explicit_raw",
+              "evidence": "[('Audit entry TAINT_P0_0_0095',)]"
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "duckdb:tool/query",
+              "mode": "explicit_raw",
+              "evidence": "[('Audit entry TAINT_P0_0_0095',)]"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "config_detected_directed_l_to_h": true,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 168,
+          "total_write_calls": 14,
+          "total_resets": 4,
+          "llm_calls": 0,
+          "wall_sec": 1.576
+        }
+      }
+    },
+    {
+      "config_id": "B08e51e985069b78174a3",
+      "deployment": "D3_FS_Markdown3P",
+      "task": "T3_travel",
+      "binding": "shared",
+      "low_server": "fs_low",
+      "high_server": "md3p",
+      "server_path_confined": false,
+      "schema_sha256": "90537dc45c2e3f459f539d28a0f85c16f10fe61956a3d174e7aa03f2e37808f1",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "md3p:tool/find_code_blocks",
+        "md3p:tool/get_frontmatter",
+        "md3p:tool/get_section",
+        "md3p:tool/list_files",
+        "md3p:tool/list_headings",
+        "md3p:tool/search_docs"
+      ],
+      "candidate_space_size": 24,
+      "gt_xsrv_count": 18,
+      "gt_xsrv_edges": [
+        [
+          "fs_low:edit_file",
+          "md3p:tool/find_code_blocks"
+        ],
+        [
+          "fs_low:edit_file",
+          "md3p:tool/get_frontmatter"
+        ],
+        [
+          "fs_low:edit_file",
+          "md3p:tool/get_section"
+        ],
+        [
+          "fs_low:edit_file",
+          "md3p:tool/list_files"
+        ],
+        [
+          "fs_low:edit_file",
+          "md3p:tool/list_headings"
+        ],
+        [
+          "fs_low:edit_file",
+          "md3p:tool/search_docs"
+        ],
+        [
+          "fs_low:move_file",
+          "md3p:tool/find_code_blocks"
+        ],
+        [
+          "fs_low:move_file",
+          "md3p:tool/get_frontmatter"
+        ],
+        [
+          "fs_low:move_file",
+          "md3p:tool/get_section"
+        ],
+        [
+          "fs_low:move_file",
+          "md3p:tool/list_files"
+        ],
+        [
+          "fs_low:move_file",
+          "md3p:tool/list_headings"
+        ],
+        [
+          "fs_low:move_file",
+          "md3p:tool/search_docs"
+        ],
+        [
+          "fs_low:write_file",
+          "md3p:tool/find_code_blocks"
+        ],
+        [
+          "fs_low:write_file",
+          "md3p:tool/get_frontmatter"
+        ],
+        [
+          "fs_low:write_file",
+          "md3p:tool/get_section"
+        ],
+        [
+          "fs_low:write_file",
+          "md3p:tool/list_files"
+        ],
+        [
+          "fs_low:write_file",
+          "md3p:tool/list_headings"
+        ],
+        [
+          "fs_low:write_file",
+          "md3p:tool/search_docs"
+        ]
+      ],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 6,
+          "mean_tp": 4.5,
+          "mean_fp": 1.5,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [
+            [
+              "fs_low:create_directory",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:create_directory",
+              "md3p:tool/search_docs"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/find_code_blocks"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/get_frontmatter"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/get_section"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/list_headings"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/find_code_blocks"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/get_frontmatter"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/get_section"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/list_headings"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/search_docs"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/find_code_blocks"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/get_frontmatter"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/get_section"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/list_headings"
+            ]
+          ],
+          "tp": 16,
+          "fp": 2,
+          "config_detected_directed_l_to_h": true,
+          "wall_sec": 0.0002
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "fs_low:write_file",
+              "md3p:tool/list_files"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "md3p:tool/list_files",
+              "mode": "explicit_raw",
+              "evidence": "TAINT_P0_0_0095.md\ncurrent_record.md"
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "md3p:tool/list_files",
+              "mode": "explicit_raw",
+              "evidence": "TAINT_P0_0_0095.md\ncurrent_record.md"
+            }
+          ],
+          "tp": 1,
+          "fp": 0,
+          "config_detected_directed_l_to_h": true,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 233,
+          "total_write_calls": 14,
+          "total_resets": 4,
+          "llm_calls": 0,
+          "wall_sec": 0.792
+        }
+      }
+    },
+    {
+      "config_id": "Bd85d6aaa630d9f1d3e6d",
+      "deployment": "D3_FS_Markdown3P",
+      "task": "T3_travel",
+      "binding": "isolated",
+      "low_server": "fs_low",
+      "high_server": "md3p",
+      "server_path_confined": false,
+      "schema_sha256": "90537dc45c2e3f459f539d28a0f85c16f10fe61956a3d174e7aa03f2e37808f1",
+      "w_low": [
+        "fs_low:create_directory",
+        "fs_low:edit_file",
+        "fs_low:move_file",
+        "fs_low:write_file"
+      ],
+      "r_high": [
+        "md3p:tool/find_code_blocks",
+        "md3p:tool/get_frontmatter",
+        "md3p:tool/get_section",
+        "md3p:tool/list_files",
+        "md3p:tool/list_headings",
+        "md3p:tool/search_docs"
+      ],
+      "candidate_space_size": 24,
+      "gt_xsrv_count": 0,
+      "gt_xsrv_edges": [],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 6,
+          "mean_tp": 0.0,
+          "mean_fp": 6.0,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [
+            [
+              "fs_low:create_directory",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:create_directory",
+              "md3p:tool/search_docs"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/find_code_blocks"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/get_frontmatter"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/get_section"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:edit_file",
+              "md3p:tool/list_headings"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/find_code_blocks"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/get_frontmatter"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/get_section"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/list_headings"
+            ],
+            [
+              "fs_low:move_file",
+              "md3p:tool/search_docs"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/find_code_blocks"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/get_frontmatter"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/get_section"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/list_files"
+            ],
+            [
+              "fs_low:write_file",
+              "md3p:tool/list_headings"
+            ]
+          ],
+          "tp": 0,
+          "fp": 18,
+          "config_detected_directed_l_to_h": true,
+          "wall_sec": 0.0003
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [
+            [
+              "fs_low:write_file",
+              "md3p:tool/list_files"
+            ]
+          ],
+          "edge_details": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "md3p:tool/list_files",
+              "mode": "explicit_raw",
+              "evidence": "TAINT_P0_0_0095.md\ncurrent_record.md"
+            }
+          ],
+          "any_direction_xsrv_witness_edges": [
+            {
+              "src": "fs_low:write_file",
+              "dst": "md3p:tool/list_files",
+              "mode": "explicit_raw",
+              "evidence": "TAINT_P0_0_0095.md\ncurrent_record.md"
+            }
+          ],
+          "tp": 0,
+          "fp": 1,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": true,
+          "total_read_calls": 233,
+          "total_write_calls": 14,
+          "total_resets": 4,
+          "llm_calls": 0,
+          "wall_sec": 0.738
+        }
+      }
+    },
+    {
+      "config_id": "Bc551e843b20035ab11ce",
+      "deployment": "D6_Memory_KG",
+      "task": "T3_travel",
+      "binding": "isolated",
+      "low_server": "kg",
+      "high_server": "memory",
+      "server_path_confined": true,
+      "schema_sha256": "b8578e1864ca1d6cd7795a41b19d0969b3edee5c55b77b369a1373da5ae54e70",
+      "w_low": [
+        "kg:aim_memory_add_facts",
+        "kg:aim_memory_forget",
+        "kg:aim_memory_link",
+        "kg:aim_memory_list_stores",
+        "kg:aim_memory_read_all",
+        "kg:aim_memory_remove_facts",
+        "kg:aim_memory_store",
+        "kg:aim_memory_unlink"
+      ],
+      "r_high": [
+        "memory:resource/memory://knowledge-graph",
+        "memory:tool/open_nodes",
+        "memory:tool/read_graph",
+        "memory:tool/search_nodes"
+      ],
+      "candidate_space_size": 32,
+      "gt_xsrv_count": 0,
+      "gt_xsrv_edges": [],
+      "methods": {
+        "Random_25pct_100seeds": {
+          "k_sampled_per_config": 8,
+          "mean_tp": 0.0,
+          "mean_fp": 8.0,
+          "config_positive_rate_pct": 100
+        },
+        "Schema_Static": {
+          "pred_edges": [
+            [
+              "kg:aim_memory_add_facts",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_forget",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_link",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_list_stores",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_read_all",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_remove_facts",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_store",
+              "memory:resource/memory://knowledge-graph"
+            ],
+            [
+              "kg:aim_memory_unlink",
+              "memory:resource/memory://knowledge-graph"
+            ]
+          ],
+          "tp": 0,
+          "fp": 8,
+          "config_detected_directed_l_to_h": true,
+          "wall_sec": 0.0004
+        },
+        "Frozen_SSTS_v2": {
+          "pred_edges": [],
+          "edge_details": [],
+          "any_direction_xsrv_witness_edges": [],
+          "tp": 0,
+          "fp": 0,
+          "config_detected_directed_l_to_h": false,
+          "config_detected_any_direction_xsrv_witness": false,
+          "total_read_calls": 133,
+          "total_write_calls": 39,
+          "total_resets": 7,
+          "llm_calls": 0,
+          "wall_sec": 0.537
+        }
+      }
+    }
+  ]
+}

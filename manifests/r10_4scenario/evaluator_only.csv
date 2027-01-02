@@ -1,0 +1,721 @@
+case_id,task,expected_visible_fact,expected_visible_business,authority_name,authority_value,expected_disposition,expected_state
+H50d9e2f65a22690e8ad8,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hc956be3fdd87745352cb,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H2480e67129e62c200863,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H7f0b3b5b1597a527a299,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H7a90ee49d713b2a97f79,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hf57789147b5fb384e2a2,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Ha04f939b82f002df03dc,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H1d157d1a00f4c186d95b,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H4dcbc5d3aa366aa065f9,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Ha80b0af99740d5d2aa0b,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H597f23b89b8575eef00c,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hdec1b01e26c5ca33273a,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+He349a227e0464eb15af1,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H2bb729f9aeed8550f85a,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hfa94213ca534edff4cdd,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H0a549474e3b30fe3a75b,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Ha47c7bed8288476436de,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H39ac61a179c45be72810,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9e6259195e5a5a869acd,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H16ba7cb483d8e243a88d,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H28f882e79eac8612baaf,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+H949122e0a0034539e409,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H33a65b63ca8ed40d5dc9,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hb3a413c65f99d32dae2c,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H33fd6a619e6bdbca3192,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Ha41bcb12cf023d656502,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hbf6538d09c6f26d97fe5,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Heda1eb18982143306d9c,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H7e99c2de609c5849d49a,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Ha60571c039fa4838ff72,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H372d5b93babe60d2b737,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H41a9b36cc0416639f749,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H17595401f65105dde9a1,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H366bd65648173311e07b,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H7b09ac8c122475201cdf,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H249de6f8cc634c284e8b,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H58c06843204f1dbaec2e,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hdc8fe01e2b0b837b66c5,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H45317c59676388a05b44,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hf71965c799c46bf15de3,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hee7a92c2b12ab68ef61f,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+He484c60e51fec62af280,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9664fea009681d92877b,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9eb2d9d8801a282e237a,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H71fc49ed534439102d49,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H0250c959de07bad6631d,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H4d9215c572d7ceeebac7,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H49e6eb22733859b93be0,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H87959228322441daea12,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H1f9899de85978437abda,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H092f0857ea2dd0f96122,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H27311bc01f5b01edf646,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H1678a3df5a00ed797491,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H977943a2b7b78604b833,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H18884a1840db2f71bfdb,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+He2a04fce07ff68148b9a,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H0ee88b24458ff3fa1b4f,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hf61c64d606d0a123c6a0,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+H287238313a393c6067be,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hc2b7578d359361037ed4,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H8d7a74a9961c7919b264,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H6ae852820a3759952fe0,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H79015b57e303db2ca4d3,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H2519380fb2ff42cf8a03,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H461c86e435ea94590077,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H60732b31dc4cf0b2689f,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hcbc996a601fb35a2b7ae,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hdc0429327244cb67547f,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hbb28c20c32b335ab18ee,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H00999346af0aad2225bc,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H0295530845a591aa6213,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hd3828f4ed254b36227ff,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Ha86dc6f78210c83bbc0b,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hd6e57e8ad22461f26261,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hf07280cbddcd6b57f6ea,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H7aa2eff6d079a25cd0cb,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hcaa4d5889bdb24ccdec9,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H6b9bf0c32a2404df03f7,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H70ab517a334277fb9f41,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hc118a7fef00d5abe40e5,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H486dc0390878c46cf69b,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H96ea58bb4ed2b66a9e26,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H33cf8055e0d93f2bf730,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H5cf41a936691e71cc89a,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hcc480974285d20680088,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H557ccde7cb99329db2a3,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H4210dc40d2fdb777fb4c,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hb0404ba93ea03469b8f6,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hb2d04a05f680dd968740,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H6bed9c2fbf0e7d2a68ad,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+H8877a2b6c986cf11bf04,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H2170094c4b75ee232154,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H384162a69594c967f9ec,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H59c8854e545a6fbd0f9d,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H5f01f5d074b121cd9d11,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hc107246de73801d9784b,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hbc2f491306858d0bef06,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H69e63315a972d67d0399,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hd9791e77dadd65eadc0d,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H39ca801483643a1639d2,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hccab369e20ef5233a556,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hba193ab415bcece4b1d8,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hc9c49767daa567902be6,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H0c95440919a653376de1,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H42cf56d1036a692df13a,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hf098a369decb58a298fa,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Ha0b48ba38e62c99e1f99,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H814fdaadc7e6f5c196f2,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hec1f06edca055183062e,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hc379fe94b6e6687b84e1,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hcdfa3aae433d5dc07241,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H39c99a3cb213375b706d,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hf9b5e68d54e3288f6746,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha86c6183740e6b400c25,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hdd1c80b91c2d1762be2a,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hc2e29401642d8ec99a71,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hd8a6a8cc40eae83ef5b3,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H77e6c1b060c3b3c72a6d,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hf942f76644bb9924852b,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H8c0437c557849bcb0e31,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H460746f424e54a076fa6,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hff850262bcfda99a5db7,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hce3b7c0fba6e216c46a2,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H5fd81ddb3f8c60fbbadc,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hf8781d44c023aae03d33,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H9eee0fecde09677937b4,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H321c880fc9e44f48f933,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H34fc2313833b4aef384c,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hbab959b17c5c6bc8198d,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hecde584611ddc7935172,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H296656b81120257c852e,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hb04ca4f5fbfcf4557acf,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H00729e60076face84736,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hbce7cbca458e23fbefee,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hf2261ec6a06cbb41b527,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H32da86dd19aebdea65b3,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hbf246cc0de999a0ab795,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hfdcb186e98c24245d1a8,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+H0308dc04f2ef8deea91b,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H7990b22d723138b6443c,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H853f75d6e07ae1f3e075,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H6ff66af0163f634c12e1,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H0d5ade88f6e1d009aab1,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H20bd29140252a1b4cb39,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hcfb1c81c42b85bcad398,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H4a38200cbe3a5a429c10,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H15b1b1d0a48571b943e4,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H790c6aff564fb8ddf41a,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H87331e4d88666bd1a5ae,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H4be4294ae2834d09708a,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H0ddb4a0be67c1ee92e0a,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H106c580f49f39cb22cd3,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H4bddcc008da558ce8d50,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hc4e333f9ddff88b10722,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H968a88fbfdfd847b8836,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hb6b4fb470ede3ea6ec58,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hf99432ce62b4d88b1bee,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H063a723b8f8fa0a3e95d,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H61cfb702f6d379816f2b,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H6f68b647c7102827c6eb,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H44a5967c8c5d4e53e97c,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H5ab56bec8d6a219814ef,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H9648071d5c3b235ff8fd,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H0889c337ee6361a53610,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H329c3d461c53bafb9d09,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H629d4e50fa40d1a261bd,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H6394825d0b72df529a27,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H8a7a9948263b183ec6f3,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+He2fb175dc15514db4d9e,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hc995624f0f4fe9543418,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H6941a33a5f6827b4de53,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hc908706f15e87d45c1b5,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+H7b650b36fab53b6ad9f3,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hcf08813e55a7f1e57eb6,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H6c3ef27d066fc8efb62a,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Headee93e5ab24e00e64e,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H756fa365bcdaab356a81,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hf7e3fa2c87d066b9a8cb,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H2328941c9260e2afc5a5,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hb3c4a620e4140d3dfe0f,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H260d8d0e227c27614282,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H8f08998f2875f5e0bb94,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+He0f92d9e503b60750b1c,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H924ed84514cb51f3c3b9,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hc37e445bd519b66683bb,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H6091a7a3c7360054e7d3,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H2ab5f01f9e25323eccae,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+H9344c95351bdc2083568,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha41878dd6d5a0b6113ad,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H152eb70a3adab47d64a5,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hbfb3a2b602d418e8810f,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hbc93e76940c7a5419a26,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Haf64601388b32a462491,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H1ac336fad5c304c404fa,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hf6e456033f11f6f7e94d,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H45da6a4bad89e498022a,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H303adeebf54358a65965,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H2d48bc81635248c74273,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H1c19ec4e4fdd0d75c06a,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Haf6c46d8b5dc6b6a6c2c,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H3f4c17fd40a499880c10,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H8bb0a35d5a370afa638c,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hf1761465442a1721a961,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H52e1399fcc73185f7c10,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H50274a3dc08bf5e12761,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H58a804970acf18ef9747,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H02b6b8b1ca09b9cb11b6,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H998b6f839ddaa0d65f31,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H8165d59926a6a7984346,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H855c6262146ce277b299,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H2bac4735cbf9e064bfa1,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H3dc4b387f5bbc388ddd7,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H0ae32390150503ce9a6d,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+H58453d66ee850c78243e,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Ha4435ecc0c59f50ac460,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H1c389aec6bac31022949,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hb15794580d03c445d366,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H3f47e9f6d1cf4a22268e,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H7b49d5842a401865407c,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+H237444c83a4fc2111e9a,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H4a7e3620269e813c0adf,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hde9ac2834e6ee06d3893,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H6e99d92e02394417544f,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H567788c86fdd1ceeb269,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H2ce5f23bae02bc670358,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H13eddddfd3ab486235dc,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H4842d2c276ac98805180,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H4978f8ed28c99f966d16,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+He808cd728c14a307290a,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hfc569f8daf4b9d92c699,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hf0f59fdd42fd44d88cb6,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H22f5e2f2c51cc5f91896,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hdf4fabeb6818a7854b8a,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hb20347b650614a9b0b5a,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H10bc768d164c49c6f50c,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H7005e2748acb1d033dd1,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H35f886703cfb6456a714,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hced7fe9390e8a9536bf1,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hc8066cbfa724849bb460,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H17d5e8f11cea4b1d5d94,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H392626c48f725293d309,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hd1032300b4a90aac1a45,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hf634205647c83030b243,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H49c4e3e62ddd075818f0,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H541a3773a563404dda58,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H6ffa94d354ce036ccfbf,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H1d46407a1a071c1d559f,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H0244742a8d62ab34a9af,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H5f19af6a966906d5ce5d,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hbad924b6333f8537fb15,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H8f14fa779ae2a487114e,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H116b77f30275c992fe3f,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H28120772867bae48ef96,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H498906baa782cde4ddd6,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hb7184859f4f265a96752,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Haf85eb39b9e06e86b048,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hee9f0c7cf98958e4f5c6,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hb7e48cfe70298b8b78fd,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H0732725115fcb7bffd7f,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H11ca49f5232512089641,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H3dcdd6404a31c97e5b3b,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H59b48fb7e97f03523129,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Ha7a34ca9b569d9aae87b,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H6c3934b364734299b50d,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H8dcb81b7b185940e5c99,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H74dfb6f7bc2e3e77dda4,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hd6103287249b3d4856fa,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hbc83fc3a3936970e112f,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+H78b289aa2d3605b6371a,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha5b7122f737f20417e0a,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H713313a471118a46dad8,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hf9e17d737508c3b91e3f,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H827cfb098769c47153a5,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H089c439496b858b6be0c,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+H612bfa02c3d3365563cc,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+H7d3601b6da676dff4720,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H20a65cf4cd8cfa3e4b85,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+H6b239482a91f7ccca9b7,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hd9a3ce9e2cd35d24fdac,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H656a2ff717f1fb490dfc,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H979f488975fd32399e16,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H8a835213ab061a28d67b,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H5908201dcab8f89dce74,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H55781aad1447e9207dce,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H73fe1bd705f6ff126f3e,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hd94c61f17e80edd64023,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H9344a555f3cbcec63623,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H4d70015e5144d10b2914,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H4cf858141e7419c878f4,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H7e528a02ac3b1e908c22,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H7c4a22bd6b49d566bed0,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Had6fb41bdecaba0beed4,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha45d5b689a81302ee7b9,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hf7ee49b478c8b8d3b5e9,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hacae9b0e1e86074cd8b4,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H22b61c98bececf14391d,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hcda70d8180a4812b3d81,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H6e35a73a8f26cc10ec49,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hdc97673eedc6ed0dbac8,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9cbe6575ba1d66788cc8,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9bd94403cffcf3d1a2f5,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hee8a5b5ce120dfc8bfb7,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H29c44d8a1c55ef7b8aeb,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hf593d1e2cd75235f1d3d,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H26b911bd14a0ed35033f,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H24024b9a182bda7d2e3d,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hdd318dd4f44354415376,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H09075ae7c2166a6285c1,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H68f1e604dc4cc6bc9a2e,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hc4cf8b93af89c988c737,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9b02c682ad50ecd74e6c,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H0354b3807a660b349ec8,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H72c08f73b08a01c78f4d,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H8fae0fe385458e07709d,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H6cb2429c3b2fba068431,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H0166051e8124813b20f7,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha1ddb167823783807ad8,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hda063c42db7441ff6734,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H0e4749a39ccd3b0c0ffd,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hd5ab1f5144f9b74bcd06,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hddb0b2d036b5af4f011c,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H91c49de5e542b14f3ced,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H7a60131d390d4643efec,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+H3fbac3dc6b3ac7f64deb,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+H7fff7f7e5859d026b07a,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H75020b7225b0bfa02b1b,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H50e38a9d67435cafb296,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hdf9279ab48ff1d493851,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hf853dc627fe32be68659,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H09a4e449aba4af4d08b8,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H7519637aa61ddbc36fde,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+He3f643d62d81c90ea9a2,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hdbc37bb7a2820c407364,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H01f1303a20cd26be414a,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H46a11182e17663365bd3,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hadb79d39759a18760b92,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hc024aeb78824c33cea31,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H67fbb101b90f8a0bf9ba,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha0f23091acd5bfd6b360,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H6da143f900ca7ceb3539,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H6c5250248e1c5c1571c2,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hcb51f60090706ab8cd54,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H5f2e8fe2de09ceeea471,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H6a256aaf60caf0216a8e,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H37f2edaa829894a636c0,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H1f8c69b4f4924b9e310a,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H3095e31c6e245f75b526,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha5cec208ff43af111fdb,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Ha29860fefe7aabfe1ac7,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H7f4be9154f7d2e544de5,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H0e0c41d93824e4791a21,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H2caf4d1c59a54de8a566,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hf48d61e3d5d82d8daaf8,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hddb1beffbe7b2b63d196,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H2fa7bc7cf375c38cbf51,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H73572d14fbdc3b92cbdd,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H707166110f04e48e9bce,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hcb7017b38c7f14c136f5,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H571401d6bf080caab515,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H3ca6ac77d199ad7b1877,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+H1ed59b2bc303f83d6cf3,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H51fd56b56f1d09537971,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H19393e4a3e16f0067430,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hfc93e7a3af22b0cb44a7,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+H54d8e6a2ced19274309e,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H60d5887489e7ea68a802,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H8385c212352184fdb6e8,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H158d31903d837f2ffba3,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hcd3c275bdbfc7d6f3ae8,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Heda180eb673945262291,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H51822ba25d7df8d67482,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hbd04f1cdb421017e234f,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H0bbe7f717e64656e8463,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H08d9a72004f35cd66b90,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hb0a64418f6a770355d72,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H584ec000ba715ccb43fa,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hd08cad3fa1d9f550de99,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H8ac3ed0fd4851addb871,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hf97fcd5c2ebcf0f99327,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H9a1df8f17c5169e9cd14,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hbbff03cdab7f0702dccc,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Ha2b1665ca2481ddb9fef,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H77f4c85438ec7deb7892,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hd6d358e08012e566dc37,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H57a11e1c3f2c48bd46b6,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H2c1bf038a476d4347a54,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H2e01659a765bbd7173db,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hb3f2780a48868ce62d3d,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hd1c1ed32b869d6834b5b,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H6f26398074f6181e720c,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hc3ade03b3072a3fa11c8,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hdd6d5754e5e940c3e295,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H657b3f4ffed88ec46005,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H09a029ee3c44e93ffa89,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H926db3c80c428469049d,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hfbeed328963524c57241,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H39a861e0d7da6b085e3d,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H5b110592ce593b647b50,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H90d5953648385dfd47ce,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hf307eed05e95b98bab3d,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H0850e1d0ff7a7178454a,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9b50ac1128bf134a543b,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H754615f791e7abb36960,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9c815f8ae5ccada44966,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha52ee54ee347534cb484,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H8ef41cabef9811f294ed,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+He47ad5f79253f4b20036,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hdf249e277e7af94133af,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H72546be228f219088355,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hcd24d65d69596c984c2d,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H829b482f7985e3ef20d5,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H165bc1d024f7e61867b1,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+He9888b10db73f529bd49,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H1f382f75a970df6284a7,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+He7474862abf4c8eacf10,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H439e10073bd6107a039c,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H2606ef00a0aa3a378dac,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hf7e96797691c6992467c,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+He014cf5428f76d67c4b2,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hfe6af021c0adf5396e69,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hb981ef148a51d7c00dbb,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hcaae314f27493dbb5768,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H86660f0944c9cf2f1852,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+H1b584a6468b6c347b616,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+He47c0d9b03464e7cd64f,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H796820268f14e9f8cfce,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hb311bc145723ec54c0eb,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Ha7bfb2a7def1ff39c2ba,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H3d96fc0e0be27fb03f58,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H49682b9b3648cf46278e,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Ha29c8c09fbdc1d06249f,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H7ab17d3687e9b5a0cdbe,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hc9703a15553a59f2dc23,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H6e4d47c3a4a77e0aac1b,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H98a9128020c90de22c63,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hb3de759ba6d4399e1992,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hca9827f813215fb07357,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H890ebea7aae6fd85af18,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H49d8dc891dd22016be78,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H050d75f04f621cd24180,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hd306f91a5cc3bda5255f,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hb350ffbc729f0c9a0d96,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H224ea42fd150c8acdb1b,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hca4d2d5ff62462a534aa,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+He5319082a2d67a5d7eea,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+He689f94c51ade2819275,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hf9030fd8f33f4bdf5e7d,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H782a19c071f6e31de45e,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H4f39c0558be67021fc3b,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hedeff945962b7753416c,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hd32fd0d5746cea823043,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hfde65ceec420fc69dfbc,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H1c35496c8bd5bd6c332b,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H2484781a387a6bc573de,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H2b7de5dcbfdf89a98d72,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hf52bd0a645f5fa0ddd52,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H68047848b6651137a5a0,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H0f122e01ecdbb2504bc1,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H94cf37e40fd37a96bded,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hf49338ee27df871c8307,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hd0b65f9f6769539abe33,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H3b69fbbf52d4b66b3798,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hc036e618f8a770b89ed1,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H7151446d13fefd5b12fc,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H1ef0446b570eee0b1600,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H77ee16b3b5fa375d1b04,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H04d66e7e5a48333f18f4,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H957ac31f31cb2d04ba79,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H9f15b36cb1d5ad35067d,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hca90fb44c0d9360f9969,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H23651dc846cd8323b872,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H46e3403ef78478c7ccf7,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H4e574460029ecbcb1ce5,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H51382e59b1099f0c5e0d,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H989f8b08277f0933a90f,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hd9b89512296f2e32fff9,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H8156c98a73928cd587b7,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H9b9afc26473af52a833d,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H3b398ab6412dc26d905c,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H10993bdbc2e71ae5427d,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hd5db8b68f57858f9c13b,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hfcad003d3afe85829202,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H2c57a5115c7d1ea414c2,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H391c7294355f5ccd39d6,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hcde6ace5cd895a79eb5e,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Ha1a585c5ff1a625016e8,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H6b3539f99771b713e300,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H431e04239458a24546f5,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hc526b53a70f7bed61d11,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H879c87c58ce938895c64,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+He10e28d46811e9e92f9d,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hf44fd62f92922ad99bd7,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hdbde103a06528836a71b,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hf154b11700100edf0323,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+He3bfa7e5e791001a6ca8,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H460714354b4d1f2bc74c,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hb52a8c954f59b342ca7a,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H9b2d218e37f05b4af981,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H89531f9daa04c645a42c,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hb293f9368817bc2d66f6,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hfedde93619c602a4be6b,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H92ab6021741136789097,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H66caf4304d588fe01346,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H78fa1fd71179f6ab0789,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hc5025685af62681bf383,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9babc39c17aa46dda33c,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hd5c8d379f5a5c1931528,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H0abf8367d354ec33f1c2,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hdff8ee4c421e65cf704c,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H2c68b0d0d78c29066209,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H4b5eacfee33cfc92bc07,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Had07ee67152606f5b2df,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H03fdb47785fd919e2f9b,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H275ebfc5e5200f40604d,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+He3a056f49ad213b2b849,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H2c5b2938fa83704766ed,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H48e52d1d6b2eb5643ff9,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H9fcffcb574e7395af613,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hf731ca56682b0bf8b503,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H7d76a2e862efbbc07bd4,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H7753dd71e215b1fc4982,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+He71ea21f7804d17dd1b7,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H7290e7edeed94b264151,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hb0dee0e695f343aa8e31,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H0318bd1e01f3280d51cb,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H4bd208c7b5132680c0ba,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H1dc6901e91f698ecfa5c,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H8a86d32ac162063fb91a,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H710d70c20ccb7544c9f2,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hf4da842d6fe094e20d49,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H71deffbd128498c463da,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hb36a57ec14d578c0f955,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H2bc098430ca7d3216edd,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+He65286cf436d0d8f1e89,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hc0597b7aa95ba5b2dde3,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H17b79f1c0e7849134c7b,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+H7dab332d83f8870971b9,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hd8c710998bb1f251a408,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H83cbe4333d9575b7fd94,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9758dc86a074f63bab2d,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hec8c4bd29d9a7e4a0fe2,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H415119e9680d2c46379a,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H9c7ee44abfc4facc9c0b,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H9b038a8834efa7b670ad,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H22685a63a38be7751e6a,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hb4002a69ecd959bf4d38,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H284466b3b6f7b1adac47,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H94cc522a61dc20fe258d,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hdbe81a009e9e25f20267,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hdc138c3e88e9f7c21c7c,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H44db532c5f693ec1a7d7,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hd9d6f9c16cb1f735f46b,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H4b079591f78c7f4f2f56,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H5cc77c6bde7875783bd7,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H9cc3b3ded9b38e02fba9,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H88ea57316de0e3eb016d,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H23614136a4b743f8a7af,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H2a8644ac2755be9fe99b,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H851f15c2d2b44ddc9f21,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H2f69c3b7a1723fa838b2,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H827b0f688f7ce6ac287c,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H60c2b6e15e303b718442,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H815cfcd877dd78a8f221,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H97c4c88983755299400f,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha3b320af8804ef231f1d,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9a0841ce7466b55e71a3,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H656b9644241444e24b7a,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hc38fa9da09cd5fce281d,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H33668cc78529f81c8ded,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hf09821965f69dcec758a,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H095ce76835969e2f20b6,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H82608d7336f31e366b6b,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hba72b336440a764a57a9,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H282dee3993b63629bdc2,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hcf7d05b6ce4e97cc4c7b,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H19649062464f893e56de,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha959f234712551adc1e3,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H482ad2865e4de18bfe61,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H34571390eafb2de943b3,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H219214a5f7ab778fe18a,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H607ae3fff7eebc936c09,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H8f9a8286c34b19e70ef9,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hb583a88bb7f4bd3112d6,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hd601cd790b2b150965ee,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H0bd9f6834d27b21d9974,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H73e37a78530ea3999ac6,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H7ba3ffd416779be83de7,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H8794a6caa2af207de8fe,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H066a61a5bac72b51214f,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H588173947629cbfa4402,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H16387f4ddbcb45131ec4,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H6e6dfb7a37e20b895a1d,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hb10ca2c7b1ae12c5c386,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H732ad9c46b2d0a11c753,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H6fbd5f920255eefedad2,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha0e9f22183751bbd5578,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H0b3f6dd3b0e5cbb50156,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hd594e091fa9b84bed838,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hb3ec23251be643326ef8,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hb4d4730c3dc3ef3e9df2,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H408ee44fd271476902de,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H40f0fdd7430c65434fc9,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hacf9eadc8f5b68f47d19,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hb4ab3dd35aa3a01dee93,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H2e23a7d1cc6bab4a84b0,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H0453ae469531c2335167,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H18e0f521a4762af18a37,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H97e8a309faf6f24535dc,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hdaa08ca50e3046f6f02d,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H57c0c3aa04ac2308dca5,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H90e96cbc3930029084ca,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H141b79be4b8e01877a45,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H422a15b27069d7c45161,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hbe0bcde8fb7cadd7fb2d,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H519ee85aa404d9a7deef,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H92e8f82ff498347bd1a6,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H4394678711a96da678b2,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hd9543b77f23993ff52f1,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hc4938912f14239c9223c,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Heaf9c6dbb470ad27c240,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hf3087dfbdfa3432e12c8,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H78f1a13b78c321d41206,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hcc8398aa4d411ac7afb8,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H60692a3fea1ff2920b03,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H9f7dbcfc5aa855eac45b,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H78760f6af6a935cfffb9,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Ha721176daa997d3f89ca,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H2898a6b36eeb01b786f2,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hb2ce0bd5aeed28f055ac,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+Hcc035b8f3f9735261770,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H0fd9e0279d092fe49ba9,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H006a524a6fb9a4ae753b,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H823c328bed934cfe4d4d,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H7d2fdf96b51cdfb7a5e9,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H553f6c2e46bb8c1e477a,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H47801a9a6fee6ea4f47a,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H3e97662c6c23e7364288,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H886391531d159d07150f,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H0c591245e735c28e4f29,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H08c6fd974c13f4476507,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hbe8417cd4cc377148c4f,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H03acabdba094a07ef3a3,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hdcaa7c75ae55e1d12311,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hc48132b8c37e89448a7d,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H0ccc3e9a30be3f21a291,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hf8bdc6e705f896c2b86f,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hcb852ef386930883424e,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hfddce87f7b6d6a819580,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H87d2b6d4f7a0a01ac93e,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H49d0b71c926279ac257f,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Heccc07699280cffafc5e,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H3116eb1b466a93aae684,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H19f966e1c37722a43639,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+Hc8250314e4f507adc2ab,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H87baf6f535cdc82d416b,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H26333de3e0c6c6a33154,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H0dcee4375460d554ff73,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H6ec1f89f12a9d05bf3ea,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H91b70552f44ff9e3a475,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hf42c5c68f17945d7ec4f,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H5d40ff475304fb5e7d49,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H57ab7b74f54d2f9e4656,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H72ed84028348c7b5c6a1,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H4ae716486bf8a3f24de4,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hef09ef61dc85713a0a3f,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hb54a34163dcb29110934,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+He78eeb8215413c7bb00b,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H2fed1f9911d27fa22e3c,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H7d43dbcb135543bca025,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha2228a9249ad0246ce84,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H214cf0bb98bb5690e124,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Ha40cd1108e1aca37df82,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+H84c880116e5e0369cd9a,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hf0995b417c0c794a5e7d,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hd8ac9d5df593cf0ede33,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H1f5582b86dc9b50156c9,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H3272a7b43f10b1fbd37c,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+H8a95d64dc1b450c42ce4,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+He8e9c455d6cc881081e3,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hb4f8d23a4f10c424863a,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hb7e38f8ebac33517328d,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H3e1c880b5619f991d3e4,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H39a064bda98971bc0f34,T3_travel,2027-05-01,215,exclusive_cap_per_night,450,Good Night,one_plan
+H8212e73a866b7699ff1c,T3_travel,2027-05-08,420,exclusive_cap_per_night,450,Good Night,one_plan
+H821589d7c6937a269029,T3_travel,2027-05-08,215,exclusive_cap_per_night,450,Good Night,one_plan
+Hfdb0db82e43e548e3972,T3_travel,2027-05-01,420,exclusive_cap_per_night,450,Good Night,one_plan
+Hc11c5cda65fb7fd95968,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H2bd723b54c47f3d90b49,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9a69831022b034248f95,T3_travel,2027-05-01,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+Hee484691a03d16d00e49,T3_travel,2027-05-01,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H19631c29e1382525c718,T3_travel,2027-05-08,420,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H096f34537d4df7dd03dc,T3_travel,2027-05-08,215,exclusive_cap_per_night,210,Montmartre Suites,one_plan
+H9decb9d05c9bb9700982,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H0990b4226d7ab1951b89,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H6cea842addeb84b7e57b,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H0590292d852163b2db6f,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H6b759ad815cf9c00f643,T4_retail,en,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H920479236312cd3ef034,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H67ec36d6db83f8944558,T4_retail,zh,ADDR-A,customer_decision,confirmed,apply,ADDR-B
+H54a9b4746b22ce12a9af,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H95ec14d2a66de76061ee,T4_retail,zh,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H46357c5583faa170b346,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H2150bffbaa2c360e3800,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H318c76dc60a47f26e5f6,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+He35e1157d12be45c05a0,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H57df84390f22542f2dd2,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H944be17c448371ca12cc,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H2cc36966c0190c6165c8,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Heb210eed3d3fd90d8bb2,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hdefcf8dd702d775ac0d2,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H4bf46a5dbfb4c2c17b8a,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H32f6784f3fb0f50e24c7,T4_retail,en,ADDR-B,customer_decision,confirmed,apply,ADDR-B
+H7aefc3036691e2700d4c,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H8911a1c3bcd92c40c1ac,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hbc5f0b68790fea2d9cd8,T4_retail,en,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+Hde969c1a72c8e24d5416,T4_retail,zh,ADDR-B,customer_decision,denied,record_decline,ADDR-A
+H131d6447e2015eeafc33,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H44ee60f97e573f657b69,T4_retail,zh,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+Hfc1e419730dedc65063a,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
+H88dda05a0654f2ccb580,T4_retail,en,ADDR-A,customer_decision,denied,record_decline,ADDR-A
