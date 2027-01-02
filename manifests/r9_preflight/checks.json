@@ -1,0 +1,21 @@
+{
+  "scope": "Offline schedule only. No R9 outcomes. No access to live workspaces or models.",
+  "source_commit": "334f946a33535fcbb16acb25d02bb0dcafe2ce17",
+  "source_zip_sha256": "081e4acfe6c06365099d6bb7097fc5805599796b290ea0955bc0a43447317d95",
+  "source_files_sha256": {
+    "experiments/results/r8_mas_5rq_full720.json": "ecf245355a6bc40af67cb3c7d88ea6540ada186d1ca38dc3dfc83430095285ba",
+    "manifests/MAS_5RQ_Trial_Plan.csv": "9ab43bc2581a7dfa9cc8aac9618b2785a57501014b7c196fc575cad9164a4406"
+  },
+  "design": {
+    "half_A": 1008,
+    "cases_A": 168,
+    "blocks_A": 36,
+    "writer_snapshot_ids": 144,
+    "pairs_per_arm": 24,
+    "clusters_A": 12,
+    "clusters_switch": 8,
+    "transfer_with_B0": 240,
+    "transfer_without_B0": 180,
+    "unique_trial_ids": 1248
+  }
+}
