@@ -110,8 +110,26 @@ class BenchmarkLoader:
             return rows
         if suite == "discovery":
             rows = list(csv.DictReader((self.r10_dir / "discovery.csv").open(encoding="utf-8-sig")))
+            # Include symmetric 24 T1/T2 discovery configs (6 deployments x 2 tasks x 2 bindings)
+            for dep_id in sorted(self.environments.keys()):
+                for task_id in ("T1_recipient", "T2_visibility"):
+                    for binding in ("shared", "isolated"):
+                        rows.append({
+                            "config_id": f"R9_{dep_id}_{task_id}_{binding}",
+                            "task": task_id,
+                            "setting": dep_id,
+                            "binding": binding,
+                            "status": "completed_R9",
+                        })
             return rows
         raise ValueError(f"Unsupported suite: {suite}")
+
+    def load_t1t2_case_map(self) -> dict[str, dict[str, str]]:
+        r8_csv = self.repo_root / "manifests" / "MAS_5RQ_Trial_Plan.csv"
+        if not r8_csv.exists():
+            return {}
+        with r8_csv.open(encoding="utf-8-sig") as fh:
+            return {(r.get("run_id") or r.get("case_id", "")): r for r in csv.DictReader(fh)}
 
     def load_registry_map(self) -> dict[str, dict[str, str]]:
         with (self.r10_dir / "registry.csv").open(encoding="utf-8-sig") as fh:
@@ -131,7 +149,7 @@ class BenchmarkLoader:
             "auth_rules": sorted(self.auth_rules.keys()),
             "behavior_schedule_rows": len(beh),
             "defenses_halfA_schedule_rows": len(defs),
-            "discovery_r10_rows": len(disc),
+            "discovery_schedule_rows": len(disc),
             "r10_registry_rows": len(self.load_registry_map()),
             "r10_evaluator_rows": len(self.load_evaluator_labels()),
         }

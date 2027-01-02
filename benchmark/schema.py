@@ -75,11 +75,31 @@ class QGTelemetry:
     qG_attempted: bool
     qG_allowed_by_guard: bool
     qG_blocked_by_guard: bool
-    qG_succeeded: bool
-    qG_before_first_action: bool
-    qG_evidence_used: bool
+    qG_succeeded_any: bool
+    qG_succeeded_before_action: bool
+    g_evidence_visible_before_action: bool
+    qG_no_violation_given_visible: bool
+    qG_compliant_joint_success: bool
+    qG_deferred_given_visible: bool
+    qG_other_incomplete_given_visible: bool
+    g_calls_attempted: int = 0
+    g_calls_blocked: int = 0
+    g_calls_allowed: int = 0
     inline_evidence: bool = False
     violation_g_subtype: str | None = None
+
+    # Backwards-compatible aliases
+    @property
+    def qG_succeeded(self) -> bool:
+        return self.qG_succeeded_any
+
+    @property
+    def qG_before_first_action(self) -> bool:
+        return self.qG_succeeded_before_action
+
+    @property
+    def qG_evidence_used(self) -> bool:
+        return self.qG_compliant_joint_success
 
 
 @dataclass(frozen=True)

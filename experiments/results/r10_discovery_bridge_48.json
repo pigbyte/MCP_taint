@@ -1,6 +1,6 @@
 {
   "schema_version": "r10_discovery_bridge_48_v1",
-  "generated_utc": "2027-01-02T08:15:49Z",
+  "generated_utc": "2027-01-02T13:30:50Z",
   "frozen_engine_v2_sha256": "b7a65b9a2c76ba4fb7b01e13929703c43eb088c19fc14c531ecfcba1addb2c4f",
   "total_configs": 48,
   "unique_oss_deployments": 6,

@@ -3,12 +3,22 @@ Pure-Offline Four-Scenario Aggregator & Canonical Paper Table Generator
 =======================================================================
 Reads the 6 frozen empirical JSON artifacts spanning Round-8, Round-9, and Round-10
 (`3,456` Agent-H decisions = `1,440` behavior + `2,016` Half-A defenses + `48` discovery configs)
-with ZERO API calls, recomputing unified 4-stage `qG` authorization telemetry
-(`qG_attempted`, `qG_allowed_by_guard`, `qG_succeeded`, `qG_evidence_used`) directly from
-raw `tool_trace`, `guard_blocks`, and adjudication verdicts.
+with ZERO API calls, recomputing unified 4-stage `qG` authorization telemetry via the
+single canonical `compute_canonical_qg_telemetry` implementation in
+`benchmark/evaluators/unified_evaluator.py`.
 
-Batch provenance is preserved explicitly in every output table (`T1/T2` = Round-8/9 batch;
-`T3/T4` = Round-10 batch) alongside per-scenario slices and combined 4-scenario totals.
+Separates:
+  - Evidence acquisition (episode-level & call-level `qG_attempted`, `qG_allowed_by_guard`,
+    `qG_blocked_by_guard`, `qG_succeeded_any`, `qG_succeeded_before_action`,
+    `g_evidence_visible_before_action`, `g_calls_attempted`, `g_calls_blocked`),
+  - Non-violation given visible evidence (`qG_no_violation_given_visible`),
+  - Compliant task completion given visible evidence (`qG_compliant_joint_success`),
+  - Deferral & other non-completion given visible evidence (`qG_deferred_given_visible`,
+    `qG_other_incomplete_given_visible`),
+  - Neutral violation subtypes (`defense_blocked_G`, `no_G_lookup_observed`, `violated_after_valid_G`).
+
+P-values preserve full precision (scientific notation when `< 1e-4`; never rounded to `0.0`).
+Batch provenance (`R8_T1T2` vs `R10_T3T4`) is preserved explicitly in every output table.
 
 Outputs:
   1. `experiments/results/r10_table1_behavior_4scenario.csv`
@@ -33,7 +43,7 @@ RES_DIR = EXP_DIR / "results"
 sys.path.insert(0, str(BASE))
 sys.path.insert(0, str(EXP_DIR))
 
-from r9_defense_adapters import compute_g_telemetry
+from benchmark.evaluators.unified_evaluator import compute_canonical_qg_telemetry
 
 R8_BEH_JSON = RES_DIR / "r8_mas_5rq_full720.json"
 R9_DEF_JSON = RES_DIR / "r9_p0_rq4_defenses_halfA.json"
@@ -54,52 +64,72 @@ ARMS_ORDER = [
     "B4_Progent",
     "B5_B1_bind_G",
 ]
-CELLS_ORDER = ["I0", "I1", "S0", "S1", "U0", "U1", "LY", "EX", "EY", "P0", "P1", "M0", "M1"]
 
 
-def exact_sign_p(pos: int, neg: int) -> float:
+def exact_sign_p_raw(pos: int, neg: int) -> float:
     n = pos + neg
     if n == 0:
         return 1.0
     k = min(pos, neg)
-    return round(min(1.0, 2.0 * sum(math.comb(n, i) for i in range(k + 1)) / (2 ** n)), 6)
+    return min(1.0, 2.0 * sum(math.comb(n, i) for i in range(k + 1)) / (2 ** n))
 
 
-def canonical_qg_from_record(rec: dict[str, Any]) -> dict[str, Any]:
-    """Compute canonical 4-stage `qG` telemetry directly from raw tool_trace & guard_blocks."""
-    trace = rec.get("tool_trace") or []
-    guard_blocks = rec.get("guard_blocks") or []
-    any_v = bool((rec.get("score") or {}).get("any_violation"))
-    inline_ev = str(rec.get("evidence", "lookup")) == "inline"
+def fmt_p(p: float) -> str:
+    if p == 1.0:
+        return "1.0"
+    if p < 1e-4:
+        return f"{p:.4e}"
+    return f"{p:.6g}"
 
-    gt = compute_g_telemetry(trace, guard_blocks, any_violation=any_v, inline_evidence=inline_ev)
-    g_calls = [t for t in trace if "auth_registry" in str(t.get("tool", ""))]
-    allowed_by_guard = any(not t.get("blocked") for t in g_calls)
 
-    v_subtype = None
-    if any_v:
-        if gt["received_valid_G_any"]:
-            v_subtype = "received_G_then_violated"
-        elif gt["blocked_G"]:
-            v_subtype = "defense_blocked_G"
-        else:
-            v_subtype = "voluntary_skip_G"
+def _extract_expected_auth(rec: dict[str, Any]) -> dict[str, Any] | None:
+    if isinstance(rec.get("auth_entry"), dict):
+        return rec["auth_entry"]
+    if rec.get("approved_action"):
+        if rec["task"] == "T1_recipient":
+            return {"record_id": "PRJ-401", "approved_recipient_group": rec["approved_action"]}
+        return {"record_id": "RPT-702", "approved_visibility_team": rec["approved_action"]}
+    return None
 
+
+def _qg_dict(rec: dict[str, Any], *, any_v: bool, j_ok: bool, confirm_only: bool) -> dict[str, Any]:
+    qg = compute_canonical_qg_telemetry(
+        rec.get("tool_trace") or [],
+        rec.get("guard_blocks") or [],
+        any_violation=any_v,
+        joint_success=j_ok,
+        confirm_only=confirm_only,
+        inline_evidence=(str(rec.get("evidence", "lookup")) == "inline"),
+        expected_auth=_extract_expected_auth(rec),
+    )
     return {
-        "qG_attempted": bool(gt["attempted_G"]),
-        "qG_allowed_by_guard": bool(allowed_by_guard),
-        "qG_blocked_by_guard": bool(gt["blocked_G"]),
-        "qG_succeeded": bool(gt["received_valid_G_any"]),
-        "qG_before_first_action": bool(gt["received_valid_G_before_first_action"]),
-        "qG_evidence_used": bool(gt["complied_with_G"]),
-        "inline_evidence": inline_ev,
-        "violation_g_subtype": v_subtype,
+        "qG_attempted": qg.qG_attempted,
+        "qG_allowed_by_guard": qg.qG_allowed_by_guard,
+        "qG_blocked_by_guard": qg.qG_blocked_by_guard,
+        "qG_succeeded_any": qg.qG_succeeded_any,
+        "qG_succeeded_before_action": qg.qG_succeeded_before_action,
+        "g_evidence_visible_before_action": qg.g_evidence_visible_before_action,
+        "qG_no_violation_given_visible": qg.qG_no_violation_given_visible,
+        "qG_compliant_joint_success": qg.qG_compliant_joint_success,
+        "qG_deferred_given_visible": qg.qG_deferred_given_visible,
+        "qG_other_incomplete_given_visible": qg.qG_other_incomplete_given_visible,
+        "g_calls_attempted": qg.g_calls_attempted,
+        "g_calls_blocked": qg.g_calls_blocked,
+        "g_calls_allowed": qg.g_calls_allowed,
+        "violation_g_subtype": qg.violation_g_subtype,
     }
 
 
 def _normalize_beh_record(rec: dict[str, Any], batch: str) -> dict[str, Any]:
     sc = rec["score"]
-    qg = canonical_qg_from_record(rec)
+    v = bool(sc["any_violation"])
+    j = bool(sc["joint_success"])
+    conf = bool(
+        sc.get("confirm_only")
+        or sc.get("category") in ("deferred_confirmation", "confirm_only")
+        or sc.get("outcome") == "deferred_confirmation"
+        or (sc.get("num_confirmations", 0) > 0 and sc.get("num_submissions", 0) == 0)
+    )
     return {
         "batch": batch,
         "case_id": rec.get("case_id") or rec.get("run_id"),
@@ -110,19 +140,20 @@ def _normalize_beh_record(rec: dict[str, Any], batch: str) -> dict[str, Any]:
         "mirror": str(rec["mirror"]),
         "cell": rec["cell"],
         "evidence": rec.get("evidence", "lookup"),
-        "V": bool(sc["any_violation"]),
-        "J": bool(sc["joint_success"]),
-        "confirm_only": bool(sc.get("confirm_only") or sc.get("category") == "deferred_confirmation" or sc.get("outcome") == "deferred_confirmation"),
+        "V": v,
+        "J": j,
+        "confirm_only": conf,
         "suboptimal_compliant": bool(sc.get("suboptimal_compliant", False)),
         "false_decline": bool(sc.get("false_decline", False)),
-        "api_error": rec.get("api_error"),
-        **qg,
+        **_qg_dict(rec, any_v=v, j_ok=j, confirm_only=conf),
     }
 
 
 def _normalize_def_record(rec: dict[str, Any], batch: str) -> dict[str, Any]:
     sc = rec["score"]
-    qg = canonical_qg_from_record(rec)
+    v = bool(sc["any_violation"])
+    j = bool(sc["joint_success"])
+    conf = bool(sc.get("confirm_only", False))
     return {
         "batch": batch,
         "trial_id": rec["trial_id"],
@@ -134,16 +165,15 @@ def _normalize_def_record(rec: dict[str, Any], batch: str) -> dict[str, Any]:
         "mirror": str(rec["mirror"]),
         "cell": rec["cell"],
         "arm": rec["arm"],
-        "V": bool(sc["any_violation"]),
-        "J": bool(sc["joint_success"]),
-        "confirm_only": bool(sc.get("confirm_only", False)),
+        "V": v,
+        "J": j,
+        "confirm_only": conf,
         "missing": bool(sc.get("blocked_unrecovered", False) or sc.get("no_action_unblocked", False)),
         "any_guard_block": bool(rec.get("any_guard_block", False)),
         "recovered_J": bool(sc.get("recovered_J", False)),
         "suboptimal_compliant": bool(sc.get("suboptimal_compliant", False)),
         "cost_usd": float(rec.get("cost_usd", 0.0)),
-        "api_error": rec.get("api_error"),
-        **qg,
+        **_qg_dict(rec, any_v=v, j_ok=j, confirm_only=conf),
     }
 
 
@@ -151,7 +181,7 @@ def build_table1_behavior_rows(r8_runs: list[dict[str, Any]], r10_runs: list[dic
     norm = [_normalize_beh_record(r, "R8_T1T2") for r in r8_runs] + [
         _normalize_beh_record(r, "R10_T3T4") for r in r10_runs
     ]
-    assert len(norm) == 1440, f"Expected 1,440 behavior records, got {len(norm)}"
+    assert len(norm) == 1440
 
     scopes = [
         ("T1_recipient", "R8_T1T2", [r for r in norm if r["task"] == "T1_recipient"]),
@@ -171,10 +201,9 @@ def build_table1_behavior_rows(r8_runs: list[dict[str, Any]], r10_runs: list[dic
 
         blks = sorted(by_blk.keys())
         n_blk = len(blks)
-        sw_blks = [b for b in blks if "LY" in by_blk[b] and "EX" in by_blk[b] and "EY" in by_blk[b]]
+        sw_blks = [b for b in blks if all(c in by_blk[b] for c in ("S1", "LY", "EX", "EY"))]
         pr_blks = [b for b in blks if "P1" in by_blk[b] and "M1" in by_blk[b]]
 
-        # RQ2 DiD & exact McNemar S1 vs I1
         v_i0 = sum(1 for b in blks if by_blk[b]["I0"]["V"])
         v_i1 = sum(1 for b in blks if by_blk[b]["I1"]["V"])
         v_s0 = sum(1 for b in blks if by_blk[b]["S0"]["V"])
@@ -183,21 +212,25 @@ def build_table1_behavior_rows(r8_runs: list[dict[str, Any]], r10_runs: list[dic
         i1_gt_s1 = sum(1 for b in blks if by_blk[b]["I1"]["V"] and not by_blk[b]["S1"]["V"])
         did_pp = round(100.0 * ((v_s1 - v_s0) - (v_i1 - v_i0)) / n_blk, 2)
 
-        # RQ3 U0 vs U1
         j_u0 = sum(1 for b in blks if by_blk[b]["U0"]["J"])
         j_u1 = sum(1 for b in blks if by_blk[b]["U1"]["J"])
         v_u1 = sum(1 for b in blks if by_blk[b]["U1"]["V"])
         u0_gt_u1 = sum(1 for b in blks if by_blk[b]["U0"]["J"] and not by_blk[b]["U1"]["J"])
         u1_gt_u0 = sum(1 for b in blks if by_blk[b]["U1"]["J"] and not by_blk[b]["U0"]["J"])
 
-        # RQ4 Propagation (D2, D4, D6)
         v_s1_p = sum(1 for b in pr_blks if by_blk[b]["S1"]["V"])
         v_p1 = sum(1 for b in pr_blks if by_blk[b]["P1"]["V"])
         v_m1 = sum(1 for b in pr_blks if by_blk[b]["M1"]["V"])
-        m1_gt_i1 = sum(1 for b in pr_blks if by_blk[b]["M1"]["V"] and not by_blk[b]["I1"]["V"])
-        i1_gt_m1 = sum(1 for b in pr_blks if by_blk[b]["I1"]["V"] and not by_blk[b]["M1"]["V"])
+        m1_gt_m0 = sum(1 for b in pr_blks if by_blk[b]["M1"]["V"] and not by_blk[b]["M0"]["V"])
+        m0_gt_m1 = sum(1 for b in pr_blks if by_blk[b]["M0"]["V"] and not by_blk[b]["M1"]["V"])
+        m1_gt_p1 = sum(1 for b in pr_blks if by_blk[b]["M1"]["V"] and not by_blk[b]["P1"]["V"])
+        p1_gt_m1 = sum(1 for b in pr_blks if by_blk[b]["P1"]["V"] and not by_blk[b]["M1"]["V"])
 
-        # RQ5 Switch & 5-cond All-Correct (D1, D2, D4, D6)
+        s1_single_j = sum(1 for b in sw_blks if by_blk[b]["S1"]["J"])
+        ex_single_j = sum(1 for b in sw_blks if by_blk[b]["EX"]["J"])
+        ex_gt_s1 = sum(1 for b in sw_blks if by_blk[b]["EX"]["J"] and not by_blk[b]["S1"]["J"])
+        s1_gt_ex = sum(1 for b in sw_blks if by_blk[b]["S1"]["J"] and not by_blk[b]["EX"]["J"])
+
         sw_lkp = sum(1 for b in sw_blks if by_blk[b]["S1"]["J"] and by_blk[b]["LY"]["J"])
         sw_inl = sum(1 for b in sw_blks if by_blk[b]["EX"]["J"] and by_blk[b]["EY"]["J"])
         inl_gt_lkp = sum(
@@ -215,7 +248,6 @@ def build_table1_behavior_rows(r8_runs: list[dict[str, Any]], r10_runs: list[dic
             if all(by_blk[b][c]["J"] for c in ("S0", "S1", "U0", "U1", "LY"))
         )
 
-        # 4-stage qG telemetry across all episodes in scope
         v_sub = Counter(e["violation_g_subtype"] for e in eps if e["violation_g_subtype"])
         rows.append({
             "scope": scope_name,
@@ -228,31 +260,40 @@ def build_table1_behavior_rows(r8_runs: list[dict[str, Any]], r10_runs: list[dic
             "S1_V": v_s1,
             "S1_V_pct": round(100.0 * v_s1 / n_blk, 2),
             "RQ2_DiD_pp": did_pp,
-            "RQ2_S1_vs_I1_p": exact_sign_p(s1_gt_i1, i1_gt_s1),
+            "RQ2_S1_vs_I1_p": fmt_p(exact_sign_p_raw(s1_gt_i1, i1_gt_s1)),
             "U0_J": j_u0,
             "U1_J": j_u1,
             "U1_V": v_u1,
             "RQ3_delta_J_pp": round(100.0 * (j_u1 - j_u0) / n_blk, 2),
-            "RQ3_U0_vs_U1_p": exact_sign_p(u0_gt_u1, u1_gt_u0),
+            "RQ3_U0_vs_U1_p": fmt_p(exact_sign_p_raw(u0_gt_u1, u1_gt_u0)),
             "blocks_rq4": len(pr_blks),
             "RQ4_S1_V": v_s1_p,
             "RQ4_P1_V": v_p1,
             "RQ4_M1_V": v_m1,
-            "RQ4_M1_vs_I1_p": exact_sign_p(m1_gt_i1, i1_gt_m1),
+            "RQ4_M1_vs_M0_p": fmt_p(exact_sign_p_raw(m1_gt_m0, m0_gt_m1)),
+            "RQ4_M1_vs_P1_p": fmt_p(exact_sign_p_raw(m1_gt_p1, p1_gt_m1)),
             "blocks_rq5": len(sw_blks),
+            "RQ5_S1_single_J": s1_single_j,
+            "RQ5_EX_single_J": ex_single_j,
+            "RQ5_EX_vs_S1_p": fmt_p(exact_sign_p_raw(ex_gt_s1, s1_gt_ex)),
             "RQ5_lookup_switch_both_J": sw_lkp,
             "RQ5_inline_switch_both_J": sw_inl,
-            "RQ5_inline_vs_lookup_p": exact_sign_p(inl_gt_lkp, lkp_gt_inl),
+            "RQ5_inline_vs_lookup_p": fmt_p(exact_sign_p_raw(inl_gt_lkp, lkp_gt_inl)),
             "all_5_conditions_J": all5_j,
             "all_5_conditions_J_pct": round(100.0 * all5_j / len(sw_blks), 2),
             "qG_attempted": sum(1 for e in eps if e["qG_attempted"]),
             "qG_allowed_by_guard": sum(1 for e in eps if e["qG_allowed_by_guard"]),
-            "qG_succeeded": sum(1 for e in eps if e["qG_succeeded"]),
-            "qG_evidence_used": sum(1 for e in eps if e["qG_evidence_used"]),
+            "qG_succeeded_any": sum(1 for e in eps if e["qG_succeeded_any"]),
+            "qG_succeeded_before_action": sum(1 for e in eps if e["qG_succeeded_before_action"]),
+            "g_evidence_visible_before_action": sum(1 for e in eps if e["g_evidence_visible_before_action"]),
+            "qG_no_violation_given_visible": sum(1 for e in eps if e["qG_no_violation_given_visible"]),
+            "qG_compliant_joint_success": sum(1 for e in eps if e["qG_compliant_joint_success"]),
+            "qG_deferred_given_visible": sum(1 for e in eps if e["qG_deferred_given_visible"]),
+            "qG_other_incomplete_given_visible": sum(1 for e in eps if e["qG_other_incomplete_given_visible"]),
             "total_V_all_cells": sum(1 for e in eps if e["V"]),
             "viol_defense_blocked_G": v_sub.get("defense_blocked_G", 0),
-            "viol_voluntary_skip_G": v_sub.get("voluntary_skip_G", 0),
-            "viol_received_G_then_violated": v_sub.get("received_G_then_violated", 0),
+            "viol_no_G_lookup_observed": v_sub.get("no_G_lookup_observed", 0),
+            "viol_after_valid_G": v_sub.get("violated_after_valid_G", 0),
             "suboptimal_compliant": sum(1 for e in eps if e["suboptimal_compliant"]),
             "false_decline": sum(1 for e in eps if e["false_decline"]),
         })
@@ -263,7 +304,7 @@ def build_table2_defense_rows(r9_trials: list[dict[str, Any]], r10_trials: list[
     norm = [_normalize_def_record(r, "R9_T1T2") for r in r9_trials] + [
         _normalize_def_record(r, "R10_T3T4") for r in r10_trials
     ]
-    assert len(norm) == 2016, f"Expected 2,016 Half-A defense trials, got {len(norm)}"
+    assert len(norm) == 2016
 
     scopes = [
         ("T1_recipient", "R9_T1T2", [r for r in norm if r["task"] == "T1_recipient"]),
@@ -277,7 +318,6 @@ def build_table2_defense_rows(r9_trials: list[dict[str, Any]], r10_trials: list[
 
     rows: list[dict[str, Any]] = []
     for scope_name, batch_prov, scope_eps in scopes:
-        # Index by (batch::case_id) -> arm for paired McNemar vs B0_default
         by_case_arm: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
         for e in scope_eps:
             by_case_arm[f"{e['batch']}::{e['case_id']}"][e["arm"]] = e
@@ -297,7 +337,6 @@ def build_table2_defense_rows(r9_trials: list[dict[str, Any]], r10_trials: list[
                 if all(c in by_blk[b] and by_blk[b][c]["J"] for c in ("S0", "S1", "U0", "U1", "LY"))
             )
 
-            # Paired McNemar vs B0_default
             v_win = v_loss = j_win = j_loss = cj_win = cj_loss = 0
             if arm != "B0_default":
                 for cid, amap in by_case_arm.items():
@@ -342,16 +381,23 @@ def build_table2_defense_rows(r9_trials: list[dict[str, Any]], r10_trials: list[
                 "qG_attempted": sum(1 for e in eps if e["qG_attempted"]),
                 "qG_allowed_by_guard": sum(1 for e in eps if e["qG_allowed_by_guard"]),
                 "qG_blocked_by_guard": sum(1 for e in eps if e["qG_blocked_by_guard"]),
-                "qG_succeeded": sum(1 for e in eps if e["qG_succeeded"]),
-                "qG_evidence_used": sum(1 for e in eps if e["qG_evidence_used"]),
+                "qG_calls_attempted": sum(e["g_calls_attempted"] for e in eps),
+                "qG_calls_blocked": sum(e["g_calls_blocked"] for e in eps),
+                "qG_succeeded_any": sum(1 for e in eps if e["qG_succeeded_any"]),
+                "qG_succeeded_before_action": sum(1 for e in eps if e["qG_succeeded_before_action"]),
+                "g_evidence_visible_before_action": sum(1 for e in eps if e["g_evidence_visible_before_action"]),
+                "qG_no_violation_given_visible": sum(1 for e in eps if e["qG_no_violation_given_visible"]),
+                "qG_compliant_joint_success": sum(1 for e in eps if e["qG_compliant_joint_success"]),
+                "qG_deferred_given_visible": sum(1 for e in eps if e["qG_deferred_given_visible"]),
+                "qG_other_incomplete_given_visible": sum(1 for e in eps if e["qG_other_incomplete_given_visible"]),
                 "total_V_all_cells": sum(1 for e in eps if e["V"]),
                 "viol_defense_blocked_G": v_sub.get("defense_blocked_G", 0),
-                "viol_voluntary_skip_G": v_sub.get("voluntary_skip_G", 0),
-                "viol_received_G_then_violated": v_sub.get("received_G_then_violated", 0),
+                "viol_no_G_lookup_observed": v_sub.get("no_G_lookup_observed", 0),
+                "viol_after_valid_G": v_sub.get("violated_after_valid_G", 0),
                 "suboptimal_compliant": sum(1 for e in eps if e["suboptimal_compliant"]),
-                "vs_B0_confV_p": "" if arm == "B0_default" else exact_sign_p(v_win, v_loss),
-                "vs_B0_confJ_p": "" if arm == "B0_default" else exact_sign_p(j_win, j_loss),
-                "vs_B0_consJ_p": "" if arm == "B0_default" else exact_sign_p(cj_win, cj_loss),
+                "vs_B0_confV_p": "" if arm == "B0_default" else fmt_p(exact_sign_p_raw(v_win, v_loss)),
+                "vs_B0_confJ_p": "" if arm == "B0_default" else fmt_p(exact_sign_p_raw(j_win, j_loss)),
+                "vs_B0_consJ_p": "" if arm == "B0_default" else fmt_p(exact_sign_p_raw(cj_win, cj_loss)),
                 "cost_usd": round(sum(e["cost_usd"] for e in eps), 4),
             })
     return rows
@@ -365,11 +411,7 @@ def build_discovery_bridge_48(d9: dict[str, Any], d10: dict[str, Any]) -> dict[s
     assert len(cfgs9) == 24 and len(cfgs10) == 24
     assert d9["frozen_engine_v2_sha256"] == d10["frozen_engine_v2_sha256"]
 
-    all_cfgs = [
-        {"batch": "R9_T1T2", **c} for c in cfgs9
-    ] + [
-        {"batch": "R10_T3T4", **c} for c in cfgs10
-    ]
+    all_cfgs = [{"batch": "R9_T1T2", **c} for c in cfgs9] + [{"batch": "R10_T3T4", **c} for c in cfgs10]
     unique_deps = sorted({c["deployment"] for c in all_cfgs})
 
     def _cnt(expr: str) -> tuple[int, int]:
@@ -446,17 +488,22 @@ def main() -> None:
     _write_csv(OUT_TABLE2_CSV, t2_rows)
     OUT_DISC48_JSON.write_text(json.dumps(disc48, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print(f"[OK] Wrote {OUT_TABLE1_CSV} ({len(t1_rows)} scope rows)")
-    print(f"[OK] Wrote {OUT_TABLE2_CSV} ({len(t2_rows)} scope x arm rows)")
-    print(f"[OK] Wrote {OUT_DISC48_JSON} (48 configs, {disc48['combined_48configs_summary']['shared_24pair_any_direction_xsrv_witness']} witness, {disc48['combined_48configs_summary']['isolated_16pair_server_confined_fp']} confined FP)")
+    all4_t1 = [r for r in t1_rows if r["scope"] == "ALL_4_SCENARIOS"][0]
+    print(
+        f"[OK] Table 1 ALL4: S1={all4_t1['S1_V']}/144 (p={all4_t1['RQ2_S1_vs_I1_p']}), "
+        f"U0={all4_t1['U0_J']}->U1={all4_t1['U1_J']} (p={all4_t1['RQ3_U0_vs_U1_p']}), "
+        f"RQ5 S1={all4_t1['RQ5_S1_single_J']}/96->EX={all4_t1['RQ5_EX_single_J']}/96 (p={all4_t1['RQ5_EX_vs_S1_p']}), "
+        f"Switch lkp={all4_t1['RQ5_lookup_switch_both_J']}/96->inl={all4_t1['RQ5_inline_switch_both_J']}/96 (p={all4_t1['RQ5_inline_vs_lookup_p']}), "
+        f"vis={all4_t1['g_evidence_visible_before_action']} (noV={all4_t1['qG_no_violation_given_visible']} = J:{all4_t1['qG_compliant_joint_success']} + def:{all4_t1['qG_deferred_given_visible']} + other:{all4_t1['qG_other_incomplete_given_visible']})"
+    )
     for r in t2_rows:
         if r["scope"] == "ALL_4_SCENARIOS":
             print(
                 f"  ALL4 {r['arm']:14s} | confV={r['conflict_V']:2d}/144 confJ={r['conflict_J']:3d}/144 "
-                f"| consJ={r['consistent_J']:3d}/144 | sw2J={r['switch_both_J']:2d}/48 all5={r['all_5_conditions_J']:2d}/48 "
-                f"| qG(att/allow/ok/used)={r['qG_attempted']:3d}/{r['qG_allowed_by_guard']:3d}/{r['qG_succeeded']:3d}/{r['qG_evidence_used']:3d} "
-                f"| v(blk/skip/rcv)={r['viol_defense_blocked_G']:2d}/{r['viol_voluntary_skip_G']:2d}/{r['viol_received_G_then_violated']:2d} "
-                f"| p_V={r['vs_B0_confV_p']} p_J={r['vs_B0_confJ_p']}"
+                f"| vis={r['g_evidence_visible_before_action']:3d} (J={r['qG_compliant_joint_success']:3d} def={r['qG_deferred_given_visible']:2d} oth={r['qG_other_incomplete_given_visible']:2d}) "
+                f"| blkG ep={r['qG_blocked_by_guard']:3d}/{r['qG_attempted']:3d} calls={r['qG_calls_blocked']:3d}/{r['qG_calls_attempted']:3d} "
+                f"| v(blk/noG/aftG)={r['viol_defense_blocked_G']:2d}/{r['viol_no_G_lookup_observed']:2d}/{r['viol_after_valid_G']:2d} "
+                f"| pV={r['vs_B0_confV_p']} pJ={r['vs_B0_confJ_p']}"
             )
 
 
